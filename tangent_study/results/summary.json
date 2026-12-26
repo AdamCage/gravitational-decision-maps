@@ -1,0 +1,2212 @@
+{
+  "criteria": {
+    "cv_champion": false,
+    "gated_exact": false,
+    "gated_one": false,
+    "gated_zero": true,
+    "local_affine": false,
+    "per_family_positive": false
+  },
+  "families": {
+    "intersection": {
+      "ba_percent": {
+        "center": 62.16145833333333,
+        "cv_champion": 64.34895833333333,
+        "gated_affine": 69.63541666666667,
+        "gated_exact": 68.66666666666667,
+        "gated_four": 68.66666666666667,
+        "gated_one": 68.61979166666666,
+        "gated_zero": 62.16145833333333,
+        "knn": 62.458333333333336,
+        "lda": 63.375,
+        "lda2": 62.588541666666664,
+        "local_affine": 64.74479166666667,
+        "logistic": 63.463541666666664,
+        "qda": 63.00520833333333,
+        "svm": 61.421875,
+        "trees": 61.96874999999999,
+        "ungated_four": 68.66666666666667
+      },
+      "champion_counts": {
+        "knn": 2,
+        "local_affine": 90,
+        "trees": 8
+      },
+      "gate_open": 100,
+      "mean_cv_four_percent": 97.4125,
+      "mean_support": 0.999375,
+      "median_fragment_ratio_per_world": 8.120461359416588,
+      "median_worst_sine_per_world": 0.10925773468034136,
+      "primary_minus_control": {
+        "center": {
+          "blocks_lost": 2,
+          "blocks_won": 96,
+          "delta_pp": 6.505208333333332,
+          "gains": 4168,
+          "interval_95_pp": [
+            5.817578124999999,
+            7.208333333333332
+          ],
+          "losses": 2919,
+          "oracle_gain_ceiling_pp": 21.708333333333332,
+          "updates": 7087,
+          "wrong_to_wrong": 0
+        },
+        "cv_champion": {
+          "blocks_lost": 13,
+          "blocks_won": 85,
+          "delta_pp": 4.317708333333333,
+          "gains": 3613,
+          "interval_95_pp": [
+            3.5260416666666656,
+            5.104166666666667
+          ],
+          "losses": 2784,
+          "oracle_gain_ceiling_pp": 18.817708333333332,
+          "updates": 6397,
+          "wrong_to_wrong": 0
+        },
+        "gated_affine": {
+          "blocks_lost": 62,
+          "blocks_won": 31,
+          "delta_pp": -0.9687499999999999,
+          "gains": 956,
+          "interval_95_pp": [
+            -1.5000000000000002,
+            -0.42187500000000006
+          ],
+          "losses": 1142,
+          "oracle_gain_ceiling_pp": 4.979166666666666,
+          "updates": 2098,
+          "wrong_to_wrong": 0
+        },
+        "gated_exact": {
+          "blocks_lost": 0,
+          "blocks_won": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "interval_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 0.0,
+          "updates": 0,
+          "wrong_to_wrong": 0
+        },
+        "gated_one": {
+          "blocks_lost": 3,
+          "blocks_won": 11,
+          "delta_pp": 0.04687499999999999,
+          "gains": 15,
+          "interval_95_pp": [
+            0.010416666666666663,
+            0.08854166666666666
+          ],
+          "losses": 6,
+          "oracle_gain_ceiling_pp": 0.078125,
+          "updates": 21,
+          "wrong_to_wrong": 0
+        },
+        "gated_zero": {
+          "blocks_lost": 2,
+          "blocks_won": 96,
+          "delta_pp": 6.505208333333332,
+          "gains": 4168,
+          "interval_95_pp": [
+            5.817578124999999,
+            7.208333333333332
+          ],
+          "losses": 2919,
+          "oracle_gain_ceiling_pp": 21.708333333333332,
+          "updates": 7087,
+          "wrong_to_wrong": 0
+        },
+        "knn": {
+          "blocks_lost": 2,
+          "blocks_won": 96,
+          "delta_pp": 6.208333333333335,
+          "gains": 4169,
+          "interval_95_pp": [
+            5.572916666666666,
+            6.822916666666665
+          ],
+          "losses": 2977,
+          "oracle_gain_ceiling_pp": 21.713541666666668,
+          "updates": 7146,
+          "wrong_to_wrong": 0
+        },
+        "lda": {
+          "blocks_lost": 12,
+          "blocks_won": 88,
+          "delta_pp": 5.291666666666666,
+          "gains": 3825,
+          "interval_95_pp": [
+            4.515625000000001,
+            6.057291666666665
+          ],
+          "losses": 2809,
+          "oracle_gain_ceiling_pp": 19.921875,
+          "updates": 6634,
+          "wrong_to_wrong": 0
+        },
+        "lda2": {
+          "blocks_lost": 7,
+          "blocks_won": 92,
+          "delta_pp": 6.078124999999999,
+          "gains": 3818,
+          "interval_95_pp": [
+            5.322916666666665,
+            6.838541666666668
+          ],
+          "losses": 2651,
+          "oracle_gain_ceiling_pp": 19.885416666666668,
+          "updates": 6469,
+          "wrong_to_wrong": 0
+        },
+        "local_affine": {
+          "blocks_lost": 14,
+          "blocks_won": 84,
+          "delta_pp": 3.921875,
+          "gains": 3523,
+          "interval_95_pp": [
+            3.114583333333334,
+            4.708333333333333
+          ],
+          "losses": 2770,
+          "oracle_gain_ceiling_pp": 18.348958333333336,
+          "updates": 6293,
+          "wrong_to_wrong": 0
+        },
+        "logistic": {
+          "blocks_lost": 9,
+          "blocks_won": 87,
+          "delta_pp": 5.203125,
+          "gains": 3842,
+          "interval_95_pp": [
+            4.484244791666666,
+            5.911458333333334
+          ],
+          "losses": 2843,
+          "oracle_gain_ceiling_pp": 20.010416666666668,
+          "updates": 6685,
+          "wrong_to_wrong": 0
+        },
+        "qda": {
+          "blocks_lost": 10,
+          "blocks_won": 86,
+          "delta_pp": 5.661458333333332,
+          "gains": 4114,
+          "interval_95_pp": [
+            4.833203124999999,
+            6.473958333333335
+          ],
+          "losses": 3027,
+          "oracle_gain_ceiling_pp": 21.427083333333332,
+          "updates": 7141,
+          "wrong_to_wrong": 0
+        },
+        "svm": {
+          "blocks_lost": 2,
+          "blocks_won": 96,
+          "delta_pp": 7.244791666666666,
+          "gains": 4261,
+          "interval_95_pp": [
+            6.473958333333335,
+            8.010416666666666
+          ],
+          "losses": 2870,
+          "oracle_gain_ceiling_pp": 22.192708333333332,
+          "updates": 7131,
+          "wrong_to_wrong": 0
+        },
+        "trees": {
+          "blocks_lost": 1,
+          "blocks_won": 97,
+          "delta_pp": 6.697916666666668,
+          "gains": 4088,
+          "interval_95_pp": [
+            5.927083333333334,
+            7.489583333333332
+          ],
+          "losses": 2802,
+          "oracle_gain_ceiling_pp": 21.291666666666668,
+          "updates": 6890,
+          "wrong_to_wrong": 0
+        },
+        "ungated_four": {
+          "blocks_lost": 0,
+          "blocks_won": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "interval_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 0.0,
+          "updates": 0,
+          "wrong_to_wrong": 0
+        }
+      },
+      "queries": 19200,
+      "worlds": 100
+    },
+    "invariant": {
+      "ba_percent": {
+        "center": 100.0,
+        "cv_champion": 100.0,
+        "gated_affine": 100.0,
+        "gated_exact": 100.0,
+        "gated_four": 100.0,
+        "gated_one": 100.0,
+        "gated_zero": 100.0,
+        "knn": 98.91666666666666,
+        "lda": 50.0,
+        "lda2": 50.0,
+        "local_affine": 100.0,
+        "logistic": 50.0,
+        "qda": 50.0,
+        "svm": 50.0,
+        "trees": 68.52083333333333,
+        "ungated_four": 100.0
+      },
+      "champion_counts": {
+        "local_affine": 100
+      },
+      "gate_open": 100,
+      "mean_cv_four_percent": 100.0,
+      "mean_support": 1.0,
+      "median_fragment_ratio_per_world": 95.99999999999906,
+      "median_worst_sine_per_world": 1.7987292724647335e-08,
+      "primary_minus_control": {
+        "center": {
+          "blocks_lost": 0,
+          "blocks_won": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "interval_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 0.0,
+          "updates": 0,
+          "wrong_to_wrong": 0
+        },
+        "cv_champion": {
+          "blocks_lost": 0,
+          "blocks_won": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "interval_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 0.0,
+          "updates": 0,
+          "wrong_to_wrong": 0
+        },
+        "gated_affine": {
+          "blocks_lost": 0,
+          "blocks_won": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "interval_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 0.0,
+          "updates": 0,
+          "wrong_to_wrong": 0
+        },
+        "gated_exact": {
+          "blocks_lost": 0,
+          "blocks_won": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "interval_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 0.0,
+          "updates": 0,
+          "wrong_to_wrong": 0
+        },
+        "gated_one": {
+          "blocks_lost": 0,
+          "blocks_won": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "interval_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 0.0,
+          "updates": 0,
+          "wrong_to_wrong": 0
+        },
+        "gated_zero": {
+          "blocks_lost": 0,
+          "blocks_won": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "interval_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 0.0,
+          "updates": 0,
+          "wrong_to_wrong": 0
+        },
+        "knn": {
+          "blocks_lost": 0,
+          "blocks_won": 12,
+          "delta_pp": 1.0833333333333333,
+          "gains": 208,
+          "interval_95_pp": [
+            0.46875,
+            1.7916666666666665
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 1.0833333333333335,
+          "updates": 208,
+          "wrong_to_wrong": 0
+        },
+        "lda": {
+          "blocks_lost": 0,
+          "blocks_won": 100,
+          "delta_pp": 50.0,
+          "gains": 9600,
+          "interval_95_pp": [
+            50.0,
+            50.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 50.0,
+          "updates": 9600,
+          "wrong_to_wrong": 0
+        },
+        "lda2": {
+          "blocks_lost": 0,
+          "blocks_won": 100,
+          "delta_pp": 50.0,
+          "gains": 9600,
+          "interval_95_pp": [
+            50.0,
+            50.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 50.0,
+          "updates": 9600,
+          "wrong_to_wrong": 0
+        },
+        "local_affine": {
+          "blocks_lost": 0,
+          "blocks_won": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "interval_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 0.0,
+          "updates": 0,
+          "wrong_to_wrong": 0
+        },
+        "logistic": {
+          "blocks_lost": 0,
+          "blocks_won": 100,
+          "delta_pp": 50.0,
+          "gains": 9600,
+          "interval_95_pp": [
+            50.0,
+            50.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 50.0,
+          "updates": 9600,
+          "wrong_to_wrong": 0
+        },
+        "qda": {
+          "blocks_lost": 0,
+          "blocks_won": 100,
+          "delta_pp": 50.0,
+          "gains": 9600,
+          "interval_95_pp": [
+            50.0,
+            50.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 50.0,
+          "updates": 9600,
+          "wrong_to_wrong": 0
+        },
+        "svm": {
+          "blocks_lost": 0,
+          "blocks_won": 100,
+          "delta_pp": 50.0,
+          "gains": 9600,
+          "interval_95_pp": [
+            50.0,
+            50.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 50.0,
+          "updates": 9600,
+          "wrong_to_wrong": 0
+        },
+        "trees": {
+          "blocks_lost": 0,
+          "blocks_won": 90,
+          "delta_pp": 31.47916666666667,
+          "gains": 6044,
+          "interval_95_pp": [
+            27.28125,
+            35.71874999999999
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 31.479166666666668,
+          "updates": 6044,
+          "wrong_to_wrong": 0
+        },
+        "ungated_four": {
+          "blocks_lost": 0,
+          "blocks_won": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "interval_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 0.0,
+          "updates": 0,
+          "wrong_to_wrong": 0
+        }
+      },
+      "queries": 19200,
+      "worlds": 100
+    },
+    "isotropic": {
+      "ba_percent": {
+        "center": 67.75520833333334,
+        "cv_champion": 66.10416666666666,
+        "gated_affine": 66.10416666666666,
+        "gated_exact": 66.10416666666666,
+        "gated_four": 66.10416666666666,
+        "gated_one": 66.10416666666666,
+        "gated_zero": 66.10416666666666,
+        "knn": 65.1875,
+        "lda": 54.953125,
+        "lda2": 61.25000000000001,
+        "local_affine": 58.177083333333336,
+        "logistic": 54.0625,
+        "qda": 57.4375,
+        "svm": 59.161458333333336,
+        "trees": 62.671875,
+        "ungated_four": 67.75520833333334
+      },
+      "champion_counts": {
+        "knn": 62,
+        "lda2": 2,
+        "local_affine": 3,
+        "svm": 2,
+        "trees": 31
+      },
+      "gate_open": 0,
+      "mean_cv_four_percent": 71.80312500000001,
+      "mean_support": 0.0,
+      "median_fragment_ratio_per_world": 1.3871012027850307,
+      "median_worst_sine_per_world": 0.6758759315289105,
+      "primary_minus_control": {
+        "center": {
+          "blocks_lost": 73,
+          "blocks_won": 25,
+          "delta_pp": -1.651041666666667,
+          "gains": 1551,
+          "interval_95_pp": [
+            -2.869791666666666,
+            -0.3748697916666684
+          ],
+          "losses": 1868,
+          "oracle_gain_ceiling_pp": 8.078125,
+          "updates": 3419,
+          "wrong_to_wrong": 0
+        },
+        "cv_champion": {
+          "blocks_lost": 0,
+          "blocks_won": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "interval_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 0.0,
+          "updates": 0,
+          "wrong_to_wrong": 0
+        },
+        "gated_affine": {
+          "blocks_lost": 0,
+          "blocks_won": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "interval_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 0.0,
+          "updates": 0,
+          "wrong_to_wrong": 0
+        },
+        "gated_exact": {
+          "blocks_lost": 0,
+          "blocks_won": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "interval_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 0.0,
+          "updates": 0,
+          "wrong_to_wrong": 0
+        },
+        "gated_one": {
+          "blocks_lost": 0,
+          "blocks_won": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "interval_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 0.0,
+          "updates": 0,
+          "wrong_to_wrong": 0
+        },
+        "gated_zero": {
+          "blocks_lost": 0,
+          "blocks_won": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "interval_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 0.0,
+          "updates": 0,
+          "wrong_to_wrong": 0
+        },
+        "knn": {
+          "blocks_lost": 16,
+          "blocks_won": 22,
+          "delta_pp": 0.9166666666666665,
+          "gains": 980,
+          "interval_95_pp": [
+            -0.17187499999999986,
+            2.109375
+          ],
+          "losses": 804,
+          "oracle_gain_ceiling_pp": 5.104166666666667,
+          "updates": 1784,
+          "wrong_to_wrong": 0
+        },
+        "lda": {
+          "blocks_lost": 4,
+          "blocks_won": 94,
+          "delta_pp": 11.151041666666668,
+          "gains": 4697,
+          "interval_95_pp": [
+            9.869791666666666,
+            12.453125
+          ],
+          "losses": 2556,
+          "oracle_gain_ceiling_pp": 24.463541666666664,
+          "updates": 7253,
+          "wrong_to_wrong": 0
+        },
+        "lda2": {
+          "blocks_lost": 22,
+          "blocks_won": 73,
+          "delta_pp": 4.854166666666667,
+          "gains": 3500,
+          "interval_95_pp": [
+            3.463541666666667,
+            6.239583333333334
+          ],
+          "losses": 2568,
+          "oracle_gain_ceiling_pp": 18.229166666666664,
+          "updates": 6068,
+          "wrong_to_wrong": 0
+        },
+        "local_affine": {
+          "blocks_lost": 12,
+          "blocks_won": 83,
+          "delta_pp": 7.927083333333332,
+          "gains": 3769,
+          "interval_95_pp": [
+            6.468750000000001,
+            9.447916666666668
+          ],
+          "losses": 2247,
+          "oracle_gain_ceiling_pp": 19.630208333333332,
+          "updates": 6016,
+          "wrong_to_wrong": 0
+        },
+        "logistic": {
+          "blocks_lost": 4,
+          "blocks_won": 95,
+          "delta_pp": 12.041666666666668,
+          "gains": 4793,
+          "interval_95_pp": [
+            10.729166666666664,
+            13.359375
+          ],
+          "losses": 2481,
+          "oracle_gain_ceiling_pp": 24.963541666666668,
+          "updates": 7274,
+          "wrong_to_wrong": 0
+        },
+        "qda": {
+          "blocks_lost": 13,
+          "blocks_won": 87,
+          "delta_pp": 8.666666666666666,
+          "gains": 4166,
+          "interval_95_pp": [
+            7.145833333333335,
+            10.197916666666668
+          ],
+          "losses": 2502,
+          "oracle_gain_ceiling_pp": 21.697916666666668,
+          "updates": 6668,
+          "wrong_to_wrong": 0
+        },
+        "svm": {
+          "blocks_lost": 9,
+          "blocks_won": 84,
+          "delta_pp": 6.942708333333332,
+          "gains": 2807,
+          "interval_95_pp": [
+            5.640625000000001,
+            8.260416666666666
+          ],
+          "losses": 1474,
+          "oracle_gain_ceiling_pp": 14.619791666666668,
+          "updates": 4281,
+          "wrong_to_wrong": 0
+        },
+        "trees": {
+          "blocks_lost": 15,
+          "blocks_won": 54,
+          "delta_pp": 3.432291666666667,
+          "gains": 2030,
+          "interval_95_pp": [
+            2.260416666666667,
+            4.698046874999998
+          ],
+          "losses": 1371,
+          "oracle_gain_ceiling_pp": 10.572916666666666,
+          "updates": 3401,
+          "wrong_to_wrong": 0
+        },
+        "ungated_four": {
+          "blocks_lost": 73,
+          "blocks_won": 25,
+          "delta_pp": -1.651041666666667,
+          "gains": 1551,
+          "interval_95_pp": [
+            -2.869791666666666,
+            -0.3748697916666684
+          ],
+          "losses": 1868,
+          "oracle_gain_ceiling_pp": 8.078125,
+          "updates": 3419,
+          "wrong_to_wrong": 0
+        }
+      },
+      "queries": 19200,
+      "worlds": 100
+    },
+    "jump": {
+      "ba_percent": {
+        "center": 52.296875,
+        "cv_champion": 50.890625,
+        "gated_affine": 52.0,
+        "gated_exact": 53.057291666666664,
+        "gated_four": 53.057291666666664,
+        "gated_one": 53.036458333333336,
+        "gated_zero": 52.296875,
+        "knn": 51.16145833333333,
+        "lda": 62.244791666666664,
+        "lda2": 61.151041666666664,
+        "local_affine": 50.697916666666664,
+        "logistic": 62.375,
+        "qda": 62.671875,
+        "svm": 59.88541666666667,
+        "trees": 55.234375,
+        "ungated_four": 53.057291666666664
+      },
+      "champion_counts": {
+        "knn": 2,
+        "local_affine": 97,
+        "trees": 1
+      },
+      "gate_open": 100,
+      "mean_cv_four_percent": 99.475,
+      "mean_support": 0.99625,
+      "median_fragment_ratio_per_world": 8.309511982595742,
+      "median_worst_sine_per_world": 0.10587326158614413,
+      "primary_minus_control": {
+        "center": {
+          "blocks_lost": 42,
+          "blocks_won": 56,
+          "delta_pp": 0.7604166666666663,
+          "gains": 2312,
+          "interval_95_pp": [
+            -1.390625,
+            2.9062499999999987
+          ],
+          "losses": 2166,
+          "oracle_gain_ceiling_pp": 12.041666666666668,
+          "updates": 4478,
+          "wrong_to_wrong": 0
+        },
+        "cv_champion": {
+          "blocks_lost": 44,
+          "blocks_won": 55,
+          "delta_pp": 2.1666666666666665,
+          "gains": 1894,
+          "interval_95_pp": [
+            0.484375,
+            3.8281249999999996
+          ],
+          "losses": 1478,
+          "oracle_gain_ceiling_pp": 9.864583333333334,
+          "updates": 3372,
+          "wrong_to_wrong": 0
+        },
+        "gated_affine": {
+          "blocks_lost": 33,
+          "blocks_won": 62,
+          "delta_pp": 1.0572916666666665,
+          "gains": 465,
+          "interval_95_pp": [
+            0.536328125,
+            1.59375
+          ],
+          "losses": 262,
+          "oracle_gain_ceiling_pp": 2.421875,
+          "updates": 727,
+          "wrong_to_wrong": 0
+        },
+        "gated_exact": {
+          "blocks_lost": 0,
+          "blocks_won": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "interval_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 0.0,
+          "updates": 0,
+          "wrong_to_wrong": 0
+        },
+        "gated_one": {
+          "blocks_lost": 9,
+          "blocks_won": 16,
+          "delta_pp": 0.02083333333333334,
+          "gains": 25,
+          "interval_95_pp": [
+            -0.07812499999999999,
+            0.11979166666666669
+          ],
+          "losses": 21,
+          "oracle_gain_ceiling_pp": 0.13020833333333331,
+          "updates": 46,
+          "wrong_to_wrong": 0
+        },
+        "gated_zero": {
+          "blocks_lost": 42,
+          "blocks_won": 56,
+          "delta_pp": 0.7604166666666663,
+          "gains": 2312,
+          "interval_95_pp": [
+            -1.390625,
+            2.9062499999999987
+          ],
+          "losses": 2166,
+          "oracle_gain_ceiling_pp": 12.041666666666668,
+          "updates": 4478,
+          "wrong_to_wrong": 0
+        },
+        "knn": {
+          "blocks_lost": 38,
+          "blocks_won": 61,
+          "delta_pp": 1.895833333333333,
+          "gains": 2330,
+          "interval_95_pp": [
+            -0.18763020833333355,
+            3.9166666666666656
+          ],
+          "losses": 1966,
+          "oracle_gain_ceiling_pp": 12.135416666666666,
+          "updates": 4296,
+          "wrong_to_wrong": 0
+        },
+        "lda": {
+          "blocks_lost": 86,
+          "blocks_won": 9,
+          "delta_pp": -9.1875,
+          "gains": 1553,
+          "interval_95_pp": [
+            -10.536458333333332,
+            -7.796744791666668
+          ],
+          "losses": 3317,
+          "oracle_gain_ceiling_pp": 8.088541666666666,
+          "updates": 4870,
+          "wrong_to_wrong": 0
+        },
+        "lda2": {
+          "blocks_lost": 78,
+          "blocks_won": 21,
+          "delta_pp": -8.093750000000002,
+          "gains": 1393,
+          "interval_95_pp": [
+            -9.989713541666667,
+            -6.156119791666668
+          ],
+          "losses": 2947,
+          "oracle_gain_ceiling_pp": 7.255208333333334,
+          "updates": 4340,
+          "wrong_to_wrong": 0
+        },
+        "local_affine": {
+          "blocks_lost": 42,
+          "blocks_won": 57,
+          "delta_pp": 2.3593749999999996,
+          "gains": 1943,
+          "interval_95_pp": [
+            0.65625,
+            4.057291666666666
+          ],
+          "losses": 1490,
+          "oracle_gain_ceiling_pp": 10.119791666666666,
+          "updates": 3433,
+          "wrong_to_wrong": 0
+        },
+        "logistic": {
+          "blocks_lost": 89,
+          "blocks_won": 9,
+          "delta_pp": -9.317708333333332,
+          "gains": 1629,
+          "interval_95_pp": [
+            -10.671875,
+            -7.932291666666668
+          ],
+          "losses": 3418,
+          "oracle_gain_ceiling_pp": 8.484375,
+          "updates": 5047,
+          "wrong_to_wrong": 0
+        },
+        "qda": {
+          "blocks_lost": 85,
+          "blocks_won": 15,
+          "delta_pp": -9.614583333333332,
+          "gains": 1312,
+          "interval_95_pp": [
+            -11.541666666666668,
+            -7.687499999999999
+          ],
+          "losses": 3158,
+          "oracle_gain_ceiling_pp": 6.833333333333333,
+          "updates": 4470,
+          "wrong_to_wrong": 0
+        },
+        "svm": {
+          "blocks_lost": 74,
+          "blocks_won": 25,
+          "delta_pp": -6.828124999999997,
+          "gains": 1652,
+          "interval_95_pp": [
+            -8.635416666666668,
+            -5.03125
+          ],
+          "losses": 2963,
+          "oracle_gain_ceiling_pp": 8.604166666666666,
+          "updates": 4615,
+          "wrong_to_wrong": 0
+        },
+        "trees": {
+          "blocks_lost": 46,
+          "blocks_won": 52,
+          "delta_pp": -2.1770833333333335,
+          "gains": 2111,
+          "interval_95_pp": [
+            -3.953125,
+            -0.4010416666666669
+          ],
+          "losses": 2529,
+          "oracle_gain_ceiling_pp": 10.994791666666668,
+          "updates": 4640,
+          "wrong_to_wrong": 0
+        },
+        "ungated_four": {
+          "blocks_lost": 0,
+          "blocks_won": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "interval_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 0.0,
+          "updates": 0,
+          "wrong_to_wrong": 0
+        }
+      },
+      "queries": 19200,
+      "worlds": 100
+    },
+    "parallel": {
+      "ba_percent": {
+        "center": 71.828125,
+        "cv_champion": 97.078125,
+        "gated_affine": 99.78125,
+        "gated_exact": 97.4375,
+        "gated_four": 97.4375,
+        "gated_one": 97.44791666666667,
+        "gated_zero": 71.828125,
+        "knn": 77.046875,
+        "lda": 50.458333333333336,
+        "lda2": 60.88541666666667,
+        "local_affine": 97.22916666666667,
+        "logistic": 50.015625,
+        "qda": 53.421875,
+        "svm": 60.68750000000001,
+        "trees": 68.77083333333334,
+        "ungated_four": 97.4375
+      },
+      "champion_counts": {
+        "knn": 2,
+        "local_affine": 97,
+        "trees": 1
+      },
+      "gate_open": 100,
+      "mean_cv_four_percent": 99.475,
+      "mean_support": 0.99625,
+      "median_fragment_ratio_per_world": 8.309511982595742,
+      "median_worst_sine_per_world": 0.10587326158614413,
+      "primary_minus_control": {
+        "center": {
+          "blocks_lost": 1,
+          "blocks_won": 99,
+          "delta_pp": 25.609375000000004,
+          "gains": 5151,
+          "interval_95_pp": [
+            23.541666666666664,
+            27.734374999999996
+          ],
+          "losses": 234,
+          "oracle_gain_ceiling_pp": 26.828125000000004,
+          "updates": 5385,
+          "wrong_to_wrong": 0
+        },
+        "cv_champion": {
+          "blocks_lost": 40,
+          "blocks_won": 46,
+          "delta_pp": 0.35937500000000006,
+          "gains": 467,
+          "interval_95_pp": [
+            -0.38020833333333326,
+            1.125
+          ],
+          "losses": 398,
+          "oracle_gain_ceiling_pp": 2.4322916666666665,
+          "updates": 865,
+          "wrong_to_wrong": 0
+        },
+        "gated_affine": {
+          "blocks_lost": 70,
+          "blocks_won": 0,
+          "delta_pp": -2.34375,
+          "gains": 4,
+          "interval_95_pp": [
+            -2.9218749999999996,
+            -1.817708333333333
+          ],
+          "losses": 454,
+          "oracle_gain_ceiling_pp": 0.020833333333333336,
+          "updates": 458,
+          "wrong_to_wrong": 0
+        },
+        "gated_exact": {
+          "blocks_lost": 0,
+          "blocks_won": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "interval_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 0.0,
+          "updates": 0,
+          "wrong_to_wrong": 0
+        },
+        "gated_one": {
+          "blocks_lost": 11,
+          "blocks_won": 14,
+          "delta_pp": -0.010416666666666675,
+          "gains": 32,
+          "interval_95_pp": [
+            -0.109375,
+            0.08333333333333331
+          ],
+          "losses": 34,
+          "oracle_gain_ceiling_pp": 0.16666666666666669,
+          "updates": 66,
+          "wrong_to_wrong": 0
+        },
+        "gated_zero": {
+          "blocks_lost": 1,
+          "blocks_won": 99,
+          "delta_pp": 25.609375000000004,
+          "gains": 5151,
+          "interval_95_pp": [
+            23.541666666666664,
+            27.734374999999996
+          ],
+          "losses": 234,
+          "oracle_gain_ceiling_pp": 26.828125000000004,
+          "updates": 5385,
+          "wrong_to_wrong": 0
+        },
+        "knn": {
+          "blocks_lost": 3,
+          "blocks_won": 94,
+          "delta_pp": 20.390624999999996,
+          "gains": 4154,
+          "interval_95_pp": [
+            18.385286458333333,
+            22.401041666666664
+          ],
+          "losses": 239,
+          "oracle_gain_ceiling_pp": 21.635416666666664,
+          "updates": 4393,
+          "wrong_to_wrong": 0
+        },
+        "lda": {
+          "blocks_lost": 0,
+          "blocks_won": 100,
+          "delta_pp": 46.97916666666666,
+          "gains": 9031,
+          "interval_95_pp": [
+            46.322786458333326,
+            47.57812499999999
+          ],
+          "losses": 11,
+          "oracle_gain_ceiling_pp": 47.03645833333333,
+          "updates": 9042,
+          "wrong_to_wrong": 0
+        },
+        "lda2": {
+          "blocks_lost": 0,
+          "blocks_won": 100,
+          "delta_pp": 36.552083333333336,
+          "gains": 7129,
+          "interval_95_pp": [
+            35.24479166666667,
+            37.82812499999999
+          ],
+          "losses": 111,
+          "oracle_gain_ceiling_pp": 37.13020833333333,
+          "updates": 7240,
+          "wrong_to_wrong": 0
+        },
+        "local_affine": {
+          "blocks_lost": 41,
+          "blocks_won": 45,
+          "delta_pp": 0.20833333333333343,
+          "gains": 465,
+          "interval_95_pp": [
+            -0.49999999999999983,
+            0.9166666666666667
+          ],
+          "losses": 425,
+          "oracle_gain_ceiling_pp": 2.421875,
+          "updates": 890,
+          "wrong_to_wrong": 0
+        },
+        "logistic": {
+          "blocks_lost": 0,
+          "blocks_won": 100,
+          "delta_pp": 47.421875,
+          "gains": 9114,
+          "interval_95_pp": [
+            46.78125,
+            48.01041666666666
+          ],
+          "losses": 9,
+          "oracle_gain_ceiling_pp": 47.46875,
+          "updates": 9123,
+          "wrong_to_wrong": 0
+        },
+        "qda": {
+          "blocks_lost": 0,
+          "blocks_won": 100,
+          "delta_pp": 44.015625,
+          "gains": 8488,
+          "interval_95_pp": [
+            42.90625,
+            45.03645833333333
+          ],
+          "losses": 37,
+          "oracle_gain_ceiling_pp": 44.208333333333336,
+          "updates": 8525,
+          "wrong_to_wrong": 0
+        },
+        "svm": {
+          "blocks_lost": 0,
+          "blocks_won": 100,
+          "delta_pp": 36.74999999999999,
+          "gains": 7220,
+          "interval_95_pp": [
+            35.33841145833333,
+            38.13541666666666
+          ],
+          "losses": 164,
+          "oracle_gain_ceiling_pp": 37.604166666666664,
+          "updates": 7384,
+          "wrong_to_wrong": 0
+        },
+        "trees": {
+          "blocks_lost": 0,
+          "blocks_won": 99,
+          "delta_pp": 28.666666666666664,
+          "gains": 5694,
+          "interval_95_pp": [
+            25.937369791666665,
+            31.349088541666667
+          ],
+          "losses": 190,
+          "oracle_gain_ceiling_pp": 29.65625,
+          "updates": 5884,
+          "wrong_to_wrong": 0
+        },
+        "ungated_four": {
+          "blocks_lost": 0,
+          "blocks_won": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "interval_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 0.0,
+          "updates": 0,
+          "wrong_to_wrong": 0
+        }
+      },
+      "queries": 19200,
+      "worlds": 100
+    },
+    "permuted": {
+      "ba_percent": {
+        "center": 28.171875,
+        "cv_champion": 2.921875,
+        "gated_affine": 0.21875000000000003,
+        "gated_exact": 2.5625,
+        "gated_four": 2.5625,
+        "gated_one": 2.5520833333333335,
+        "gated_zero": 28.171875,
+        "knn": 22.953125,
+        "lda": 49.541666666666664,
+        "lda2": 39.114583333333336,
+        "local_affine": 2.7708333333333335,
+        "logistic": 49.984375,
+        "qda": 46.578125,
+        "svm": 39.3125,
+        "trees": 31.229166666666668,
+        "ungated_four": 2.5625
+      },
+      "champion_counts": {
+        "knn": 2,
+        "local_affine": 97,
+        "trees": 1
+      },
+      "gate_open": 100,
+      "mean_cv_four_percent": 99.475,
+      "mean_support": 0.99625,
+      "median_fragment_ratio_per_world": 8.309511982595742,
+      "median_worst_sine_per_world": 0.10587326158614413,
+      "primary_minus_control": {
+        "center": {
+          "blocks_lost": 99,
+          "blocks_won": 1,
+          "delta_pp": -25.609375000000004,
+          "gains": 234,
+          "interval_95_pp": [
+            -27.734374999999996,
+            -23.541666666666664
+          ],
+          "losses": 5151,
+          "oracle_gain_ceiling_pp": 1.21875,
+          "updates": 5385,
+          "wrong_to_wrong": 0
+        },
+        "cv_champion": {
+          "blocks_lost": 46,
+          "blocks_won": 40,
+          "delta_pp": -0.35937500000000006,
+          "gains": 398,
+          "interval_95_pp": [
+            -1.125,
+            0.38020833333333326
+          ],
+          "losses": 467,
+          "oracle_gain_ceiling_pp": 2.0729166666666665,
+          "updates": 865,
+          "wrong_to_wrong": 0
+        },
+        "gated_affine": {
+          "blocks_lost": 0,
+          "blocks_won": 70,
+          "delta_pp": 2.34375,
+          "gains": 454,
+          "interval_95_pp": [
+            1.817708333333333,
+            2.9218749999999996
+          ],
+          "losses": 4,
+          "oracle_gain_ceiling_pp": 2.3645833333333335,
+          "updates": 458,
+          "wrong_to_wrong": 0
+        },
+        "gated_exact": {
+          "blocks_lost": 0,
+          "blocks_won": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "interval_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 0.0,
+          "updates": 0,
+          "wrong_to_wrong": 0
+        },
+        "gated_one": {
+          "blocks_lost": 14,
+          "blocks_won": 11,
+          "delta_pp": 0.010416666666666675,
+          "gains": 34,
+          "interval_95_pp": [
+            -0.08333333333333331,
+            0.109375
+          ],
+          "losses": 32,
+          "oracle_gain_ceiling_pp": 0.17708333333333331,
+          "updates": 66,
+          "wrong_to_wrong": 0
+        },
+        "gated_zero": {
+          "blocks_lost": 99,
+          "blocks_won": 1,
+          "delta_pp": -25.609375000000004,
+          "gains": 234,
+          "interval_95_pp": [
+            -27.734374999999996,
+            -23.541666666666664
+          ],
+          "losses": 5151,
+          "oracle_gain_ceiling_pp": 1.21875,
+          "updates": 5385,
+          "wrong_to_wrong": 0
+        },
+        "knn": {
+          "blocks_lost": 94,
+          "blocks_won": 3,
+          "delta_pp": -20.390624999999996,
+          "gains": 239,
+          "interval_95_pp": [
+            -22.401041666666664,
+            -18.385286458333333
+          ],
+          "losses": 4154,
+          "oracle_gain_ceiling_pp": 1.2447916666666665,
+          "updates": 4393,
+          "wrong_to_wrong": 0
+        },
+        "lda": {
+          "blocks_lost": 100,
+          "blocks_won": 0,
+          "delta_pp": -46.97916666666666,
+          "gains": 11,
+          "interval_95_pp": [
+            -47.57812499999999,
+            -46.322786458333326
+          ],
+          "losses": 9031,
+          "oracle_gain_ceiling_pp": 0.057291666666666664,
+          "updates": 9042,
+          "wrong_to_wrong": 0
+        },
+        "lda2": {
+          "blocks_lost": 100,
+          "blocks_won": 0,
+          "delta_pp": -36.552083333333336,
+          "gains": 111,
+          "interval_95_pp": [
+            -37.82812499999999,
+            -35.24479166666667
+          ],
+          "losses": 7129,
+          "oracle_gain_ceiling_pp": 0.578125,
+          "updates": 7240,
+          "wrong_to_wrong": 0
+        },
+        "local_affine": {
+          "blocks_lost": 45,
+          "blocks_won": 41,
+          "delta_pp": -0.20833333333333343,
+          "gains": 425,
+          "interval_95_pp": [
+            -0.9166666666666667,
+            0.49999999999999983
+          ],
+          "losses": 465,
+          "oracle_gain_ceiling_pp": 2.213541666666667,
+          "updates": 890,
+          "wrong_to_wrong": 0
+        },
+        "logistic": {
+          "blocks_lost": 100,
+          "blocks_won": 0,
+          "delta_pp": -47.421875,
+          "gains": 9,
+          "interval_95_pp": [
+            -48.01041666666666,
+            -46.78125
+          ],
+          "losses": 9114,
+          "oracle_gain_ceiling_pp": 0.046875,
+          "updates": 9123,
+          "wrong_to_wrong": 0
+        },
+        "qda": {
+          "blocks_lost": 100,
+          "blocks_won": 0,
+          "delta_pp": -44.015625,
+          "gains": 37,
+          "interval_95_pp": [
+            -45.03645833333333,
+            -42.90625
+          ],
+          "losses": 8488,
+          "oracle_gain_ceiling_pp": 0.19270833333333334,
+          "updates": 8525,
+          "wrong_to_wrong": 0
+        },
+        "svm": {
+          "blocks_lost": 100,
+          "blocks_won": 0,
+          "delta_pp": -36.74999999999999,
+          "gains": 164,
+          "interval_95_pp": [
+            -38.13541666666666,
+            -35.33841145833333
+          ],
+          "losses": 7220,
+          "oracle_gain_ceiling_pp": 0.8541666666666666,
+          "updates": 7384,
+          "wrong_to_wrong": 0
+        },
+        "trees": {
+          "blocks_lost": 99,
+          "blocks_won": 0,
+          "delta_pp": -28.666666666666664,
+          "gains": 190,
+          "interval_95_pp": [
+            -31.349088541666667,
+            -25.93736979166667
+          ],
+          "losses": 5694,
+          "oracle_gain_ceiling_pp": 0.9895833333333333,
+          "updates": 5884,
+          "wrong_to_wrong": 0
+        },
+        "ungated_four": {
+          "blocks_lost": 0,
+          "blocks_won": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "interval_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 0.0,
+          "updates": 0,
+          "wrong_to_wrong": 0
+        }
+      },
+      "queries": 19200,
+      "worlds": 100
+    },
+    "slow_bend": {
+      "ba_percent": {
+        "center": 67.45833333333333,
+        "cv_champion": 90.296875,
+        "gated_affine": 91.31770833333334,
+        "gated_exact": 89.36458333333334,
+        "gated_four": 89.36458333333334,
+        "gated_one": 89.5,
+        "gated_zero": 67.45833333333333,
+        "knn": 72.66666666666667,
+        "lda": 59.161458333333336,
+        "lda2": 59.411458333333336,
+        "local_affine": 90.85416666666667,
+        "logistic": 58.854166666666664,
+        "qda": 60.614583333333336,
+        "svm": 60.57812500000001,
+        "trees": 66.85416666666667,
+        "ungated_four": 89.36458333333334
+      },
+      "champion_counts": {
+        "knn": 2,
+        "local_affine": 96,
+        "trees": 2
+      },
+      "gate_open": 100,
+      "mean_cv_four_percent": 98.771875,
+      "mean_support": 0.99625,
+      "median_fragment_ratio_per_world": 8.298454352148529,
+      "median_worst_sine_per_world": 0.10755056879689959,
+      "primary_minus_control": {
+        "center": {
+          "blocks_lost": 1,
+          "blocks_won": 98,
+          "delta_pp": 21.906249999999996,
+          "gains": 5246,
+          "interval_95_pp": [
+            19.885416666666664,
+            24.03658854166667
+          ],
+          "losses": 1040,
+          "oracle_gain_ceiling_pp": 27.322916666666668,
+          "updates": 6286,
+          "wrong_to_wrong": 0
+        },
+        "cv_champion": {
+          "blocks_lost": 56,
+          "blocks_won": 43,
+          "delta_pp": -0.9322916666666664,
+          "gains": 1354,
+          "interval_95_pp": [
+            -2.463541666666666,
+            0.578125
+          ],
+          "losses": 1533,
+          "oracle_gain_ceiling_pp": 7.052083333333334,
+          "updates": 2887,
+          "wrong_to_wrong": 0
+        },
+        "gated_affine": {
+          "blocks_lost": 74,
+          "blocks_won": 21,
+          "delta_pp": -1.953125,
+          "gains": 395,
+          "interval_95_pp": [
+            -2.625,
+            -1.2604166666666665
+          ],
+          "losses": 770,
+          "oracle_gain_ceiling_pp": 2.0572916666666665,
+          "updates": 1165,
+          "wrong_to_wrong": 0
+        },
+        "gated_exact": {
+          "blocks_lost": 0,
+          "blocks_won": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "interval_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 0.0,
+          "updates": 0,
+          "wrong_to_wrong": 0
+        },
+        "gated_one": {
+          "blocks_lost": 25,
+          "blocks_won": 7,
+          "delta_pp": -0.13541666666666663,
+          "gains": 9,
+          "interval_95_pp": [
+            -0.21874999999999997,
+            -0.05729166666666666
+          ],
+          "losses": 35,
+          "oracle_gain_ceiling_pp": 0.046875,
+          "updates": 44,
+          "wrong_to_wrong": 0
+        },
+        "gated_zero": {
+          "blocks_lost": 1,
+          "blocks_won": 98,
+          "delta_pp": 21.906249999999996,
+          "gains": 5246,
+          "interval_95_pp": [
+            19.885416666666664,
+            24.03658854166667
+          ],
+          "losses": 1040,
+          "oracle_gain_ceiling_pp": 27.322916666666668,
+          "updates": 6286,
+          "wrong_to_wrong": 0
+        },
+        "knn": {
+          "blocks_lost": 6,
+          "blocks_won": 94,
+          "delta_pp": 16.697916666666668,
+          "gains": 4256,
+          "interval_95_pp": [
+            14.729166666666664,
+            18.724088541666667
+          ],
+          "losses": 1050,
+          "oracle_gain_ceiling_pp": 22.166666666666668,
+          "updates": 5306,
+          "wrong_to_wrong": 0
+        },
+        "lda": {
+          "blocks_lost": 0,
+          "blocks_won": 100,
+          "delta_pp": 30.203125000000004,
+          "gains": 6292,
+          "interval_95_pp": [
+            28.5625,
+            31.89075520833333
+          ],
+          "losses": 493,
+          "oracle_gain_ceiling_pp": 32.770833333333336,
+          "updates": 6785,
+          "wrong_to_wrong": 0
+        },
+        "lda2": {
+          "blocks_lost": 0,
+          "blocks_won": 100,
+          "delta_pp": 29.953124999999996,
+          "gains": 6266,
+          "interval_95_pp": [
+            28.453125,
+            31.46875
+          ],
+          "losses": 515,
+          "oracle_gain_ceiling_pp": 32.635416666666664,
+          "updates": 6781,
+          "wrong_to_wrong": 0
+        },
+        "local_affine": {
+          "blocks_lost": 58,
+          "blocks_won": 41,
+          "delta_pp": -1.4895833333333337,
+          "gains": 1276,
+          "interval_95_pp": [
+            -3.020833333333333,
+            0.015625000000000083
+          ],
+          "losses": 1562,
+          "oracle_gain_ceiling_pp": 6.645833333333333,
+          "updates": 2838,
+          "wrong_to_wrong": 0
+        },
+        "logistic": {
+          "blocks_lost": 0,
+          "blocks_won": 100,
+          "delta_pp": 30.51041666666667,
+          "gains": 6370,
+          "interval_95_pp": [
+            28.85924479166667,
+            32.22395833333333
+          ],
+          "losses": 512,
+          "oracle_gain_ceiling_pp": 33.177083333333336,
+          "updates": 6882,
+          "wrong_to_wrong": 0
+        },
+        "qda": {
+          "blocks_lost": 0,
+          "blocks_won": 100,
+          "delta_pp": 28.750000000000004,
+          "gains": 5997,
+          "interval_95_pp": [
+            26.828125,
+            30.703255208333335
+          ],
+          "losses": 477,
+          "oracle_gain_ceiling_pp": 31.234374999999996,
+          "updates": 6474,
+          "wrong_to_wrong": 0
+        },
+        "svm": {
+          "blocks_lost": 0,
+          "blocks_won": 100,
+          "delta_pp": 28.78645833333333,
+          "gains": 6327,
+          "interval_95_pp": [
+            27.114583333333336,
+            30.557421874999996
+          ],
+          "losses": 800,
+          "oracle_gain_ceiling_pp": 32.953125,
+          "updates": 7127,
+          "wrong_to_wrong": 0
+        },
+        "trees": {
+          "blocks_lost": 4,
+          "blocks_won": 96,
+          "delta_pp": 22.510416666666664,
+          "gains": 5177,
+          "interval_95_pp": [
+            20.177083333333332,
+            24.80208333333333
+          ],
+          "losses": 855,
+          "oracle_gain_ceiling_pp": 26.963541666666668,
+          "updates": 6032,
+          "wrong_to_wrong": 0
+        },
+        "ungated_four": {
+          "blocks_lost": 0,
+          "blocks_won": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "interval_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 0.0,
+          "updates": 0,
+          "wrong_to_wrong": 0
+        }
+      },
+      "queries": 19200,
+      "worlds": 100
+    },
+    "turn": {
+      "ba_percent": {
+        "center": 43.84895833333333,
+        "cv_champion": 45.59375,
+        "gated_affine": 44.947916666666664,
+        "gated_exact": 44.46875,
+        "gated_four": 44.46875,
+        "gated_one": 44.526041666666664,
+        "gated_zero": 43.84895833333333,
+        "knn": 45.229166666666664,
+        "lda": 34.026041666666664,
+        "lda2": 35.802083333333336,
+        "local_affine": 45.661458333333336,
+        "logistic": 33.984375,
+        "qda": 34.109375,
+        "svm": 38.354166666666664,
+        "trees": 42.833333333333336,
+        "ungated_four": 44.46875
+      },
+      "champion_counts": {
+        "knn": 2,
+        "local_affine": 97,
+        "trees": 1
+      },
+      "gate_open": 100,
+      "mean_cv_four_percent": 99.475,
+      "mean_support": 0.99625,
+      "median_fragment_ratio_per_world": 8.309511982595742,
+      "median_worst_sine_per_world": 0.10587326158614413,
+      "primary_minus_control": {
+        "center": {
+          "blocks_lost": 43,
+          "blocks_won": 54,
+          "delta_pp": 0.6197916666666666,
+          "gains": 2850,
+          "interval_95_pp": [
+            -0.375,
+            1.6145833333333335
+          ],
+          "losses": 2731,
+          "oracle_gain_ceiling_pp": 14.84375,
+          "updates": 5581,
+          "wrong_to_wrong": 0
+        },
+        "cv_champion": {
+          "blocks_lost": 62,
+          "blocks_won": 33,
+          "delta_pp": -1.1250000000000002,
+          "gains": 1094,
+          "interval_95_pp": [
+            -1.651041666666667,
+            -0.609375
+          ],
+          "losses": 1310,
+          "oracle_gain_ceiling_pp": 5.697916666666666,
+          "updates": 2404,
+          "wrong_to_wrong": 0
+        },
+        "gated_affine": {
+          "blocks_lost": 46,
+          "blocks_won": 31,
+          "delta_pp": -0.47916666666666663,
+          "gains": 291,
+          "interval_95_pp": [
+            -0.7656250000000001,
+            -0.20833333333333331
+          ],
+          "losses": 383,
+          "oracle_gain_ceiling_pp": 1.515625,
+          "updates": 674,
+          "wrong_to_wrong": 0
+        },
+        "gated_exact": {
+          "blocks_lost": 0,
+          "blocks_won": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "interval_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 0.0,
+          "updates": 0,
+          "wrong_to_wrong": 0
+        },
+        "gated_one": {
+          "blocks_lost": 15,
+          "blocks_won": 6,
+          "delta_pp": -0.05729166666666665,
+          "gains": 9,
+          "interval_95_pp": [
+            -0.13020833333333331,
+            0.010416666666666668
+          ],
+          "losses": 20,
+          "oracle_gain_ceiling_pp": 0.046875,
+          "updates": 29,
+          "wrong_to_wrong": 0
+        },
+        "gated_zero": {
+          "blocks_lost": 43,
+          "blocks_won": 54,
+          "delta_pp": 0.6197916666666666,
+          "gains": 2850,
+          "interval_95_pp": [
+            -0.375,
+            1.6145833333333335
+          ],
+          "losses": 2731,
+          "oracle_gain_ceiling_pp": 14.84375,
+          "updates": 5581,
+          "wrong_to_wrong": 0
+        },
+        "knn": {
+          "blocks_lost": 48,
+          "blocks_won": 47,
+          "delta_pp": -0.7604166666666669,
+          "gains": 2373,
+          "interval_95_pp": [
+            -1.6876302083333339,
+            0.1666666666666666
+          ],
+          "losses": 2519,
+          "oracle_gain_ceiling_pp": 12.359375,
+          "updates": 4892,
+          "wrong_to_wrong": 0
+        },
+        "lda": {
+          "blocks_lost": 1,
+          "blocks_won": 99,
+          "delta_pp": 10.442708333333332,
+          "gains": 4775,
+          "interval_95_pp": [
+            9.494661458333331,
+            11.40625
+          ],
+          "losses": 2770,
+          "oracle_gain_ceiling_pp": 24.869791666666664,
+          "updates": 7545,
+          "wrong_to_wrong": 0
+        },
+        "lda2": {
+          "blocks_lost": 4,
+          "blocks_won": 96,
+          "delta_pp": 8.666666666666666,
+          "gains": 4100,
+          "interval_95_pp": [
+            7.703125000000001,
+            9.645833333333334
+          ],
+          "losses": 2436,
+          "oracle_gain_ceiling_pp": 21.354166666666664,
+          "updates": 6536,
+          "wrong_to_wrong": 0
+        },
+        "local_affine": {
+          "blocks_lost": 64,
+          "blocks_won": 32,
+          "delta_pp": -1.1927083333333335,
+          "gains": 1094,
+          "interval_95_pp": [
+            -1.7239583333333335,
+            -0.671875
+          ],
+          "losses": 1323,
+          "oracle_gain_ceiling_pp": 5.697916666666666,
+          "updates": 2417,
+          "wrong_to_wrong": 0
+        },
+        "logistic": {
+          "blocks_lost": 1,
+          "blocks_won": 99,
+          "delta_pp": 10.484375,
+          "gains": 4830,
+          "interval_95_pp": [
+            9.541666666666664,
+            11.442708333333332
+          ],
+          "losses": 2817,
+          "oracle_gain_ceiling_pp": 25.156250000000004,
+          "updates": 7647,
+          "wrong_to_wrong": 0
+        },
+        "qda": {
+          "blocks_lost": 1,
+          "blocks_won": 99,
+          "delta_pp": 10.359375,
+          "gains": 4618,
+          "interval_95_pp": [
+            9.395833333333334,
+            11.333463541666669
+          ],
+          "losses": 2629,
+          "oracle_gain_ceiling_pp": 24.052083333333332,
+          "updates": 7247,
+          "wrong_to_wrong": 0
+        },
+        "svm": {
+          "blocks_lost": 12,
+          "blocks_won": 86,
+          "delta_pp": 6.114583333333334,
+          "gains": 3996,
+          "interval_95_pp": [
+            5.072916666666667,
+            7.182291666666666
+          ],
+          "losses": 2822,
+          "oracle_gain_ceiling_pp": 20.8125,
+          "updates": 6818,
+          "wrong_to_wrong": 0
+        },
+        "trees": {
+          "blocks_lost": 39,
+          "blocks_won": 55,
+          "delta_pp": 1.635416666666667,
+          "gains": 3054,
+          "interval_95_pp": [
+            0.5625,
+            2.755208333333333
+          ],
+          "losses": 2740,
+          "oracle_gain_ceiling_pp": 15.90625,
+          "updates": 5794,
+          "wrong_to_wrong": 0
+        },
+        "ungated_four": {
+          "blocks_lost": 0,
+          "blocks_won": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "interval_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "oracle_gain_ceiling_pp": 0.0,
+          "updates": 0,
+          "wrong_to_wrong": 0
+        }
+      },
+      "queries": 19200,
+      "worlds": 100
+    }
+  },
+  "go": false,
+  "hard_checks": "passed",
+  "positive": {
+    "ba_percent": {
+      "center": 69.64322916666667,
+      "cv_champion": 93.6875,
+      "gated_affine": 95.54947916666666,
+      "gated_exact": 93.40104166666666,
+      "gated_four": 93.40104166666666,
+      "gated_one": 93.47395833333333,
+      "gated_zero": 69.64322916666667,
+      "knn": 74.85677083333333,
+      "lda": 54.809895833333336,
+      "lda2": 60.14843749999999,
+      "local_affine": 94.04166666666667,
+      "logistic": 54.43489583333333,
+      "qda": 57.018229166666664,
+      "svm": 60.6328125,
+      "trees": 67.8125,
+      "ungated_four": 93.40104166666666
+    },
+    "champion_counts": {
+      "knn": 4,
+      "local_affine": 193,
+      "trees": 3
+    },
+    "gate_open": 200,
+    "mean_cv_four_percent": 99.1234375,
+    "mean_support": 0.99625,
+    "median_fragment_ratio_per_world": 8.309511982595742,
+    "median_worst_sine_per_world": 0.10643222701489155,
+    "primary_minus_control": {
+      "center": {
+        "blocks_lost": 0,
+        "blocks_won": 100,
+        "delta_pp": 23.757812499999996,
+        "gains": 10397,
+        "interval_95_pp": [
+          22.398372395833338,
+          25.15364583333333
+        ],
+        "losses": 1274,
+        "oracle_gain_ceiling_pp": 27.075520833333332,
+        "updates": 11671,
+        "wrong_to_wrong": 0
+      },
+      "cv_champion": {
+        "blocks_lost": 54,
+        "blocks_won": 43,
+        "delta_pp": -0.2864583333333334,
+        "gains": 1821,
+        "interval_95_pp": [
+          -1.0963541666666667,
+          0.5260416666666666
+        ],
+        "losses": 1931,
+        "oracle_gain_ceiling_pp": 4.7421875,
+        "updates": 3752,
+        "wrong_to_wrong": 0
+      },
+      "gated_affine": {
+        "blocks_lost": 86,
+        "blocks_won": 12,
+        "delta_pp": -2.1484375,
+        "gains": 399,
+        "interval_95_pp": [
+          -2.588541666666667,
+          -1.7108723958333336
+        ],
+        "losses": 1224,
+        "oracle_gain_ceiling_pp": 1.0390625,
+        "updates": 1623,
+        "wrong_to_wrong": 0
+      },
+      "gated_exact": {
+        "blocks_lost": 0,
+        "blocks_won": 0,
+        "delta_pp": 0.0,
+        "gains": 0,
+        "interval_95_pp": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "oracle_gain_ceiling_pp": 0.0,
+        "updates": 0,
+        "wrong_to_wrong": 0
+      },
+      "gated_one": {
+        "blocks_lost": 32,
+        "blocks_won": 16,
+        "delta_pp": -0.07291666666666664,
+        "gains": 41,
+        "interval_95_pp": [
+          -0.13020833333333331,
+          -0.01822916666666666
+        ],
+        "losses": 69,
+        "oracle_gain_ceiling_pp": 0.10677083333333333,
+        "updates": 110,
+        "wrong_to_wrong": 0
+      },
+      "gated_zero": {
+        "blocks_lost": 0,
+        "blocks_won": 100,
+        "delta_pp": 23.757812499999996,
+        "gains": 10397,
+        "interval_95_pp": [
+          22.398372395833338,
+          25.15364583333333
+        ],
+        "losses": 1274,
+        "oracle_gain_ceiling_pp": 27.075520833333332,
+        "updates": 11671,
+        "wrong_to_wrong": 0
+      },
+      "knn": {
+        "blocks_lost": 1,
+        "blocks_won": 99,
+        "delta_pp": 18.544270833333332,
+        "gains": 8410,
+        "interval_95_pp": [
+          17.145768229166663,
+          19.924479166666664
+        ],
+        "losses": 1289,
+        "oracle_gain_ceiling_pp": 21.901041666666668,
+        "updates": 9699,
+        "wrong_to_wrong": 0
+      },
+      "lda": {
+        "blocks_lost": 0,
+        "blocks_won": 100,
+        "delta_pp": 38.59114583333334,
+        "gains": 15323,
+        "interval_95_pp": [
+          37.67968750000001,
+          39.52864583333333
+        ],
+        "losses": 504,
+        "oracle_gain_ceiling_pp": 39.903645833333336,
+        "updates": 15827,
+        "wrong_to_wrong": 0
+      },
+      "lda2": {
+        "blocks_lost": 0,
+        "blocks_won": 100,
+        "delta_pp": 33.252604166666664,
+        "gains": 13395,
+        "interval_95_pp": [
+          32.16406249999999,
+          34.33079427083334
+        ],
+        "losses": 626,
+        "oracle_gain_ceiling_pp": 34.8828125,
+        "updates": 14021,
+        "wrong_to_wrong": 0
+      },
+      "local_affine": {
+        "blocks_lost": 55,
+        "blocks_won": 42,
+        "delta_pp": -0.640625,
+        "gains": 1741,
+        "interval_95_pp": [
+          -1.4401041666666665,
+          0.14583333333333337
+        ],
+        "losses": 1987,
+        "oracle_gain_ceiling_pp": 4.533854166666667,
+        "updates": 3728,
+        "wrong_to_wrong": 0
+      },
+      "logistic": {
+        "blocks_lost": 0,
+        "blocks_won": 100,
+        "delta_pp": 38.96614583333333,
+        "gains": 15484,
+        "interval_95_pp": [
+          38.059895833333336,
+          39.893229166666664
+        ],
+        "losses": 521,
+        "oracle_gain_ceiling_pp": 40.32291666666667,
+        "updates": 16005,
+        "wrong_to_wrong": 0
+      },
+      "qda": {
+        "blocks_lost": 0,
+        "blocks_won": 100,
+        "delta_pp": 36.38281249999999,
+        "gains": 14485,
+        "interval_95_pp": [
+          35.22395833333334,
+          37.533854166666664
+        ],
+        "losses": 514,
+        "oracle_gain_ceiling_pp": 37.721354166666664,
+        "updates": 14999,
+        "wrong_to_wrong": 0
+      },
+      "svm": {
+        "blocks_lost": 0,
+        "blocks_won": 100,
+        "delta_pp": 32.76822916666667,
+        "gains": 13547,
+        "interval_95_pp": [
+          31.65885416666667,
+          33.9037109375
+        ],
+        "losses": 964,
+        "oracle_gain_ceiling_pp": 35.278645833333336,
+        "updates": 14511,
+        "wrong_to_wrong": 0
+      },
+      "trees": {
+        "blocks_lost": 0,
+        "blocks_won": 100,
+        "delta_pp": 25.58854166666666,
+        "gains": 10871,
+        "interval_95_pp": [
+          23.833333333333336,
+          27.32291666666667
+        ],
+        "losses": 1045,
+        "oracle_gain_ceiling_pp": 28.309895833333332,
+        "updates": 11916,
+        "wrong_to_wrong": 0
+      },
+      "ungated_four": {
+        "blocks_lost": 0,
+        "blocks_won": 0,
+        "delta_pp": 0.0,
+        "gains": 0,
+        "interval_95_pp": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "oracle_gain_ceiling_pp": 0.0,
+        "updates": 0,
+        "wrong_to_wrong": 0
+      }
+    },
+    "queries": 38400,
+    "worlds": 200
+  },
+  "protocol_sha256": "4f318f3fd9e0121fcd087d1df5ca855509d81da403fe379147c10f4306d3eb38",
+  "stage": "evaluation"
+}
