@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "question": "Can jointly agreeing on a one-to-one channel allocation improve classification beyond the calibrated load range, relative to a predictive mixture with independently allocated response directions?",
+  "evidence_level": "Synthetic mechanism test after explicit development. No real device, field data or external labels. Each static method receives the same labels, calibration coordinates and observed query load. Nominal hyperparameters are public to all controls. The true wiring, realized coefficients, family and external labels are withheld.",
+  "development": "Pilot simulations of related designs used seeds 0 to 23 with RNG offsets near 12847 and a direct permutation sum at seven classes. Final design development seeds 1010 to 1033 inclusive. The independent-support contrast was chosen on these development simulations. Other controls include very close approximations and are reported separately.",
+  "evaluation": {
+    "seed_start": 251001,
+    "blocks": 200,
+    "domain": 26027001,
+    "positive": ["assigned", "perturbed"],
+    "negative": ["collisions", "saturation", "reverse", "null"],
+    "parameters": {"classes": 8, "gain": 2.0, "noise_sd": 1.0, "intercept_sd": 0.45, "shared_slope_sd": 0.8, "test_conditions": [1.6, 2.4], "test_per_class": 32},
+    "design": "Four repeats at each of -sqrt(0.1025), -0.15, 0.15, sqrt(0.1025). Each observation has one exact observed load and K responses. Test loads are signed uniform over the given magnitudes, balanced class counts. Conditional on class c, z=a_c+t*(b+gain*e_{permutation(c)})+Gaussian noise. Independent spherical Gaussian random intercepts a_c, common Gaussian drift b, uniform permutation of channels. The same allocation is used for all t. Fixed input order on train encodes load and allowed fragments, not wiring.",
+    "perturbed": "Independent class gains multiplied by U[0.8,1.2], 10 percent spillover to next cyclic response, and Gaussian channel noise with 0.15 cyclic first-order moving average scaled to unit variance.",
+    "collisions": "Replace bijection by independent uniform support with replacement.",
+    "saturation": "Same calibration, loads and labels as assigned. Clip load to [-0.4,0.4] in the selective response only at evaluation.",
+    "reverse": "Same calibration, loads and labels as assigned. Reverse sign of the selective response at evaluation.",
+    "null": "No selective response. Common slope only."
+  },
+  "methods": {
+    "candidate": "joint",
+    "primary_control": "independent",
+    "nominal": "All designs use the same fixed hyperparameters, with centered design and spherical nominal priors as specified above. No fitting or tuning across worlds. Matrix of class slopes S, slope noise variance v. Posterior means A for intercepts and B for common slope using column sums of S minus nominal gain h. Predictive component means A_c+t(B+h*e_j), common variance w including intercept and drift uncertainty.",
+    "allocation": "Use edge weights from the posterior over bijections with logits h*S/v, computed by the subset dynamic program and backward probability propagation. Independent control changes only the edge weights to row softmax of h*(S-B)/v, preserving the common drift estimate. Both perform full posterior predictive mixing prior to label selection.",
+    "factorial": "Two allocations (joint or independent) crossed with two readouts (integrated predictive likelihood or single posterior mean line). Also report MAP matching, largest weighted component, Sinkhorn scaling after 64 cycles with temperatures 1, 0.65 and 1.35, diagonal and full moment-matched Gaussian classes, and a product of Bernoulli channel shifts.",
+    "geometric": "All eight combinations of local vs class-pooled PCA, unbounded vs half-length 3 and unconstrained vs eigenratio 2 plus worst omitted replicate angular sine 0.35. Local fragments partition by negative vs positive load. Report Gaussian residual mixtures of the unguarded lines. Further controls include common OLS, per-class OLS, partial pooling, shared posterior slope and centroids.",
+    "generic": "Shrinkage LDA, QDA reg_param=0.1, degree-two polynomial LDA with shrinkage, default RBF-SVM, logistic regression, 5-NN and ExtraTreesClassifier with 24 trees and fixed seed. No grid search.",
+    "approximation_check": "For the largest weighted component in each class compute the upper factor K on the class likelihood. Also test a tighter factor 1+(K-1)*exp(second-largest minus largest log component). Count strict certificates for the winning max-component label against every competitor upper bound. Test zero contradictions against full mixture. This diagnostic is not timed as a speedup."
+  },
+  "decision": {
+    "primary_metric": "Balanced accuracy in percentage points, paired within seed. Equal weights across assigned and perturbed within each seed. Arithmetic mean of 200 blocks, percentile interval from 10000 complete paired resamples using NumPy default_rng(74511).",
+    "conditional_success": "Require mean joint minus independent >= 2 pp AND lower 95 percent interval above zero on pooled positive geometries AND positive mean on both separately. All roster, probability and certificate checks must pass. Failure closes this claim. Success supports only allocation structure versus this control.",
+    "stronger_claim": "Require the same criteria against every other listed control to claim practical superiority over the full roster. No selection of best comparator on evaluation. Report all, including ties and losses. No general claim about the strongest possible algorithm.",
+    "outputs": "Archive per-query predictions and input digests, probability diagnostics, class counts, gains, losses and wrong-to-wrong changes, and all paired intervals including negative regimes. Sample sizes refer to worlds, not repeated rows. Negative regimes cannot be used to select the method.",
+    "execution": "One evaluation after public protocol lock. Root uv.lock, CPU only, one BLAS thread per worker, at most three workers. Separate read-only audit from prediction archive. New analysis after results is exploratory."
+  }
+}
