@@ -25,10 +25,26 @@ If the class is unavailable, the source has a portable 10-point version with a s
 - [The full benchmark](../crossing_results/verified_full_run.json) retains row-level verdicts, setup, timing samples, code hashes and numerical diagnostics. [The summary](../crossing_results/verified_full_summary.json) records exact totals and linear amortization projections. [The generated table](verified_full_table.tex) is read directly by LaTeX.
 - The example in Figure 1 uses the exact site coordinates and a TikZ evaluation of the upper-pair balance. The proof gives the exact root. A plotted zero or an approximate numerical cancellation does not certify reflection symmetry.
 
+### Sensitivity of the overlap quadrature
+
+The archived comparison doubles both the tangential and overlap quadrature orders from 128 to 256. To isolate the additional order-512 overlap check reported in the article, run the following from the repository root. The other integrals stay fixed. Each cell's overlap enters the union mass with a minus sign. The result is a sensitivity estimate for the lower and upper masses.
+
+~~~powershell
+@'
+import numpy as np
+from tools.switching_mass_validation import overlap_masses
+
+for t in (0.08, 0.005):
+    change = sum(np.subtract(overlap_masses(j, t, 256), overlap_masses(j, t, 512))
+                 for j in range(3))
+    print(t, change)
+'@ | uv run --frozen python -B -
+~~~
+
 ## Before journal submission
 
 1. Confirm authors, affiliations, contact details, acknowledgments, funding and conflicts with the human contributors. Supply the author list and running author header in the LaTeX source.
 2. Review every claim, source and computation. In particular, check the algebraic grouping argument and the conditional consequence of the two December 2026 preprints. The article gives its own proof for affine boundaries.
 3. Review the disclosure under the [SIAM AI policy](https://epubs.siam.org/artificial-intelligence). The human authors must explicitly accept responsibility and add the required confirmation themselves. The draft does not attest on their behalf.
-4. Check the [SIMODS instructions](https://epubs.siam.org/journal/simods/instructions-for-authors) again, including length after authors and funding are entered, overlapping reports, cover letter, supplementary files and permissions. Verify a permanent version of the repository and replace moving code links by durable release links when available.
+4. Check the [SIMODS instructions](https://epubs.siam.org/journal/simods/instructions-for-authors) again, including length after authors and funding are entered, overlapping reports, cover letter, supplementary files and permissions. The article links to [v0.10.0](https://github.com/AdamCage/gravitational-decision-maps/tree/v0.10.0) for the numerical evidence. Check the linked artifacts against any archival deposit before submission.
 5. The public comparison addresses verified decision changes. A different paper would be needed for a claim of improved classification under a new target law. Neither a favorable timing sample nor a low rate of decision changes establishes that claim.

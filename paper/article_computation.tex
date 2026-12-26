@@ -9,17 +9,24 @@ Use three sites in the plane, at $(0.65,0.25)$, $(-0.35,0.55)$ and
 $(0.25,-0.65)$. Set their masses
 to $1,0.8,1.2$ and $\beta=0.3$. Use their affine power diagram
 and the query density $\rho(x)=\frac9{16}(1-x_1^2)_+(1-x_2^2)_+$.
-We approximate the endpoint event by inverting terminal boundaries
-along normal fibers with bisection and fourth-order Runge--Kutta
-integration. The comparison refines 12 steps to 24 and 128 quadrature
-nodes per tangential subinterval to 256. At $T=0.08$ the estimated
-switch mass is $0.007604$, the leading flux prediction is $0.007617$,
-and the two certificate masses are $0.007286$ and $0.008463$.
-At $T=0.005$ the corresponding values are $0.000476027$,
-$0.000476081$, $0.000474741$ and $0.000479169$. Across $T=0.08,0.04,0.02,0.01,0.005$,
-the estimated gap divided by $T^2$ ranges from
-$0.177$ to $0.184$. These are numerical integrals, without interval
-guarantees on the masses.
+We invert terminal boundaries along normal fibers by bisection and
+fourth-order Runge--Kutta integration. For each initial cell we
+subtract the overlap between the two certificate strips by product
+quadrature in the two signed distances. We double the number of
+integration steps from 12 to 24 and the Gauss--Legendre order from
+128 to 256 on each tangential subinterval and each overlap axis.
+
+On the finer grid at $T=0.08$, the switch mass and its leading
+prediction are approximately $0.00760$ and $0.00762$. The certificate
+masses are about $0.00729$ and $0.00846$. At $T=0.005$ the corresponding
+values are $0.000476$, $0.000476$, $0.000475$ and $0.000479$.
+The larger absolute change in either certificate mass under refinement
+is $2.12\times10^{-6}$ and $3.09\times10^{-8}$ at the two respective
+horizons. Increasing only the overlap order from 256 to 512 changes
+the upper mass at $T=0.08$ by a further $4.78\times10^{-6}$.
+These fixed-grid differences are not error bounds. Across the five
+horizons $0.08,0.04,0.02,0.01,0.005$ the estimated gap divided
+by $T^2$ is about $0.18$.
 
 \subsection{A global obstruction in every fitted model}
 We use previously examined data from Iris, Letter Recognition and
@@ -154,13 +161,15 @@ setup. Time and coverage must be read together.}
 \end{table}
 
 At $T=0.15$ the hybrid leaves 11 queries unresolved, all in Letter.
+Letter accounts for $92.6$--$92.7\%$ of query time for integration
+alone across the three repetitions at this horizon.
 An earlier timing study on 725 selected queries resolved every one
 at this horizon. The full comparison includes 3,908 additional rows.
 At $T=0.50$ and $1.25$ the hybrid leaves 73 and 252 rows unresolved,
-respectively. Compared with integration alone, its extra coverage
-is 15, 17 and 3 queries across the three horizons. These comparisons
-use equal precision and integration budgets. The methods resolve
-different sets of queries. Neither stage recorded an arithmetic
+respectively. The hybrid retains every verdict of integration alone
+and resolves 15, 17 and 3 additional queries at the respective
+horizons. All additional verdicts certify stability. The comparison
+uses equal precision and integration budgets. Neither stage recorded an arithmetic
 failure in this comparison. DOP853 checkpoints contradicted no
 verdict. They cannot certify a continuous trajectory.
 
@@ -203,21 +212,19 @@ parallel facets, growing prototype sets or finite-precision encodings.
 The large-horizon results and quartic preparation cost limit any
 general claim about computational savings.
 
-A decision audit and a prediction problem require different evidence.
 A verified terminal loss may correct an initial error. To establish
-a benefit of iterative transport one would need a target label law,
-a comparison with a matched single update and independent evaluation
-of the learned choices. Equation~\eqref{eq:risk-sign} explains why
-first-order changes alone cannot distinguish the two algorithms.
+a predictive benefit of iterative transport requires a target label
+law, comparison with a matched single update and independent evaluation.
+By \eqref{eq:risk-sign}, both algorithms have the same initial risk derivative.
 
 \articleheading{Data and code availability}
-The \href{https://github.com/AdamCage/gravitational-decision-maps}{project
-repository} contains the source digests, dependency lock, numerical
+The \href{https://github.com/AdamCage/gravitational-decision-maps/tree/v0.10.0}{project
+repository (v0.10.0)} contains the source digests, dependency lock, numerical
 fixtures, query-level verdicts and raw timing samples. The
-\href{https://github.com/AdamCage/gravitational-decision-maps/blob/main/paper/check_facet_witnesses.py}{rational witness script}
+\href{https://github.com/AdamCage/gravitational-decision-maps/blob/v0.10.0/paper/check_facet_witnesses.py}{rational witness script}
 checks every closest pair used here. Separate drivers reproduce
-the \href{https://github.com/AdamCage/gravitational-decision-maps/blob/main/tools/switching_mass_validation.py}{flux computation}
-and \href{https://github.com/AdamCage/gravitational-decision-maps/blob/main/tools/verified_full_run.py}{full comparison}.
+the \href{https://github.com/AdamCage/gravitational-decision-maps/blob/v0.10.0/tools/switching_mass_validation.py}{flux computation}
+and \href{https://github.com/AdamCage/gravitational-decision-maps/blob/v0.10.0/tools/verified_full_run.py}{full comparison}.
 The accompanying technical report covers earlier restoration and
 classification experiments.
 

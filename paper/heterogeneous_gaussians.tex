@@ -89,6 +89,19 @@ on $E$. This gives \eqref{eq:heterogeneous-balance}, which also
 suffices for tangency.
 \end{proof}
 
+\ifdefined\FocusedPaper
+For $\dim E>0$, the independence used here also follows from
+first-order identifiability of Gaussian mixtures
+\cite[Definition~3.1 and Theorem~3.4(a)]{ho}. Completing the square
+gives a Gaussian density on $E$ up to scale, with mean
+$m_G=Q_G^{-1}u_G$ and covariance $Q_G^{-1}$. Its mean derivative is
+the density times $Q_G(y-m_G)$, so the density and its mean derivatives
+span all affine multiples of $e^{q_G}$. The facet calculation determines
+which components coalesce under restriction and which normal derivatives
+must balance within each group. Section~\ref{sec:algebraic} further
+separates the constant terms for algebraic inputs.
+
+\fi
 A singleton group contributes zero only when its center lies in $H$ and
 $n$ is an eigenvector of its precision. Components with identical
 tangential quadratics can cancel even when reflection does not

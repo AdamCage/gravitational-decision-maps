@@ -136,7 +136,13 @@ This preserves each open halfspace. For $\alpha=1$ the result holds
 if the driving prototypes have nonzero spread in the normal direction
 of every facet, as they do with one site per class in the power diagram.
 Then the derivative is strictly positive by the posterior variance
-identity. Thus one ordinary Gaussian mean-shift step, one exponential
+identity.
+\ifdefined\FocusedPaper
+Thus, under this spread condition, one ordinary Gaussian mean-shift
+step, one exponential
+\else
+Thus one ordinary Gaussian mean-shift step, one exponential
+\fi
 Euler step of positive finite length, and the exact flow have the same
 condition for global preservation, although they can transport
 individual queries differently.
@@ -198,7 +204,13 @@ Thus every Voronoi facet is supported on a reflecting hyperplane.
 \end{proof}
 
 Reflection symmetry can also preserve some multicenter classifiers.
+\ifdefined\FocusedPaper
+Take distinct directions $a_c$ in one orbit of a finite orthogonal
+reflection group fixing the origin. They lie on a sphere centered
+at the origin. Use this same center for all dilations.
+\else
 Take directions $a_c$ on a common sphere forming a reflection-group orbit.
+\fi
 For each class use prototypes $\lambda_j a_c$ with $\lambda_j>0$ and
 weights $w_j>0$ common across classes. The class scores depend on $c$
 through the same strictly increasing function of $a_c^\top x$ after
@@ -330,11 +342,20 @@ invertible there. This yields the stated balances. Conversely these
 balances make the field tangent, and uniqueness preserves the cells.
 \end{proof}
 
+\ifdefined\FocusedPaper
+For the Gaussian readout with the same precision $P$ and one site
+per class, the face normals are proportional to
+\else
 For one site per class the face normals are proportional to
+\fi
 $P(a_b-a_a)$. If $P$ is not a multiple of the identity, almost every
 site pair has a difference that is not an eigenvector, so even a
 generic binary readout admits switches at every positive time.
+\ifdefined\FocusedPaper
+For instance take $P=\operatorname{diag}(2,1)$ and equal masses at
+\else
 For instance take $P=\operatorname{diag}(2,1)$ and equal sites
+\fi
 $\pm(1,1)$. On their tie plane $2x_1+x_2=0$ the posterior mean is zero.
 At $(1,-2)$, the Euclidean field is $(-2,2)$, which has nonzero
 normal component. The preconditioned field $\mu-x$, obtained by

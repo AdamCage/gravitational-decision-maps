@@ -7,9 +7,10 @@ floating-point encodings interpreted as exact real parameters.
 
 \begin{theorem}[Algebraic facet test]
 \label{thm:algebraic}
-Assume the fixed affine scores, sites and positive definite precision
-matrices have real algebraic coefficients, and that the masses are
-algebraic up to a common positive factor. In the notation of
+Let the fixed readout have distinct affine score functions as in
+Theorem~\ref{thm:flat}. Assume their coefficients, the sites and the
+positive definite precision matrices are real algebraic, and the masses
+are algebraic up to a common positive factor. In the notation of
 Theorem~\ref{thm:heterogeneous}, choose algebraic $o,n$ and group
 components on each facet by identical triples $(Q_i,u_i,c_i)$.
 Preservation of every strict decision at one common positive time
@@ -65,7 +66,7 @@ mixture density is not reflection invariant. Its odd part in $x_1$
 is proportional to
 $e^{-x_2^2}(e^{-2x_1^2}-e^{-x_1^2})\sinh(x_1x_2)$.
 
-\articleheading{Exact implementation for rational data}
+\articleheading{A decision procedure for rational data}
 First discard functions with empty strict cell using linear feasibility.
 For each remaining pair, impose equality of its two scores and require
 their common value to exceed all others by at least $\delta$. Maximize
@@ -77,10 +78,10 @@ coordinates. Equality of these matrices is equivalent to equality of
 the restrictions. Group by exact equality and sum the rational
 coefficients in \eqref{eq:algebraic}. This gives a polynomial-time
 decision procedure in the rational input length by polynomial-time
-linear programming \cite{khachiyan}. In particular, no tolerance for
-merging close projections is needed. This statement concerns exact
-recognition of global invariance. Certifying a particular query
-can still require bounds on exponentials.
+linear programming \cite{khachiyan}. This is a theoretical procedure.
+The script in Section~\ref{sec:verified} checks only a sufficient
+obstruction on one facet of each fitted model. Certifying a particular
+query can still require bounds on exponentials.
 
 \subsection{The role of non-oscillation}\label{sec:nonosc}
 The local proof in Lemma~\ref{lem:sampled-tangency} uses the real
