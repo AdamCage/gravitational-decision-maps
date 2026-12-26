@@ -1,0 +1,122 @@
+\subsection{An exact test for algebraic inputs}
+\label{sec:algebraic}
+A finite sum of exponentials may be difficult to distinguish from
+zero. A structural simplification applies when the inputs are
+specified by algebraic numbers. This includes finite binary
+floating-point encodings interpreted as exact real parameters.
+
+\begin{theorem}[Algebraic facet test]
+\label{thm:algebraic}
+Assume the fixed affine scores, sites and positive definite precision
+matrices have real algebraic coefficients, and that the masses are
+algebraic up to a common positive factor. In the notation of
+Theorem~\ref{thm:heterogeneous}, choose algebraic $o,n$ and group
+components on each facet by identical triples $(Q_i,u_i,c_i)$.
+Preservation of every strict decision at one common positive time
+is equivalent to
+\begin{equation}
+ \sum_{i\in H'}w_i b_i=0,\qquad
+ \sum_{i\in H'}w_i v_i=0
+ \quad\text{for every such group }H'.
+ \label{eq:algebraic}
+\end{equation}
+For a common spherical variance this is equivalent to invariance of
+the weighted site measure under reflection in each facet hyperplane.
+\end{theorem}
+
+\begin{proof}
+A facet with equation $d^\top x=h$ admits $o=hd/\|d\|^2$ and
+$n=d/\|d\|$. All coefficients in the restricted exponents and
+derivatives are algebraic. Cancel the common factor in the masses.
+Within a fixed $(Q_i,u_i)$ group, collect the terms with the same
+$c_i$. The Lindemann--Weierstrass theorem \cite{eberl} makes the
+exponentials of distinct algebraic numbers linearly independent
+over the algebraic numbers. Apply this statement to the scalar
+balance and to each coordinate of the vector balance.
+This proves necessity of \eqref{eq:algebraic}. Summation after
+multiplication by $e^{c_i}$ proves sufficiency.
+
+In the spherical case the refined groups specify one tangential
+projection and one squared normal distance. For a nonzero distance,
+zero signed weighted offset means exactly equal aggregate mass on
+the two sides. Points in the plane are fixed by reflection.
+\end{proof}
+
+Thus for distinct equal-mass algebraic sites with their own Voronoi
+readout, a single algebraic variance suffices for the reflection
+conclusion of Corollary~\ref{cor:reflection}, regardless of its size.
+Every exceptional variance for such a configuration is transcendental.
+In particular, rounding $1/\log 3$ to a positive binary number while
+retaining the exact rhombus breaks global preservation. This conclusion
+has no quantitative lower bound on the resulting switch probability.
+For unequal masses, readout biases containing $\log w_i$ need separate
+attention. The theorem requires algebraic affine score differences.
+
+The spherical hypothesis in the reflection conclusion matters.
+On $H=\{x_1=0\}$ take two components centered at zero with equal
+coefficients and precisions
+\[
+ P_1=\begin{pmatrix}2&1\\1&2\end{pmatrix},\qquad
+ P_2=\begin{pmatrix}4&-1\\-1&2\end{pmatrix}.
+\]
+Both restricted exponents are $-x_2^2$. The normal derivatives of
+the exponents are $-x_2$ and $x_2$, so both balances hold. The
+mixture density is not reflection invariant. Its odd part in $x_1$
+is proportional to
+$e^{-x_2^2}(e^{-2x_1^2}-e^{-x_1^2})\sinh(x_1x_2)$.
+
+\articleheading{Exact implementation for rational data}
+First discard functions with empty strict cell using linear feasibility.
+For each remaining pair, impose equality of its two scores and require
+their common value to exceed all others by at least $\delta$. Maximize
+$\delta$ subject to $0\le\delta\le1$. A feasible positive value identifies
+a facet. On it use the projection $\Pi=I-dd^\top/(d^\top d)$ and the
+unnormalized normal $d$ for both derivative terms. This only multiplies
+both balances by a common scalar. Store $Q_i$ as $\Pi P_i\Pi$ in ambient
+coordinates. Equality of these matrices is equivalent to equality of
+the restrictions. Group by exact equality and sum the rational
+coefficients in \eqref{eq:algebraic}. This gives a polynomial-time
+decision procedure in the rational input length by polynomial-time
+linear programming \cite{khachiyan}. In particular, no tolerance for
+merging close projections is needed. This statement concerns exact
+recognition of global invariance. Certifying a particular query
+can still require bounds on exponentials.
+
+\subsection{The role of non-oscillation}\label{sec:nonosc}
+The local proof in Lemma~\ref{lem:sampled-tangency} uses the real
+spectrum at one equilibrium. A contraction combined with a rotation
+shows the limitation. In two dimensions the field $(-I+J)x$ with
+$J$ the quarter-turn matrix preserves each open half-plane through
+zero at time $2\pi$ but crosses its boundary in between.
+
+Ding \cite{ding} reports eventual constancy of analytic signs along
+analytic gradient trajectories with a singleton limit set.
+Do, Jentzen and Kuckuck \cite[Theorem~1.1]{do} report that a gradient
+trajectory of a definable potential visits any definable set in a
+finite union of intervals, allowing unbounded trajectories. Both are
+recent preprints. To make the overlap precise, we give a conditional
+consequence of the latter statement. None of the preceding proofs
+requires these results.
+
+Suppose the potential and a finite collection of distinct analytic
+scores on $\R^d$ are definable in one o-minimal structure and the
+analytic gradient flow is complete in both directions. Gaussian
+mixture log densities satisfy the definability condition in the real
+field with exponentiation \cite{wilkie}. Suppose
+$\Phi_T(C_i)\subseteq C_i$ for every strict cell $C_i$, with the
+same $T>0$. If $x\in C_i$, then $\Phi_{-kT}x\in\overline{C_i}$ for
+every positive integer $k$. Otherwise a neighborhood disjoint from
+$\overline{C_i}$ would map into $C_i$ at time $kT$. It contains a
+point of another strict class by analyticity and distinctness,
+contradicting preservation.
+
+By the stated non-oscillation result applied on the whole time axis,
+each score contrast between $i$ and a rival has constant sign for
+all sufficiently negative times. It cannot vanish on an interval by
+analyticity and strictness at time zero. It cannot be negative there
+by the preceding backward sequence. Hence $\Phi_s x\in C_i$ for
+all sufficiently negative $s$. For any $t$, start at $s=t-kT$ in
+this range and apply preservation $k$ times. This gives invariance
+without requiring regular or connected interfaces. It supplies
+neither the Gaussian balances nor an estimate of the mass that can
+change when invariance fails.

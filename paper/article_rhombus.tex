@@ -1,0 +1,46 @@
+Figure~\ref{fig:rhombus} shows the geometry and the cancellation
+in the upper pair.
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1.56cm,y=1.56cm,font=\small]
+\definecolor{plane}{RGB}{26,83,115}
+\definecolor{offset}{RGB}{163,64,26}
+% Vertices are perpendicular bisector intersections computed from p and q.
+\pgfmathsetmacro{\heightq}{sqrt(15)/2}
+\pgfmathsetmacro{\lowy}{3/sqrt(15)}
+\pgfmathsetmacro{\highy}{\heightq-\lowy}
+\coordinate (A) at (1,\lowy);
+\coordinate (B) at (1.5,\highy);
+\draw[black!35] (0,0)--(2,0)--(2.5,\heightq)--(.5,\heightq)--cycle;
+\draw[plane,thick] (1,-.28)--(A)--(B)--(1.5,2.3);
+\draw[plane,thick] (A)--(-.3,{\lowy+1.3/sqrt(15)});
+\draw[plane,thick] (B)--(2.8,{\highy-1.3/sqrt(15)});
+\draw[plane,dashed] (A)--(1,2.3) node[above] {$x_1=1$};
+\draw[offset,very thick] (.5,\heightq)--(2.5,\heightq);
+\node[offset,below] at (.7,\heightq) {$-\frac12$};
+\node[offset,below] at (1.9,\heightq) {$+\frac32$};
+\fill (0,0) circle (1.7pt) node[below] {$0$};
+\fill (2,0) circle (1.7pt) node[below] {$p$};
+\fill (.5,\heightq) circle (1.7pt) node[above] {$q$};
+\fill (2.5,\heightq) circle (1.7pt) node[above] {$p+q$};
+\begin{scope}[shift={(3.7,1)},x=1.86cm,y=4.05cm]
+\draw[->] (0,0)--(2.67,0) node[right] {$\beta$};
+\draw[->] (0,-.43)--(0,.55) node[above] {$B_u$};
+\foreach \x in {0.5,1.5,2.5}
+  \draw (\x,.015)--(\x,-.015) node[below] {\scriptsize $\x$};
+\foreach \y in {-0.3,0.3}
+  \draw (.03,\y)--(-.03,\y) node[left] {\scriptsize $\y$};
+\draw[offset,very thick,domain=.025:2.55,samples=95,variable=\u]
+   plot (\u,{-0.5*exp(-1/(8*\u))+1.5*exp(-9/(8*\u))});
+\fill[plane] ({1/ln(3)},0) circle (1.85pt);
+\draw[plane] ({1/ln(3)},-.02)--({1/ln(3)},-.22)
+   node[below] {$1/\log 3$};
+\end{scope}
+\end{tikzpicture}
+\caption{An invariant Voronoi partition without a mirror at $x_1=1$.
+Left, the five solid interior boundaries meet at two vertices.
+The dashed continuation of the lower bisector separates two sites
+with unequal offsets. Right, their signed balance crosses zero once.
+The sites and curve are drawn directly from the formulas.}
+\label{fig:rhombus}
+\end{figure}

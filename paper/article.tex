@@ -1,2 +1,169 @@
-\def\ArticleOnly{}
-\input{manuscript.tex}
+% Official review layout: python paper/build_article.py from the repository root.
+% Without the external class, tectonic article.tex also builds the 6 x 8 in version.
+\IfFileExists{siamonline250211.cls}{
+  % XeTeX writes PDF links through xdvipdfmx. breakurl emits PostScript specials.
+  \ifdefined\XeTeXversion
+    \makeatletter
+    \csname disable@package@load\endcsname{breakurl}{}
+    \makeatother
+  \fi
+  \documentclass[review,nohypdvips,onefignum,onetabnum]{siamonline250211}
+  \headers{Finite Facet Tests for Gaussian Flows}{Research manuscript}
+  \let\articleheading\paragraph
+}{
+  \documentclass[10pt]{article}
+  \usepackage[letterpaper,textwidth=6in,textheight=8in,centering]{geometry}
+  \usepackage{amsmath,amsthm,graphicx}
+  \usepackage[hidelinks]{hyperref}
+  \setlength{\emergencystretch}{2em}
+  \newenvironment{keywords}{\par\noindent\textbf{Key words.}\ }{\par}
+  \newenvironment{MSCcodes}{\par\noindent\textbf{MSC codes.}\ }{\par}
+  \newtheorem{theorem}{Theorem}[section]
+  \newtheorem{lemma}[theorem]{Lemma}
+  \newtheorem{corollary}[theorem]{Corollary}
+  \newtheorem{proposition}[theorem]{Proposition}
+}
+\usepackage{booktabs,amssymb,tikz}
+\providecommand{\articleheading}[1]{\paragraph{#1.}}
+\def\FocusedPaper{}
+\hypersetup{pdftitle={Finite Facet Tests and Verified Decision Changes in Gaussian Prototype Flows},
+ pdfsubject={Gaussian mean shift, invariant decision regions and validated integration}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title{Finite Facet Tests and Verified Decision Changes in Gaussian Prototype Flows}
+% The human authors must supply their names, affiliations and declarations.
+\author{\mbox{}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A Gaussian mean-shift flow can cross a decision boundary even when the
+readout and the field use the same prototypes. We characterize when a
+fixed affine classifier preserves every strict decision at a common
+positive time. A local argument at an equilibrium gives preservation
+at every finite time. Restricting the Gaussian components to each facet
+then gives finitely many balance equations, even for different precision
+matrices. For algebraic inputs the equations admit exact tests without
+evaluating exponentials. With spherical kernels these tests reduce to
+reflection symmetry. A four-site example shows how an exceptional
+transcendental bandwidth evades this constraint. When global invariance
+fails, we bound individual decisions from both sides. The bounds recover
+the leading probability flux across facets and leave at most quadratic
+unresolved mass at short times in exact arithmetic. An example attains
+this order. Across three public data sources, exact geometric witnesses
+rule out global preservation for every positive bandwidth. At time
+0.15 an outward-rounded facet test resolves 4,543 of 4,633 queries.
+Adding validated integration resolves 4,622. On this workload the
+combined procedure takes 5.59 seconds including setup, versus
+12.25 seconds for validated integration alone. At time 1.25 the
+combined procedure takes longer. These guarantees concern changes in
+a fixed decision and imply no gain in accuracy.
+\end{abstract}
+\begin{keywords}
+Gaussian mean shift, affine classification, reflection symmetry,
+invariant sets, validated integration
+\end{keywords}
+\begin{MSCcodes}
+34C45, 62H30, 65L70
+\end{MSCcodes}
+
+\section{Introduction}
+Suppose a feature vector moves towards a mode of a fitted density
+before a fixed classifier reads it. Can one choose a common positive
+stopping time that leaves every strict classification unchanged?
+If some inputs must change class, can one certify which ones without
+integrating all the trajectories? These questions arise when auditing
+a feature transformation or deciding which queries require additional
+computation. A fixed class prediction is a useful reference even when
+its correctness is unknown.
+
+Consider the one-dimensional readout given by the sign of $x$.
+With equal Gaussian masses at $-1$ and $1$ and common variance
+$\beta>1$, the field is $\dot x=\tanh(x/\beta)-x$. Both signs persist
+at every finite time, although both half-lines converge to the same
+equilibrium at zero. Now keep the readout and use sites $0,2$ with
+unit variance. The field at zero is $2/(1+e^2)>0$. Some initially
+negative inputs become positive at short times. On this strip the
+change corrects every error if the true class is positive, and
+introduces an error on every input if the true class is negative.
+The two label laws agree on the feature distribution and induce the
+same trajectories.
+
+\articleheading{Contributions}
+We reduce the global question to balances among Gaussian components
+sharing the same restricted log density up to an additive constant.
+The balances distinguish algebraic inputs, including finite binary
+encodings, from exceptional real configurations. They also characterize
+how different component precisions can compensate on a facet.
+For spherical kernels we construct two local tests. One certifies
+the original class along the whole trajectory. The other proves
+that the initial winner loses at the endpoint without identifying
+the destination. We relate the gap between these tests to short-time
+switch probability and evaluate their combination with an interval
+integrator on a common workload.
+
+\articleheading{Relation to previous work}
+Gaussian mean shift is a density ascent method with a discrete
+expectation--maximization interpretation \cite{comaniciu,carreira}.
+Modal clustering studies basins of attraction \cite{chacon}, and
+prototypical networks classify by distances in a learned space
+\cite{snell}. With equal masses and equal norms the Gaussian posterior
+mean is exactly the softmax retrieval map of a modern Hopfield network
+\cite{ramsauer}. Unequal norms or masses contribute fixed logit biases.
+Hashimoto et al.\ \cite{hashimoto} construct an energy using Voronoi
+regions for stable retrieval. Here the energy is prescribed and the
+readout may be fitted independently. The question concerns the
+entire input space at finite times.
+
+Classical invariance criteria start with tangency
+\cite{nagumo,brezis}. Our sampled-time argument uses ideas from
+the embedding of maps in flows \cite{zhang,ribon}. Recent preprints
+on non-oscillation \cite{ding,do} yield another route to this step.
+We detail the implication in Section~\ref{sec:nonosc}. The subsequent
+finite tests concern the individual mixture parameters.
+Directional variation of sets under translations is classical
+\cite{galerne}. We retain the spatially varying velocity and a
+quadratic error for directed transitions, then compare the resulting
+mass with computable certificates. Validated integration
+\cite{neher} is a natural alternative to those certificates.
+
+\section{Gaussian transport and fixed decisions}
+Let $a_i\in\R^d$, $1\le i\le K$, be sites with positive masses $w_i$.
+For common variance $\beta>0$ define
+\[
+ q_i(x)=\log w_i-\frac{\|x-a_i\|^2}{2\beta},\qquad
+ \pi_i(x)=\frac{e^{q_i(x)}}{\sum_j e^{q_j(x)}},\qquad
+ \mu(x)=\sum_i \pi_i(x)a_i .
+\]
+The flow $\Phi_t$ solves $\dot x=F(x)$ with
+$F=\nabla(\beta\log\sum_i e^{q_i})=\mu-x$. Differentiation gives
+\begin{equation}
+ D\mu(x)=\Cov_{\pi(x)}(a)/\beta,\qquad DF(x)=D\mu(x)-I .
+ \label{eq:covariance}
+\end{equation}
+For site diameter $D$, every unit projection has variance at most
+$D^2/4$, so the field is globally Lipschitz and generates a complete
+analytic flow \cite{carrillo}. We take a fixed readout
+$C(x)=\operatorname*{arg\,max}_c s_c(x)$ with affine scores $s_c$.
+The strict cell $C_i$ consists of points where $s_i$ exceeds every
+other score. Ties in a reported label use a fixed rule. When each class has one site,
+the choice $s_i=\beta q_i+\|x\|^2/2$ gives affine scores. With several
+sites per class, $\beta\log\sum_{i:c_i=c} e^{q_i}$ generally yields
+curved interfaces, outside the finite facet test. A shift common to
+all $q_i$ preserves their ordering and changes the field by $\beta$
+times the gradient of the shift. Specifying the field is essential.
+
+\input{flat_boundary}
+\input{rhombus_counterexample}
+\input{article_rhombus}
+\input{heterogeneous_gaussians}
+\input{article_algebraic}
+\section{Probability and verification of decision changes}
+\input{switching_mass}
+\input{article_risk}
+\input{article_computation}
+\input{article_references}
+\end{document}

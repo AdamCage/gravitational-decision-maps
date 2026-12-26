@@ -1,0 +1,231 @@
+\section{Verified decisions on public features}
+\label{sec:verified}
+We first check the small-time law by numerical quadrature on one
+known geometry. We then compare two rigorous decision procedures
+on inputs where exact global invariance fails.
+
+\subsection{Numerical check of the switch mass}
+Use three sites in the plane, at $(0.65,0.25)$, $(-0.35,0.55)$ and
+$(0.25,-0.65)$. Set their masses
+to $1,0.8,1.2$ and $\beta=0.3$. Use their affine power diagram
+and the query density $\rho(x)=\frac9{16}(1-x_1^2)_+(1-x_2^2)_+$.
+We approximate the endpoint event by inverting terminal boundaries
+along normal fibers with bisection and fourth-order Runge--Kutta
+integration. The comparison refines 12 steps to 24 and 128 quadrature
+nodes per tangential subinterval to 256. At $T=0.08$ the estimated
+switch mass is $0.007604$, the leading flux prediction is $0.007617$,
+and the two certificate masses are $0.007286$ and $0.008463$.
+At $T=0.005$ the corresponding values are $0.000476027$,
+$0.000476081$, $0.000474741$ and $0.000479169$. Across $T=0.08,0.04,0.02,0.01,0.005$,
+the estimated gap divided by $T^2$ ranges from
+$0.177$ to $0.184$. These are numerical integrals, without interval
+guarantees on the masses.
+
+\subsection{A global obstruction in every fitted model}
+We use previously examined data from Iris, Letter Recognition and
+Human Activity Recognition Using Smartphones (HAR)
+\cite{iris,letter,har}. Each model uses training-only standardization,
+one training centroid per class, equal masses, and nearest-centroid
+decisions. Iris contributes 149 rows in three stratified test folds
+after exact deduplication. Letter contributes 3,620 rows from the
+last 4,000 after removing matches to the first 16,000 training rows.
+HAR contributes 864 windows from the official held-out subjects,
+sampled with a cap per subject and activity. Windows can overlap.
+Letter and HAR each use three test blocks with a common training set.
+There are nine blocks and five distinct arrays of centers. All
+counts are descriptive for these data.
+
+For each array, consider a closest pair of sites $a_i,a_j$ with
+distance $d_*>0$ and midpoint $m$. Every third site is strictly
+farther than $d_*/2$ from $m$ by the parallelogram identity, so the
+bisector contains an open facet. We converted the encoded centers
+to exact rationals. For every other site $a_k$ we checked that
+$(a_k-m)^\top(a_i-a_j)\ne0$ and that its orthogonal projection
+onto the bisector differs from every other projection. With
+zero-based indices, the closest pair was $(1,2)$ in each Iris fold,
+$(7,14)$ for Letter and $(3,4)$ for HAR. Respectively 1, 24 and 4
+off-plane singleton groups remain in each block. Each singleton
+gives a nonzero $B_u$ for \emph{every} $\beta>0$. Hence in each
+model and at every positive horizon some strict decisions must
+change. This argument makes no assertion about the number of such
+decisions in the finite sample.
+
+\subsection{Two procedures with a common arithmetic model}
+We now fix $\sqrt{\beta}/D=0.35$ in the fitting routine. Each
+binary64 query, center, variance and horizon denotes the exact
+real number it encodes. The methods return one of three outcomes.
+\emph{Stable} certifies the strict initial winner at every time
+in $[0,T]$. \emph{Loss} proves that a rival strictly exceeds the
+initial winner at $T$. \emph{Unresolved} includes uncertain initial
+winners and exhausted arithmetic or integration budgets. A path
+that leaves and returns cannot receive either positive verdict.
+
+\articleheading{Arithmetic}
+Under IEEE binary64 with gradual underflow, each elementary
+operation expands its interval endpoints to adjacent numbers in
+the outward directions. Dot products accumulate enclosed terms.
+After subtracting a common logit upper bound, all exponential
+arguments are nonpositive. For $r\in[-64,0]$, evaluate the degree-12
+Taylor polynomial of $\exp(r/512)$ with outward rounding. The
+next term has magnitude at most $(1/8)^{13}/13!<2^{-70}$.
+Subtract this bound on the lower side and square nine times
+with outward rounding. For $r<-64$ use zero and the upper bound
+at $-64$. The construction avoids dependence on the accuracy of
+library exponentials or matrix products.
+
+\articleheading{Facet procedure}
+For a verified initial winner $a$ and each rival $b$, put
+$m=s_a(x)-s_b(x)>0$ in Voronoi score units
+$s_j(x)=a_j^\top x-\|a_j\|^2/2$. Let $d_i=s_a(a_i)-s_b(a_i)$
+in these same units. Compute $U_H$ from the original offsets
+divided by $\|a_a-a_b\|$ as in Section~\ref{sec:switching-mass}.
+The tied pair has equal weight on the
+bisector and opposite $d_i$ values, so replace both by zero in
+weighted sums there. Let $W_i$ enclose the relative exponential
+weights on the reachable projection \eqref{eq:projected-tube}.
+Write $E=e^{-T}$ and $J=T\exp(-\max(U_H,0)T/2)$.
+The following steps use every rival, including redundant comparisons.
+\begin{enumerate}
+\item Test the global slab by checking $Em+(1-E)\min_i d_i>0$
+for all rivals. Return stable on success.
+\item On remaining inputs compute enclosures for
+$\sum_i W_i(Em+(1-E)d_i)$. A strictly positive lower endpoint
+for every rival certifies stability by \eqref{eq:local-plane}.
+\item For unresolved inputs compute $\sum_i W_i(m+Jd_i)$.
+A strictly negative upper endpoint for any rival proves terminal
+loss by \eqref{eq:local-forced-switch}, reversing the orientation
+to point into the initial cell.
+\end{enumerate}
+These forms avoid dividing by $1-E$ or $J$. Their computed
+lower endpoints can be zero at short times or small variance.
+For example, the old ratio test failed on sites $\{-1,1\}$ with
+$x=0.1$ at $(\beta,T)=(0.001,0.15)$ and $(1,10^{-15})$. The
+multiplied test certifies stability in both cases.
+In setup, extrema of projected logits involve a leader, rival,
+evaluation site and logit index. Processing eight leaders at a time
+and reducing the evaluation-site axis gives $O(K^3)$ working
+storage for this calculation, with $O(K^4)$ arithmetic after
+forming the Gram matrix in $O(dK^2)$. A query uses $O(Kd+K^2)$ arithmetic.
+
+\articleheading{Interval integration}
+For contrasts $m_j=s_j-s_0$ with $m_0=0$ let $B_{ji}=m_j(a_i)$.
+The reduced system is exactly
+$\dot m=V(m)=M(m)-m$ with $M(m)=B\,\mathrm{softmax}(m/\beta)$.
+For a step of length $h$, enclose the path in a box $Y$ by
+blending the starting box with the hull of the columns of $B$
+using all fractions from $0$ to $1-e^{-h}$. Apply the same blend
+with an enclosure of $M(Y)$ to narrow the tube. Variation of
+constants and integration of the derivative of $M$ give the
+endpoint enclosure
+\[
+ e^{-h}m+(1-e^{-h})M(m)+(h-1+e^{-h})\,DM(Y)V(Y).
+\]
+Indeed, the residual integrates $DM(m(s))V(m(s))$ against the
+nonnegative kernel $1-e^{-(h-s)}$. The Jacobian action uses
+the softmax covariance. Intersect the endpoint box with the
+tube and propagate. Stability requires the same strict winner
+on every step tube. Loss requires a rival above the initial
+winner in the final box. Recompute undecided rows with $1,4,16,64$
+equal steps, stopping on a verdict. The hybrid first runs the
+facet procedure and sends its unresolved rows to this integrator.
+Recoverable arithmetic failures trigger batch bisection to isolate
+affected rows. A failed stage abstains on those inputs. Inconsistent
+certificates abort the comparison.
+
+\subsection{Coverage and cost}
+Table~\ref{tab:full} compares coverage under common arithmetic and
+a fixed step budget. Each method uses a single computational thread
+and batches of at most 64 queries. Following a warm-up, we rotate
+method order over three repetitions. We sum times over the nine
+blocks within each repetition and report the median of these sums.
+Preparation starts from fitted centers and is charged once per
+block and horizon, even for repeated geometries. The hybrid prepares
+both stages. Query time includes the tests and fallback work. Common
+model fitting, source loading, numerical diagnostics and output
+checks are excluded.
+
+\begin{table}[tbp]
+\centering
+\caption{Resolved queries out of 4,633 and elapsed time for interval
+integration ($I$) and the hybrid ($H$). A superscript $+$ includes
+setup. Time and coverage must be read together.}
+\label{tab:full}
+\input{verified_full_table}
+\end{table}
+
+At $T=0.15$ the hybrid leaves 11 queries unresolved, all in Letter.
+An earlier timing study on 725 selected queries resolved every one
+at this horizon. The full comparison includes 3,908 additional rows.
+At $T=0.50$ and $1.25$ the hybrid leaves 73 and 252 rows unresolved,
+respectively. Compared with integration alone, its extra coverage
+is 15, 17 and 3 queries across the three horizons. These comparisons
+use equal precision and integration budgets. The methods resolve
+different sets of queries. Neither stage recorded an arithmetic
+failure in this comparison. DOP853 checkpoints contradicted no
+verdict. They cannot certify a continuous trajectory.
+
+The hybrid distinguishes 4,406 stable decisions from 216 strict
+terminal losses at the short horizon. Thus the number of changed
+labels lies in $[216,227]$ on these inputs. At $T=0.50$ the counts
+are 3,789 stable and 771 losses, giving $[771,844]$. At $T=1.25$
+they are 2,036 stable and 2,345 losses, giving $[2345,2597]$.
+These are deterministic inclusion bounds for the given encoded
+models and queries. They do not quantify uncertainty about new data.
+
+\articleheading{Amortization}
+For a fixed mix of blocks let $S_h,S_i$ be setup costs and $c_h,c_i$
+costs per repeated pass with the same prepared models. The hybrid
+saves time on $n$ passes exactly when
+$n(c_i-c_h)>S_h-S_i$. If $c_i>c_h$, the first profitable integer
+is $\max(1,\lfloor(S_h-S_i)/(c_i-c_h)\rfloor+1)$. If $c_i\le c_h$
+and $S_h\ge S_i$, repetition cannot pay for the extra setup.
+Using separate medians for setup and query cost, the two shorter
+horizons repay setup in the first full pass. The measured ratios
+of total times $I^+/H^+$ are $2.19$ and $1.32$. At $T=1.25$, the
+hybrid takes $8.6\%$ longer including setup and cannot recover the
+difference by repeating this workload under the model. The number
+of interval steps summed over queries drops from 29,741 to 3,022
+at $T=0.15$ and from 218,349 to 194,475 at $T=1.25$. At the
+longer horizon the smaller reduction in work coincides with
+additional facet computations and partially occupied fallback
+batches. These are measurements on one Windows host with fixed
+processor affinity. Concurrent load varied between passes.
+
+\section{Discussion}
+A single common horizon that preserves all strict affine decisions
+forces exact facet balances. An approximate cancellation cannot
+establish this global statement, yet many individual inputs can
+still be certified. The short-time bracket explains why a direct
+test can resolve most inputs even when every fitted model admits
+a crossing. Its asymptotic guarantee concerns a fixed geometry
+and exact arithmetic. It gives no uniform rate across nearly
+parallel facets, growing prototype sets or finite-precision encodings.
+The large-horizon results and quartic preparation cost limit any
+general claim about computational savings.
+
+A decision audit and a prediction problem require different evidence.
+A verified terminal loss may correct an initial error. To establish
+a benefit of iterative transport one would need a target label law,
+a comparison with a matched single update and independent evaluation
+of the learned choices. Equation~\eqref{eq:risk-sign} explains why
+first-order changes alone cannot distinguish the two algorithms.
+
+\articleheading{Data and code availability}
+The \href{https://github.com/AdamCage/gravitational-decision-maps}{project
+repository} contains the source digests, dependency lock, numerical
+fixtures, query-level verdicts and raw timing samples. The
+\href{https://github.com/AdamCage/gravitational-decision-maps/blob/main/paper/check_facet_witnesses.py}{rational witness script}
+checks every closest pair used here. Separate drivers reproduce
+the \href{https://github.com/AdamCage/gravitational-decision-maps/blob/main/tools/switching_mass_validation.py}{flux computation}
+and \href{https://github.com/AdamCage/gravitational-decision-maps/blob/main/tools/verified_full_run.py}{full comparison}.
+The accompanying technical report covers earlier restoration and
+classification experiments.
+
+\section*{Disclosure on AI Use}
+OpenAI Codex assisted with literature discovery, preparation of
+references, formulation of the mathematical results and algorithms,
+drafting and checking proofs, implementation of data processing and
+experiments, numerical analysis, figure code and manuscript preparation.
+The geometric figure is generated from its defining equations.
+% The human authors must review all material and explicitly confirm
+% responsibility before submission.

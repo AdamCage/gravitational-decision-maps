@@ -1,5 +1,6 @@
 \section{When every decision is preserved}
 \label{sec:flat}
+\providecommand{\articleheading}[1]{\paragraph{#1.}}
 
 A finite condition on the driving prototypes characterizes preservation
 of all strict decisions at all finite times. The classifier in this section
@@ -8,8 +9,13 @@ and full-dimensional strict decision cells, ignoring functions with empty
 strict cells. The driving field is the Gaussian mixture field above.
 With one distinct prototype per class this includes the power diagram
 of the class scores \cite{aurenhammer}, with equal masses giving ordinary
+\ifdefined\FocusedPaper
+Voronoi cells. A mixture-score classifier with several prototypes per
+class can have curved faces even when the driving field is unchanged.
+\else
 Voronoi cells. The distinction matters because the later benchmark uses
 multiple prototypes per class and in general has curved faces.
+\fi
 
 For a cell facet, let $H$ be its supporting hyperplane, let $n$ be a
 unit normal, and write the driving prototypes as $a_i=o+u_i+r_i n$
@@ -117,7 +123,7 @@ driving measure. The forward and backward invariance also preserves
 closed cells and the set of maximizers on their boundaries when all
 affine functions have full-dimensional cells.
 
-\paragraph{A single relaxed mean-shift step.}
+\articleheading{A single relaxed mean-shift step}
 For $0<\alpha<1$, preservation of every strict cell by
 $x\mapsto (1-\alpha)x+\alpha\mu(x)$ is equivalent to the same balances.
 Preservation implies that the step maps each relative open facet into
@@ -201,7 +207,7 @@ a Voronoi cell of the $a_c$'s. Its facet reflections preserve the
 driving measure at every radius, making the balances zero at every
 bandwidth.
 
-\paragraph{Generic crossings and an exceptional cancellation.}
+\articleheading{Generic crossings and an exceptional cancellation}
 In dimension $d\ge2$, for at least three sites with equal masses, almost
 every configuration has a permeable patch on each Voronoi facet at every
 $\beta>0$. Outside finitely many proper algebraic sets, no third site
@@ -224,10 +230,19 @@ in units of the common leading score, the normal numerator is
 $1/2-(5/4)(2/5)=0$. Symmetry about zero makes the other tie stationary.
 Neither tie is a mirror of the sites.
 
-\paragraph{A finite-time departure bound.}
+\articleheading{A finite-time departure bound}
+\ifdefined\FocusedPaper
+For queries on the positive and negative sides of $H$, respectively, set
+\[
+ \epsilon_H^+=\max(0,-\min_u B_u/A_u),\qquad
+ \epsilon_H^-=\max(0,\max_u B_u/A_u).
+\]
+Equation~\eqref{eq:facetvelocity}
+\else
 For queries on the positive side of $H$, define
 $\epsilon_H^+=\max(0,-\min_u B_u/A_u)$. On the negative side use
 $\epsilon_H^-=\max(0,\max_u B_u/A_u)$. Equation~\eqref{eq:facetvelocity}
+\fi
 makes the plane's normal velocity a convex average of the group means.
 At distance $s>0$ from the plane on the query's side, the inward
 velocity toward that side is at least $-\epsilon_H^\pm-s$ because
@@ -243,7 +258,7 @@ pairwise planes in the test keeps it valid and can reduce coverage.
 The switch probability also bounds the absolute change in expected
 zero-one loss under any joint feature and label law.
 
-\paragraph{A bound on the reachable projection.}
+\articleheading{A bound on the reachable projection}
 The extrema over the entire plane can be conservative when the query's
 trajectory only visits a bounded part of it. Orient $n$ toward the
 initial query and let $(y_0,s_0)$ be its tangential and normal

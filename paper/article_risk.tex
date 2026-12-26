@@ -1,0 +1,36 @@
+\articleheading{Sharpness of the unresolved order}
+Take the sign readout with sites $0,2$ and unit variance from the
+introduction. At its only boundary the rightward velocity is
+$v=2/(1+e^2)$ and $U_H=0$. There is no tangential variation.
+On the negative side the two threshold widths are $vT$ and
+$v(e^T-1)$, while both are zero on the positive side.
+For the density $\rho(x)=(1-|x|)_+$ the unresolved mass for
+sufficiently small $T$ is exactly
+\[
+ \int_{vT}^{v(e^T-1)} (1-s)\,\dd s
+ =\tfrac12 vT^2+O(T^3).
+\]
+Thus the quadratic order is attained by this bracket. Other
+verification methods can resolve this particular one-dimensional
+problem more tightly.
+
+\articleheading{When a change improves classification}
+With compactly supported Lipschitz joint densities
+$p_c(x)\,\dd x=\Pr\{X\in\dd x,Y=c\}$, let
+$R(t)=\Pr\{C(\Phi_t X)\ne Y\}$. A switch from $a$ to $b$ incurs
+loss on class $a$, removes loss on class $b$ and leaves loss
+unchanged for all other classes. Applying the directed strip
+calculation to each joint density and combining both directions gives
+\begin{equation}
+ R(T)-R(0)
+ = T\sum_{a<b}\int_{\Gamma_{ab}}
+ (p_a-p_b)v_{ab}\,\dd S +O(T^2).
+ \label{eq:risk-sign}
+\end{equation}
+A negative coefficient guarantees improvement for sufficiently
+small $T$. The single update $x+(1-e^{-T})F(x)$ has the same
+first-order expansion uniformly on the support. Hence the same
+coefficient predicts its initial benefit. When the readout is
+Bayes optimal the coefficient vanishes, and no transport of the
+observation can lower its zero-one risk. Without the joint densities
+the switch probability still bounds $|R(T)-R(0)|$.

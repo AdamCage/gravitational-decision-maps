@@ -108,7 +108,7 @@ Tangency again extends analytically to each plane and preserves the
 strict cells.
 \end{proof}
 
-\paragraph{A finite-horizon lower certificate.}
+\articleheading{A finite-horizon lower certificate}
 Fix $x\in C_a$ and a bounding facet $H$ of $C_a$. Orient its normal
 $n$ toward the exterior of $C_a$ and let $s_0<0$ be the signed
 distance of $x$ to $H$. Let $K_T(x)$ be its reachable projected tube in
@@ -151,7 +151,7 @@ and thus \eqref{eq:forced-switch-tube}. A conservative implementation
 can use $T\exp(-\max(U_H,0)T/2)$ in place of $\psi(U_H,T)$ by Jensen's
 inequality.
 
-\paragraph{A local two-sided bracket.}
+\articleheading{A local two-sided bracket}
 Define $\ell_H(x,T)$ and $u_H(x,T)$ as the minimum and maximum of
 $\sum_i r_i e^{q_i}/\sum_i e^{q_i}$ over the independent logit intervals
 $q_i\in[\underline L_i,\overline L_i]$. These bound the plane velocity
@@ -173,9 +173,25 @@ The upper bound here uses reachable projected tubes in each plane.
 Replacing $u_H(x,T)$ by the global group-mean maximum gives the earlier
 departure slabs, which can be wider.
 
+\ifdefined\FocusedPaper
+\begin{proposition}[Unresolved probability at short horizons]
+\label{prop:unresolved}
+For any bounded compactly supported query density and the spherical
+Gaussian field, the exact-arithmetic bracket satisfies
+\[
+ \Pr\{X\in S_T^+\setminus S_T^-\}=O(T^2).
+\]
+The same order holds with the conservative Jensen factor in the
+lower certificate.
+\end{proposition}
+\begin{proof}
+For
+\else
 For any bounded compactly supported query density, the local bracket
 has unresolved probability $\Pr\{X\in S_T^+\setminus S_T^-\}=O(T^2)$.
-Indeed, for each fixed facet, $K_T(x)$ has diameter $O(T)$ uniformly
+Indeed, for
+\fi
+each fixed facet, $K_T(x)$ has diameter $O(T)$ uniformly
 over the support. The relative logits are affine, so their box has
 width $O(T)$ and contains the logits at the projected initial point
 $z$. The normal posterior mean has bounded derivatives in the logits,
@@ -192,3 +208,4 @@ actual switch mass. A path that leaves its initial strict cell and
 returns by $T$ also belongs to the unresolved set, so its probability
 has the same quadratic upper order. The bracket and its rate concern
 exact arithmetic.
+\ifdefined\FocusedPaper\end{proof}\fi
