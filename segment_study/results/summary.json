@@ -1,0 +1,3567 @@
+{
+  "conditional_success": true,
+  "criteria": {
+    "centroid": true,
+    "class_ols": true,
+    "diag_predictive": false,
+    "forest": true,
+    "full_predictive": false,
+    "independent": true,
+    "independent_channels": true,
+    "knn": true,
+    "lda": true,
+    "lda2": true,
+    "logistic": true,
+    "map_joint": true,
+    "max_mixture": false,
+    "mean_independent": true,
+    "mean_joint": true,
+    "mix_00": true,
+    "mix_01": true,
+    "mix_10": true,
+    "mix_11": true,
+    "one_shared": true,
+    "partial_pool": true,
+    "pca_000": true,
+    "pca_001": true,
+    "pca_010": true,
+    "pca_011": true,
+    "pca_100": true,
+    "pca_101": true,
+    "pca_110": true,
+    "pca_111": true,
+    "pooled_ols": true,
+    "qda": true,
+    "sinkhorn": true,
+    "sinkhorn_sharp": false,
+    "sinkhorn_soft": true,
+    "svm": true
+  },
+  "families": {
+    "assigned": {
+      "ba_percent": {
+        "centroid": 21.705078125,
+        "class_ols": 47.21484375,
+        "diag_predictive": 79.078125,
+        "forest": 24.60546875,
+        "full_predictive": 79.447265625,
+        "independent": 77.23828125,
+        "independent_channels": 72.486328125,
+        "joint": 80.57421875,
+        "knn": 27.765625,
+        "lda": 22.9140625,
+        "lda2": 42.224609375,
+        "logistic": 22.857421875,
+        "map_joint": 77.37890625,
+        "max_mixture": 80.484375,
+        "mean_independent": 72.6640625,
+        "mean_joint": 78.126953125,
+        "mix_00": 22.6953125,
+        "mix_01": 25.582031249999996,
+        "mix_10": 31.298828125,
+        "mix_11": 31.509765625000004,
+        "one_shared": 25.1875,
+        "partial_pool": 56.58398437499999,
+        "pca_000": 22.794921875,
+        "pca_001": 34.2421875,
+        "pca_010": 25.703125,
+        "pca_011": 34.328125,
+        "pca_100": 31.298828125,
+        "pca_101": 21.666015625,
+        "pca_110": 31.509765625000004,
+        "pca_111": 21.74609375,
+        "pooled_ols": 25.0859375,
+        "qda": 38.953125,
+        "sinkhorn": 79.13671875,
+        "sinkhorn_sharp": 80.408203125,
+        "sinkhorn_soft": 77.3984375,
+        "svm": 18.625
+      },
+      "blocks": 200,
+      "coarse_coverage_percent": 60.5078125,
+      "conditional_gain_pp_under_nominal_model": 4.12383334584357,
+      "contrasts": {
+        "centroid": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 39836,
+          "delta_pp": 58.869140625,
+          "gained": 31656,
+          "interval_95_pp": [
+            56.58984375,
+            61.07421875
+          ],
+          "lost": 1515,
+          "wrong_to_wrong": 6665
+        },
+        "class_ols": {
+          "blocks_lost": 2,
+          "blocks_won": 198,
+          "changed": 25587,
+          "delta_pp": 33.359375,
+          "gained": 19350,
+          "interval_95_pp": [
+            31.671826171875,
+            35.021533203125
+          ],
+          "lost": 2270,
+          "wrong_to_wrong": 3967
+        },
+        "diag_predictive": {
+          "blocks_lost": 49,
+          "blocks_won": 127,
+          "changed": 3933,
+          "delta_pp": 1.49609375,
+          "gained": 1860,
+          "interval_95_pp": [
+            1.126953125,
+            1.8906738281249993
+          ],
+          "lost": 1094,
+          "wrong_to_wrong": 979
+        },
+        "forest": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 38288,
+          "delta_pp": 55.96875,
+          "gained": 30304,
+          "interval_95_pp": [
+            53.798779296875,
+            58.04296875
+          ],
+          "lost": 1648,
+          "wrong_to_wrong": 6336
+        },
+        "full_predictive": {
+          "blocks_lost": 44,
+          "blocks_won": 131,
+          "changed": 3593,
+          "delta_pp": 1.126953125,
+          "gained": 1647,
+          "interval_95_pp": [
+            0.861328125,
+            1.40625
+          ],
+          "lost": 1070,
+          "wrong_to_wrong": 876
+        },
+        "independent": {
+          "blocks_lost": 45,
+          "blocks_won": 153,
+          "changed": 6103,
+          "delta_pp": 3.3359375,
+          "gained": 3367,
+          "interval_95_pp": [
+            2.443310546875,
+            4.197314453124999
+          ],
+          "lost": 1659,
+          "wrong_to_wrong": 1077
+        },
+        "independent_channels": {
+          "blocks_lost": 30,
+          "blocks_won": 168,
+          "changed": 10149,
+          "delta_pp": 8.087890625,
+          "gained": 6027,
+          "interval_95_pp": [
+            7.074169921875,
+            9.050830078125
+          ],
+          "lost": 1886,
+          "wrong_to_wrong": 2236
+        },
+        "knn": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 36374,
+          "delta_pp": 52.80859375,
+          "gained": 28666,
+          "interval_95_pp": [
+            50.706982421875,
+            54.787158203125
+          ],
+          "lost": 1628,
+          "wrong_to_wrong": 6080
+        },
+        "lda": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 39150,
+          "delta_pp": 57.66015625,
+          "gained": 31089,
+          "interval_95_pp": [
+            55.39033203125,
+            59.847705078125
+          ],
+          "lost": 1567,
+          "wrong_to_wrong": 6494
+        },
+        "lda2": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 28384,
+          "delta_pp": 38.349609375,
+          "gained": 21577,
+          "interval_95_pp": [
+            36.509765625,
+            40.138720703125
+          ],
+          "lost": 1942,
+          "wrong_to_wrong": 4865
+        },
+        "logistic": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 39170,
+          "delta_pp": 57.716796875,
+          "gained": 31149,
+          "interval_95_pp": [
+            55.484326171875,
+            59.89453125
+          ],
+          "lost": 1598,
+          "wrong_to_wrong": 6423
+        },
+        "map_joint": {
+          "blocks_lost": 76,
+          "blocks_won": 85,
+          "changed": 5104,
+          "delta_pp": 3.1953125,
+          "gained": 2818,
+          "interval_95_pp": [
+            2.046826171875,
+            4.439453125
+          ],
+          "lost": 1182,
+          "wrong_to_wrong": 1104
+        },
+        "max_mixture": {
+          "blocks_lost": 25,
+          "blocks_won": 53,
+          "changed": 178,
+          "delta_pp": 0.08984375,
+          "gained": 89,
+          "interval_95_pp": [
+            0.04296875,
+            0.134765625
+          ],
+          "lost": 43,
+          "wrong_to_wrong": 46
+        },
+        "mean_independent": {
+          "blocks_lost": 18,
+          "blocks_won": 180,
+          "changed": 9732,
+          "delta_pp": 7.91015625,
+          "gained": 5859,
+          "interval_95_pp": [
+            6.915966796875,
+            8.929736328125
+          ],
+          "lost": 1809,
+          "wrong_to_wrong": 2064
+        },
+        "mean_joint": {
+          "blocks_lost": 60,
+          "blocks_won": 115,
+          "changed": 4806,
+          "delta_pp": 2.447265625,
+          "gained": 2452,
+          "interval_95_pp": [
+            1.843701171875,
+            3.078125
+          ],
+          "lost": 1199,
+          "wrong_to_wrong": 1155
+        },
+        "mix_00": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 39167,
+          "delta_pp": 57.87890625,
+          "gained": 31155,
+          "interval_95_pp": [
+            55.710888671875,
+            59.972705078125
+          ],
+          "lost": 1521,
+          "wrong_to_wrong": 6491
+        },
+        "mix_01": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 37541,
+          "delta_pp": 54.9921875,
+          "gained": 29732,
+          "interval_95_pp": [
+            52.837841796875,
+            57.0625
+          ],
+          "lost": 1576,
+          "wrong_to_wrong": 6233
+        },
+        "mix_10": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 34163,
+          "delta_pp": 49.275390625,
+          "gained": 26870,
+          "interval_95_pp": [
+            47.28310546875,
+            51.205078125
+          ],
+          "lost": 1641,
+          "wrong_to_wrong": 5652
+        },
+        "mix_11": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 34138,
+          "delta_pp": 49.064453125,
+          "gained": 26824,
+          "interval_95_pp": [
+            47.033154296875,
+            51.009765625
+          ],
+          "lost": 1703,
+          "wrong_to_wrong": 5611
+        },
+        "one_shared": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 37938,
+          "delta_pp": 55.38671875,
+          "gained": 30079,
+          "interval_95_pp": [
+            53.162060546875,
+            57.5314453125
+          ],
+          "lost": 1721,
+          "wrong_to_wrong": 6138
+        },
+        "partial_pool": {
+          "blocks_lost": 5,
+          "blocks_won": 195,
+          "changed": 20273,
+          "delta_pp": 23.990234375,
+          "gained": 14498,
+          "interval_95_pp": [
+            22.533154296875,
+            25.435595703125
+          ],
+          "lost": 2215,
+          "wrong_to_wrong": 3560
+        },
+        "pca_000": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 39116,
+          "delta_pp": 57.779296875,
+          "gained": 31111,
+          "interval_95_pp": [
+            55.61328125,
+            59.875048828125
+          ],
+          "lost": 1528,
+          "wrong_to_wrong": 6477
+        },
+        "pca_001": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 32966,
+          "delta_pp": 46.33203125,
+          "gained": 25555,
+          "interval_95_pp": [
+            44.240234375,
+            48.318408203125
+          ],
+          "lost": 1833,
+          "wrong_to_wrong": 5578
+        },
+        "pca_010": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 37484,
+          "delta_pp": 54.87109375,
+          "gained": 29680,
+          "interval_95_pp": [
+            52.7265625,
+            56.9375
+          ],
+          "lost": 1586,
+          "wrong_to_wrong": 6218
+        },
+        "pca_011": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 32914,
+          "delta_pp": 46.24609375,
+          "gained": 25510,
+          "interval_95_pp": [
+            44.169921875,
+            48.22080078125
+          ],
+          "lost": 1832,
+          "wrong_to_wrong": 5572
+        },
+        "pca_100": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 34163,
+          "delta_pp": 49.275390625,
+          "gained": 26870,
+          "interval_95_pp": [
+            47.28310546875,
+            51.205078125
+          ],
+          "lost": 1641,
+          "wrong_to_wrong": 5652
+        },
+        "pca_101": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 39817,
+          "delta_pp": 58.908203125,
+          "gained": 31605,
+          "interval_95_pp": [
+            56.683544921875,
+            61.05859375
+          ],
+          "lost": 1444,
+          "wrong_to_wrong": 6768
+        },
+        "pca_110": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 34138,
+          "delta_pp": 49.064453125,
+          "gained": 26824,
+          "interval_95_pp": [
+            47.033154296875,
+            51.009765625
+          ],
+          "lost": 1703,
+          "wrong_to_wrong": 5611
+        },
+        "pca_111": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 39776,
+          "delta_pp": 58.828125,
+          "gained": 31567,
+          "interval_95_pp": [
+            56.595703125,
+            60.982421875
+          ],
+          "lost": 1447,
+          "wrong_to_wrong": 6762
+        },
+        "pooled_ols": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 38019,
+          "delta_pp": 55.48828125,
+          "gained": 30163,
+          "interval_95_pp": [
+            53.283203125,
+            57.669970703125
+          ],
+          "lost": 1753,
+          "wrong_to_wrong": 6103
+        },
+        "qda": {
+          "blocks_lost": 1,
+          "blocks_won": 199,
+          "changed": 30039,
+          "delta_pp": 41.62109375,
+          "gained": 23198,
+          "interval_95_pp": [
+            39.798828125,
+            43.377001953125
+          ],
+          "lost": 1888,
+          "wrong_to_wrong": 4953
+        },
+        "sinkhorn": {
+          "blocks_lost": 53,
+          "blocks_won": 140,
+          "changed": 4075,
+          "delta_pp": 1.4375,
+          "gained": 2018,
+          "interval_95_pp": [
+            0.71484375,
+            2.138671875
+          ],
+          "lost": 1282,
+          "wrong_to_wrong": 775
+        },
+        "sinkhorn_sharp": {
+          "blocks_lost": 59,
+          "blocks_won": 121,
+          "changed": 1846,
+          "delta_pp": 0.166015625,
+          "gained": 778,
+          "interval_95_pp": [
+            -0.2421875,
+            0.568359375
+          ],
+          "lost": 693,
+          "wrong_to_wrong": 375
+        },
+        "sinkhorn_soft": {
+          "blocks_lost": 52,
+          "blocks_won": 146,
+          "changed": 5972,
+          "delta_pp": 3.17578125,
+          "gained": 3217,
+          "interval_95_pp": [
+            2.271484375,
+            4.044921875
+          ],
+          "lost": 1591,
+          "wrong_to_wrong": 1164
+        },
+        "svm": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 41341,
+          "delta_pp": 61.94921875,
+          "gained": 33010,
+          "interval_95_pp": [
+            59.855419921875,
+            63.953125
+          ],
+          "lost": 1292,
+          "wrong_to_wrong": 7039
+        }
+      },
+      "queries": 51200,
+      "tight_coverage_percent": 97.099609375,
+      "worlds": 200
+    },
+    "collisions": {
+      "ba_percent": {
+        "centroid": 22.63671875,
+        "class_ols": 40.6015625,
+        "diag_predictive": 55.357421875,
+        "forest": 24.361328125,
+        "full_predictive": 56.33984374999999,
+        "independent": 61.947265625,
+        "independent_channels": 58.0078125,
+        "joint": 57.328125,
+        "knn": 26.9453125,
+        "lda": 24.1640625,
+        "lda2": 37.72265625,
+        "logistic": 23.697265625,
+        "map_joint": 49.91796875,
+        "max_mixture": 57.0546875,
+        "mean_independent": 57.94921875,
+        "mean_joint": 54.08398437500001,
+        "mix_00": 22.49609375,
+        "mix_01": 25.181640625,
+        "mix_10": 29.22265625,
+        "mix_11": 29.8203125,
+        "one_shared": 26.68359375,
+        "partial_pool": 49.77734375,
+        "pca_000": 22.576171875,
+        "pca_001": 32.896484375,
+        "pca_010": 25.294921875,
+        "pca_011": 32.998046875,
+        "pca_100": 29.22265625,
+        "pca_101": 22.017578125,
+        "pca_110": 29.8203125,
+        "pca_111": 22.099609375,
+        "pooled_ols": 26.359375,
+        "qda": 35.26171875,
+        "sinkhorn": 59.80859375000001,
+        "sinkhorn_sharp": 58.572265625,
+        "sinkhorn_soft": 60.12499999999999,
+        "svm": 18.529296875
+      },
+      "blocks": 200,
+      "coarse_coverage_percent": 43.294921875,
+      "conditional_gain_pp_under_nominal_model": 6.428864727634666,
+      "contrasts": {
+        "centroid": {
+          "blocks_lost": 2,
+          "blocks_won": 198,
+          "changed": 39890,
+          "delta_pp": 34.69140625,
+          "gained": 21819,
+          "interval_95_pp": [
+            32.857421875,
+            36.58408203125
+          ],
+          "lost": 4057,
+          "wrong_to_wrong": 14014
+        },
+        "class_ols": {
+          "blocks_lost": 7,
+          "blocks_won": 191,
+          "changed": 28781,
+          "delta_pp": 16.7265625,
+          "gained": 14570,
+          "interval_95_pp": [
+            15.421875,
+            18.017578125
+          ],
+          "lost": 6006,
+          "wrong_to_wrong": 8205
+        },
+        "diag_predictive": {
+          "blocks_lost": 43,
+          "blocks_won": 147,
+          "changed": 6981,
+          "delta_pp": 1.970703125,
+          "gained": 2884,
+          "interval_95_pp": [
+            1.570263671875,
+            2.38671875
+          ],
+          "lost": 1875,
+          "wrong_to_wrong": 2222
+        },
+        "forest": {
+          "blocks_lost": 1,
+          "blocks_won": 199,
+          "changed": 38418,
+          "delta_pp": 32.966796875,
+          "gained": 21015,
+          "interval_95_pp": [
+            31.265576171875,
+            34.669970703125
+          ],
+          "lost": 4136,
+          "wrong_to_wrong": 13267
+        },
+        "full_predictive": {
+          "blocks_lost": 57,
+          "blocks_won": 126,
+          "changed": 6438,
+          "delta_pp": 0.98828125,
+          "gained": 2414,
+          "interval_95_pp": [
+            0.654296875,
+            1.328125
+          ],
+          "lost": 1908,
+          "wrong_to_wrong": 2116
+        },
+        "independent": {
+          "blocks_lost": 164,
+          "blocks_won": 33,
+          "changed": 9753,
+          "delta_pp": -4.619140625,
+          "gained": 2476,
+          "interval_95_pp": [
+            -5.40234375,
+            -3.841796875
+          ],
+          "lost": 4841,
+          "wrong_to_wrong": 2436
+        },
+        "independent_channels": {
+          "blocks_lost": 105,
+          "blocks_won": 91,
+          "changed": 13594,
+          "delta_pp": -0.6796875,
+          "gained": 4451,
+          "interval_95_pp": [
+            -1.488330078125,
+            0.15234375
+          ],
+          "lost": 4799,
+          "wrong_to_wrong": 4344
+        },
+        "knn": {
+          "blocks_lost": 2,
+          "blocks_won": 198,
+          "changed": 36695,
+          "delta_pp": 30.3828125,
+          "gained": 19815,
+          "interval_95_pp": [
+            28.75,
+            32.037158203125
+          ],
+          "lost": 4259,
+          "wrong_to_wrong": 12621
+        },
+        "lda": {
+          "blocks_lost": 2,
+          "blocks_won": 198,
+          "changed": 39187,
+          "delta_pp": 33.1640625,
+          "gained": 21283,
+          "interval_95_pp": [
+            31.333935546875,
+            35.05869140625
+          ],
+          "lost": 4303,
+          "wrong_to_wrong": 13601
+        },
+        "lda2": {
+          "blocks_lost": 2,
+          "blocks_won": 196,
+          "changed": 28544,
+          "delta_pp": 19.60546875,
+          "gained": 14627,
+          "interval_95_pp": [
+            18.095703125,
+            21.111328125
+          ],
+          "lost": 4589,
+          "wrong_to_wrong": 9328
+        },
+        "logistic": {
+          "blocks_lost": 1,
+          "blocks_won": 199,
+          "changed": 39329,
+          "delta_pp": 33.630859375,
+          "gained": 21420,
+          "interval_95_pp": [
+            31.790966796875,
+            35.533251953125
+          ],
+          "lost": 4201,
+          "wrong_to_wrong": 13708
+        },
+        "map_joint": {
+          "blocks_lost": 23,
+          "blocks_won": 166,
+          "changed": 9100,
+          "delta_pp": 7.41015625,
+          "gained": 5114,
+          "interval_95_pp": [
+            6.41005859375,
+            8.4375
+          ],
+          "lost": 1320,
+          "wrong_to_wrong": 2666
+        },
+        "max_mixture": {
+          "blocks_lost": 25,
+          "blocks_won": 100,
+          "changed": 576,
+          "delta_pp": 0.2734375,
+          "gained": 244,
+          "interval_95_pp": [
+            0.203125,
+            0.34765625
+          ],
+          "lost": 104,
+          "wrong_to_wrong": 228
+        },
+        "mean_independent": {
+          "blocks_lost": 116,
+          "blocks_won": 80,
+          "changed": 13462,
+          "delta_pp": -0.62109375,
+          "gained": 4531,
+          "interval_95_pp": [
+            -1.470703125,
+            0.251953125
+          ],
+          "lost": 4849,
+          "wrong_to_wrong": 4082
+        },
+        "mean_joint": {
+          "blocks_lost": 39,
+          "blocks_won": 157,
+          "changed": 8328,
+          "delta_pp": 3.244140625,
+          "gained": 3653,
+          "interval_95_pp": [
+            2.671826171875,
+            3.826171875
+          ],
+          "lost": 1992,
+          "wrong_to_wrong": 2683
+        },
+        "mix_00": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 39427,
+          "delta_pp": 34.83203125,
+          "gained": 21875,
+          "interval_95_pp": [
+            33.08779296875,
+            36.58984375
+          ],
+          "lost": 4041,
+          "wrong_to_wrong": 13511
+        },
+        "mix_01": {
+          "blocks_lost": 2,
+          "blocks_won": 198,
+          "changed": 37806,
+          "delta_pp": 32.146484375,
+          "gained": 20699,
+          "interval_95_pp": [
+            30.490185546875,
+            33.810546875
+          ],
+          "lost": 4240,
+          "wrong_to_wrong": 12867
+        },
+        "mix_10": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 34659,
+          "delta_pp": 28.10546875,
+          "gained": 18974,
+          "interval_95_pp": [
+            26.55859375,
+            29.675830078125
+          ],
+          "lost": 4584,
+          "wrong_to_wrong": 11101
+        },
+        "mix_11": {
+          "blocks_lost": 1,
+          "blocks_won": 199,
+          "changed": 34817,
+          "delta_pp": 27.5078125,
+          "gained": 18814,
+          "interval_95_pp": [
+            25.951171875,
+            29.084033203125
+          ],
+          "lost": 4730,
+          "wrong_to_wrong": 11273
+        },
+        "one_shared": {
+          "blocks_lost": 1,
+          "blocks_won": 199,
+          "changed": 38133,
+          "delta_pp": 30.64453125,
+          "gained": 20345,
+          "interval_95_pp": [
+            28.894482421875,
+            32.404296875
+          ],
+          "lost": 4655,
+          "wrong_to_wrong": 13133
+        },
+        "partial_pool": {
+          "blocks_lost": 39,
+          "blocks_won": 157,
+          "changed": 22277,
+          "delta_pp": 7.55078125,
+          "gained": 9770,
+          "interval_95_pp": [
+            6.36708984375,
+            8.742236328125
+          ],
+          "lost": 5904,
+          "wrong_to_wrong": 6603
+        },
+        "pca_000": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 39353,
+          "delta_pp": 34.751953125,
+          "gained": 21823,
+          "interval_95_pp": [
+            33.01171875,
+            36.5078125
+          ],
+          "lost": 4030,
+          "wrong_to_wrong": 13500
+        },
+        "pca_001": {
+          "blocks_lost": 4,
+          "blocks_won": 196,
+          "changed": 33120,
+          "delta_pp": 24.431640625,
+          "gained": 17252,
+          "interval_95_pp": [
+            22.77138671875,
+            26.166015625
+          ],
+          "lost": 4743,
+          "wrong_to_wrong": 11125
+        },
+        "pca_010": {
+          "blocks_lost": 2,
+          "blocks_won": 198,
+          "changed": 37715,
+          "delta_pp": 32.033203125,
+          "gained": 20638,
+          "interval_95_pp": [
+            30.382763671875,
+            33.697314453125
+          ],
+          "lost": 4237,
+          "wrong_to_wrong": 12840
+        },
+        "pca_011": {
+          "blocks_lost": 4,
+          "blocks_won": 196,
+          "changed": 33044,
+          "delta_pp": 24.330078125,
+          "gained": 17204,
+          "interval_95_pp": [
+            22.673779296875,
+            26.048876953125
+          ],
+          "lost": 4747,
+          "wrong_to_wrong": 11093
+        },
+        "pca_100": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 34659,
+          "delta_pp": 28.10546875,
+          "gained": 18974,
+          "interval_95_pp": [
+            26.55859375,
+            29.675830078125
+          ],
+          "lost": 4584,
+          "wrong_to_wrong": 11101
+        },
+        "pca_101": {
+          "blocks_lost": 1,
+          "blocks_won": 199,
+          "changed": 39992,
+          "delta_pp": 35.310546875,
+          "gained": 22018,
+          "interval_95_pp": [
+            33.474609375,
+            37.199267578125
+          ],
+          "lost": 3939,
+          "wrong_to_wrong": 14035
+        },
+        "pca_110": {
+          "blocks_lost": 1,
+          "blocks_won": 199,
+          "changed": 34817,
+          "delta_pp": 27.5078125,
+          "gained": 18814,
+          "interval_95_pp": [
+            25.951171875,
+            29.084033203125
+          ],
+          "lost": 4730,
+          "wrong_to_wrong": 11273
+        },
+        "pca_111": {
+          "blocks_lost": 1,
+          "blocks_won": 199,
+          "changed": 39957,
+          "delta_pp": 35.228515625,
+          "gained": 21988,
+          "interval_95_pp": [
+            33.3984375,
+            37.117236328125
+          ],
+          "lost": 3951,
+          "wrong_to_wrong": 14018
+        },
+        "pooled_ols": {
+          "blocks_lost": 1,
+          "blocks_won": 199,
+          "changed": 38337,
+          "delta_pp": 30.96875,
+          "gained": 20472,
+          "interval_95_pp": [
+            29.248046875,
+            32.712939453125
+          ],
+          "lost": 4616,
+          "wrong_to_wrong": 13249
+        },
+        "qda": {
+          "blocks_lost": 3,
+          "blocks_won": 196,
+          "changed": 31038,
+          "delta_pp": 22.06640625,
+          "gained": 16221,
+          "interval_95_pp": [
+            20.6171875,
+            23.53125
+          ],
+          "lost": 4923,
+          "wrong_to_wrong": 9894
+        },
+        "sinkhorn": {
+          "blocks_lost": 145,
+          "blocks_won": 42,
+          "changed": 5844,
+          "delta_pp": -2.48046875,
+          "gained": 1494,
+          "interval_95_pp": [
+            -3.031298828125,
+            -1.92578125
+          ],
+          "lost": 2764,
+          "wrong_to_wrong": 1586
+        },
+        "sinkhorn_sharp": {
+          "blocks_lost": 138,
+          "blocks_won": 47,
+          "changed": 2892,
+          "delta_pp": -1.244140625,
+          "gained": 743,
+          "interval_95_pp": [
+            -1.587890625,
+            -0.908203125
+          ],
+          "lost": 1380,
+          "wrong_to_wrong": 769
+        },
+        "sinkhorn_soft": {
+          "blocks_lost": 139,
+          "blocks_won": 53,
+          "changed": 8280,
+          "delta_pp": -2.796875,
+          "gained": 2272,
+          "interval_95_pp": [
+            -3.502001953125,
+            -2.095703125
+          ],
+          "lost": 3704,
+          "wrong_to_wrong": 2304
+        },
+        "svm": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 41101,
+          "delta_pp": 38.798828125,
+          "gained": 23166,
+          "interval_95_pp": [
+            37.048779296875,
+            40.53125
+          ],
+          "lost": 3301,
+          "wrong_to_wrong": 14634
+        }
+      },
+      "queries": 51200,
+      "tight_coverage_percent": 92.328125,
+      "worlds": 200
+    },
+    "null": {
+      "ba_percent": {
+        "centroid": 25.191406249999996,
+        "class_ols": 15.544921875,
+        "diag_predictive": 20.62890625,
+        "forest": 21.796875,
+        "full_predictive": 20.181640625,
+        "independent": 18.423828125,
+        "independent_channels": 27.08203125,
+        "joint": 17.486328125,
+        "knn": 21.548828125,
+        "lda": 26.91015625,
+        "lda2": 17.111328125,
+        "logistic": 29.324218749999996,
+        "map_joint": 14.833984375,
+        "max_mixture": 16.69921875,
+        "mean_independent": 20.68359375,
+        "mean_joint": 19.11328125,
+        "mix_00": 19.49609375,
+        "mix_01": 20.51953125,
+        "mix_10": 18.431640625,
+        "mix_11": 19.677734375,
+        "one_shared": 34.017578125,
+        "partial_pool": 21.36328125,
+        "pca_000": 19.380859375,
+        "pca_001": 24.72265625,
+        "pca_010": 20.396484375,
+        "pca_011": 24.7265625,
+        "pca_100": 18.431640625,
+        "pca_101": 24.72265625,
+        "pca_110": 19.677734375,
+        "pca_111": 24.744140625,
+        "pooled_ols": 33.3671875,
+        "qda": 18.193359375,
+        "sinkhorn": 18.556640625,
+        "sinkhorn_sharp": 17.53125,
+        "sinkhorn_soft": 19.361328125,
+        "svm": 19.857421875
+      },
+      "blocks": 200,
+      "coarse_coverage_percent": 11.70703125,
+      "conditional_gain_pp_under_nominal_model": 2.951065569836833,
+      "contrasts": {
+        "centroid": {
+          "blocks_lost": 179,
+          "blocks_won": 19,
+          "changed": 41312,
+          "delta_pp": -7.705078125,
+          "gained": 5956,
+          "interval_95_pp": [
+            -8.591845703125,
+            -6.841796875
+          ],
+          "lost": 9901,
+          "wrong_to_wrong": 25455
+        },
+        "class_ols": {
+          "blocks_lost": 65,
+          "blocks_won": 127,
+          "changed": 36580,
+          "delta_pp": 1.94140625,
+          "gained": 6076,
+          "interval_95_pp": [
+            1.49609375,
+            2.384765625
+          ],
+          "lost": 5082,
+          "wrong_to_wrong": 25422
+        },
+        "diag_predictive": {
+          "blocks_lost": 175,
+          "blocks_won": 20,
+          "changed": 16405,
+          "delta_pp": -3.142578125,
+          "gained": 2075,
+          "interval_95_pp": [
+            -3.51953125,
+            -2.767578125
+          ],
+          "lost": 3684,
+          "wrong_to_wrong": 10646
+        },
+        "forest": {
+          "blocks_lost": 160,
+          "blocks_won": 36,
+          "changed": 40993,
+          "delta_pp": -4.310546875,
+          "gained": 6219,
+          "interval_95_pp": [
+            -4.984375,
+            -3.642578125
+          ],
+          "lost": 8426,
+          "wrong_to_wrong": 26348
+        },
+        "full_predictive": {
+          "blocks_lost": 168,
+          "blocks_won": 25,
+          "changed": 16133,
+          "delta_pp": -2.6953125,
+          "gained": 2046,
+          "interval_95_pp": [
+            -3.017578125,
+            -2.369140625
+          ],
+          "lost": 3426,
+          "wrong_to_wrong": 10661
+        },
+        "independent": {
+          "blocks_lost": 131,
+          "blocks_won": 53,
+          "changed": 11053,
+          "delta_pp": -0.9375,
+          "gained": 1562,
+          "interval_95_pp": [
+            -1.181640625,
+            -0.69921875
+          ],
+          "lost": 2042,
+          "wrong_to_wrong": 7449
+        },
+        "independent_channels": {
+          "blocks_lost": 196,
+          "blocks_won": 2,
+          "changed": 31823,
+          "delta_pp": -9.595703125,
+          "gained": 3934,
+          "interval_95_pp": [
+            -10.25390625,
+            -8.91796875
+          ],
+          "lost": 8847,
+          "wrong_to_wrong": 19042
+        },
+        "knn": {
+          "blocks_lost": 161,
+          "blocks_won": 32,
+          "changed": 40453,
+          "delta_pp": -4.0625,
+          "gained": 6147,
+          "interval_95_pp": [
+            -4.669921875,
+            -3.4589355468750007
+          ],
+          "lost": 8227,
+          "wrong_to_wrong": 26079
+        },
+        "lda": {
+          "blocks_lost": 187,
+          "blocks_won": 9,
+          "changed": 41011,
+          "delta_pp": -9.423828125,
+          "gained": 5710,
+          "interval_95_pp": [
+            -10.2734375,
+            -8.583984375
+          ],
+          "lost": 10535,
+          "wrong_to_wrong": 24766
+        },
+        "lda2": {
+          "blocks_lost": 86,
+          "blocks_won": 110,
+          "changed": 37825,
+          "delta_pp": 0.375,
+          "gained": 6110,
+          "interval_95_pp": [
+            -0.126953125,
+            0.861328125
+          ],
+          "lost": 5918,
+          "wrong_to_wrong": 25797
+        },
+        "logistic": {
+          "blocks_lost": 199,
+          "blocks_won": 1,
+          "changed": 40513,
+          "delta_pp": -11.837890625,
+          "gained": 5371,
+          "interval_95_pp": [
+            -12.619189453125,
+            -11.064453125
+          ],
+          "lost": 11432,
+          "wrong_to_wrong": 23710
+        },
+        "map_joint": {
+          "blocks_lost": 18,
+          "blocks_won": 179,
+          "changed": 15561,
+          "delta_pp": 2.65234375,
+          "gained": 3115,
+          "interval_95_pp": [
+            2.333984375,
+            2.97265625
+          ],
+          "lost": 1757,
+          "wrong_to_wrong": 10689
+        },
+        "max_mixture": {
+          "blocks_lost": 23,
+          "blocks_won": 146,
+          "changed": 2940,
+          "delta_pp": 0.787109375,
+          "gained": 731,
+          "interval_95_pp": [
+            0.65625,
+            0.921875
+          ],
+          "lost": 328,
+          "wrong_to_wrong": 1881
+        },
+        "mean_independent": {
+          "blocks_lost": 163,
+          "blocks_won": 27,
+          "changed": 24196,
+          "delta_pp": -3.197265625,
+          "gained": 3347,
+          "interval_95_pp": [
+            -3.65234375,
+            -2.73828125
+          ],
+          "lost": 4984,
+          "wrong_to_wrong": 15865
+        },
+        "mean_joint": {
+          "blocks_lost": 140,
+          "blocks_won": 50,
+          "changed": 19459,
+          "delta_pp": -1.626953125,
+          "gained": 2863,
+          "interval_95_pp": [
+            -1.990283203125,
+            -1.263671875
+          ],
+          "lost": 3696,
+          "wrong_to_wrong": 12900
+        },
+        "mix_00": {
+          "blocks_lost": 128,
+          "blocks_won": 64,
+          "changed": 41130,
+          "delta_pp": -2.009765625,
+          "gained": 6483,
+          "interval_95_pp": [
+            -2.63671875,
+            -1.392578125
+          ],
+          "lost": 7512,
+          "wrong_to_wrong": 27135
+        },
+        "mix_01": {
+          "blocks_lost": 140,
+          "blocks_won": 55,
+          "changed": 40709,
+          "delta_pp": -3.033203125,
+          "gained": 6295,
+          "interval_95_pp": [
+            -3.650390625,
+            -2.4374511718750007
+          ],
+          "lost": 7848,
+          "wrong_to_wrong": 26566
+        },
+        "mix_10": {
+          "blocks_lost": 111,
+          "blocks_won": 82,
+          "changed": 40370,
+          "delta_pp": -0.9453125,
+          "gained": 6450,
+          "interval_95_pp": [
+            -1.560595703125,
+            -0.34375
+          ],
+          "lost": 6934,
+          "wrong_to_wrong": 26986
+        },
+        "mix_11": {
+          "blocks_lost": 140,
+          "blocks_won": 56,
+          "changed": 40206,
+          "delta_pp": -2.19140625,
+          "gained": 6277,
+          "interval_95_pp": [
+            -2.763671875,
+            -1.615234375
+          ],
+          "lost": 7399,
+          "wrong_to_wrong": 26530
+        },
+        "one_shared": {
+          "blocks_lost": 200,
+          "blocks_won": 0,
+          "changed": 39656,
+          "delta_pp": -16.53125,
+          "gained": 4664,
+          "interval_95_pp": [
+            -17.21484375,
+            -15.8203125
+          ],
+          "lost": 13128,
+          "wrong_to_wrong": 21864
+        },
+        "partial_pool": {
+          "blocks_lost": 162,
+          "blocks_won": 32,
+          "changed": 32668,
+          "delta_pp": -3.876953125,
+          "gained": 4653,
+          "interval_95_pp": [
+            -4.392626953125,
+            -3.3788574218750007
+          ],
+          "lost": 6638,
+          "wrong_to_wrong": 21377
+        },
+        "pca_000": {
+          "blocks_lost": 126,
+          "blocks_won": 65,
+          "changed": 41086,
+          "delta_pp": -1.89453125,
+          "gained": 6478,
+          "interval_95_pp": [
+            -2.51171875,
+            -1.283203125
+          ],
+          "lost": 7448,
+          "wrong_to_wrong": 27160
+        },
+        "pca_001": {
+          "blocks_lost": 179,
+          "blocks_won": 19,
+          "changed": 38718,
+          "delta_pp": -7.236328125,
+          "gained": 5414,
+          "interval_95_pp": [
+            -8.019580078125,
+            -6.460839843750001
+          ],
+          "lost": 9119,
+          "wrong_to_wrong": 24185
+        },
+        "pca_010": {
+          "blocks_lost": 136,
+          "blocks_won": 57,
+          "changed": 40665,
+          "delta_pp": -2.91015625,
+          "gained": 6291,
+          "interval_95_pp": [
+            -3.52734375,
+            -2.3065917968750007
+          ],
+          "lost": 7781,
+          "wrong_to_wrong": 26593
+        },
+        "pca_011": {
+          "blocks_lost": 179,
+          "blocks_won": 19,
+          "changed": 38717,
+          "delta_pp": -7.240234375,
+          "gained": 5414,
+          "interval_95_pp": [
+            -8.0234375,
+            -6.46484375
+          ],
+          "lost": 9121,
+          "wrong_to_wrong": 24182
+        },
+        "pca_100": {
+          "blocks_lost": 111,
+          "blocks_won": 82,
+          "changed": 40370,
+          "delta_pp": -0.9453125,
+          "gained": 6450,
+          "interval_95_pp": [
+            -1.560595703125,
+            -0.34375
+          ],
+          "lost": 6934,
+          "wrong_to_wrong": 26986
+        },
+        "pca_101": {
+          "blocks_lost": 172,
+          "blocks_won": 26,
+          "changed": 41507,
+          "delta_pp": -7.236328125,
+          "gained": 6056,
+          "interval_95_pp": [
+            -8.12890625,
+            -6.359326171875001
+          ],
+          "lost": 9761,
+          "wrong_to_wrong": 25690
+        },
+        "pca_110": {
+          "blocks_lost": 140,
+          "blocks_won": 56,
+          "changed": 40206,
+          "delta_pp": -2.19140625,
+          "gained": 6277,
+          "interval_95_pp": [
+            -2.763671875,
+            -1.615234375
+          ],
+          "lost": 7399,
+          "wrong_to_wrong": 26530
+        },
+        "pca_111": {
+          "blocks_lost": 172,
+          "blocks_won": 24,
+          "changed": 41501,
+          "delta_pp": -7.2578125,
+          "gained": 6053,
+          "interval_95_pp": [
+            -8.14453125,
+            -6.37890625
+          ],
+          "lost": 9769,
+          "wrong_to_wrong": 25679
+        },
+        "pooled_ols": {
+          "blocks_lost": 200,
+          "blocks_won": 0,
+          "changed": 39920,
+          "delta_pp": -15.880859375,
+          "gained": 4782,
+          "interval_95_pp": [
+            -16.597705078125,
+            -15.158203125
+          ],
+          "lost": 12913,
+          "wrong_to_wrong": 22225
+        },
+        "qda": {
+          "blocks_lost": 110,
+          "blocks_won": 81,
+          "changed": 37540,
+          "delta_pp": -0.70703125,
+          "gained": 5966,
+          "interval_95_pp": [
+            -1.232421875,
+            -0.1991699218750007
+          ],
+          "lost": 6328,
+          "wrong_to_wrong": 25246
+        },
+        "sinkhorn": {
+          "blocks_lost": 139,
+          "blocks_won": 40,
+          "changed": 7440,
+          "delta_pp": -1.0703125,
+          "gained": 955,
+          "interval_95_pp": [
+            -1.28515625,
+            -0.849609375
+          ],
+          "lost": 1503,
+          "wrong_to_wrong": 4982
+        },
+        "sinkhorn_sharp": {
+          "blocks_lost": 85,
+          "blocks_won": 87,
+          "changed": 3505,
+          "delta_pp": -0.044921875,
+          "gained": 563,
+          "interval_95_pp": [
+            -0.1875,
+            0.1015625
+          ],
+          "lost": 586,
+          "wrong_to_wrong": 2356
+        },
+        "sinkhorn_soft": {
+          "blocks_lost": 163,
+          "blocks_won": 21,
+          "changed": 11114,
+          "delta_pp": -1.875,
+          "gained": 1411,
+          "interval_95_pp": [
+            -2.154296875,
+            -1.591796875
+          ],
+          "lost": 2371,
+          "wrong_to_wrong": 7332
+        },
+        "svm": {
+          "blocks_lost": 122,
+          "blocks_won": 76,
+          "changed": 41814,
+          "delta_pp": -2.37109375,
+          "gained": 6631,
+          "interval_95_pp": [
+            -3.1796875,
+            -1.5703125
+          ],
+          "lost": 7845,
+          "wrong_to_wrong": 27338
+        }
+      },
+      "queries": 51200,
+      "tight_coverage_percent": 62.537109375,
+      "worlds": 200
+    },
+    "perturbed": {
+      "ba_percent": {
+        "centroid": 22.109375,
+        "class_ols": 46.087890625,
+        "diag_predictive": 80.48046875,
+        "forest": 24.8671875,
+        "full_predictive": 80.46875,
+        "independent": 76.94140625,
+        "independent_channels": 70.927734375,
+        "joint": 81.763671875,
+        "knn": 28.173828125,
+        "lda": 23.337890625,
+        "lda2": 42.322265625,
+        "logistic": 23.099609375,
+        "map_joint": 79.388671875,
+        "max_mixture": 81.744140625,
+        "mean_independent": 72.935546875,
+        "mean_joint": 79.994140625,
+        "mix_00": 22.900390625,
+        "mix_01": 26.273437500000004,
+        "mix_10": 29.900390625,
+        "mix_11": 30.343750000000004,
+        "one_shared": 25.29296875,
+        "partial_pool": 55.88867187499999,
+        "pca_000": 23.01171875,
+        "pca_001": 33.533203125,
+        "pca_010": 26.38671875,
+        "pca_011": 33.70703125,
+        "pca_100": 29.900390625,
+        "pca_101": 21.7890625,
+        "pca_110": 30.343750000000004,
+        "pca_111": 21.8515625,
+        "pooled_ols": 24.99609375,
+        "qda": 39.26953125,
+        "sinkhorn": 78.8828125,
+        "sinkhorn_sharp": 80.931640625,
+        "sinkhorn_soft": 76.537109375,
+        "svm": 18.939453125
+      },
+      "blocks": 200,
+      "coarse_coverage_percent": 58.66210937500001,
+      "conditional_gain_pp_under_nominal_model": 3.8869272308081597,
+      "contrasts": {
+        "centroid": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 39501,
+          "delta_pp": 59.654296875,
+          "gained": 31984,
+          "interval_95_pp": [
+            57.78515625,
+            61.513720703125
+          ],
+          "lost": 1441,
+          "wrong_to_wrong": 6076
+        },
+        "class_ols": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 26488,
+          "delta_pp": 35.67578125,
+          "gained": 20452,
+          "interval_95_pp": [
+            34.279296875,
+            37.05078125
+          ],
+          "lost": 2186,
+          "wrong_to_wrong": 3850
+        },
+        "diag_predictive": {
+          "blocks_lost": 67,
+          "blocks_won": 115,
+          "changed": 4432,
+          "delta_pp": 1.283203125,
+          "gained": 2015,
+          "interval_95_pp": [
+            0.90625,
+            1.685546875
+          ],
+          "lost": 1358,
+          "wrong_to_wrong": 1059
+        },
+        "forest": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 38056,
+          "delta_pp": 56.896484375,
+          "gained": 30637,
+          "interval_95_pp": [
+            55.142578125,
+            58.66015625
+          ],
+          "lost": 1506,
+          "wrong_to_wrong": 5913
+        },
+        "full_predictive": {
+          "blocks_lost": 43,
+          "blocks_won": 136,
+          "changed": 4015,
+          "delta_pp": 1.294921875,
+          "gained": 1874,
+          "interval_95_pp": [
+            0.96875,
+            1.64453125
+          ],
+          "lost": 1211,
+          "wrong_to_wrong": 930
+        },
+        "independent": {
+          "blocks_lost": 29,
+          "blocks_won": 167,
+          "changed": 5975,
+          "delta_pp": 4.822265625,
+          "gained": 3624,
+          "interval_95_pp": [
+            4.1015625,
+            5.533251953124999
+          ],
+          "lost": 1155,
+          "wrong_to_wrong": 1196
+        },
+        "independent_channels": {
+          "blocks_lost": 15,
+          "blocks_won": 185,
+          "changed": 11222,
+          "delta_pp": 10.8359375,
+          "gained": 7153,
+          "interval_95_pp": [
+            9.875,
+            11.765625
+          ],
+          "lost": 1605,
+          "wrong_to_wrong": 2464
+        },
+        "knn": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 36360,
+          "delta_pp": 53.58984375,
+          "gained": 29070,
+          "interval_95_pp": [
+            51.898388671875,
+            55.30673828125
+          ],
+          "lost": 1632,
+          "wrong_to_wrong": 5658
+        },
+        "lda": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 38877,
+          "delta_pp": 58.42578125,
+          "gained": 31452,
+          "interval_95_pp": [
+            56.572216796875,
+            60.306689453125
+          ],
+          "lost": 1538,
+          "wrong_to_wrong": 5887
+        },
+        "lda2": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 28413,
+          "delta_pp": 39.44140625,
+          "gained": 21925,
+          "interval_95_pp": [
+            37.859375,
+            41.04296875
+          ],
+          "lost": 1731,
+          "wrong_to_wrong": 4757
+        },
+        "logistic": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 39095,
+          "delta_pp": 58.6640625,
+          "gained": 31628,
+          "interval_95_pp": [
+            56.76953125,
+            60.552734375
+          ],
+          "lost": 1592,
+          "wrong_to_wrong": 5875
+        },
+        "map_joint": {
+          "blocks_lost": 83,
+          "blocks_won": 77,
+          "changed": 5697,
+          "delta_pp": 2.375,
+          "gained": 2828,
+          "interval_95_pp": [
+            1.165966796875,
+            3.673828125
+          ],
+          "lost": 1612,
+          "wrong_to_wrong": 1257
+        },
+        "max_mixture": {
+          "blocks_lost": 40,
+          "blocks_won": 45,
+          "changed": 233,
+          "delta_pp": 0.01953125,
+          "gained": 80,
+          "interval_95_pp": [
+            -0.03125,
+            0.0703125
+          ],
+          "lost": 70,
+          "wrong_to_wrong": 83
+        },
+        "mean_independent": {
+          "blocks_lost": 16,
+          "blocks_won": 184,
+          "changed": 10316,
+          "delta_pp": 8.828125,
+          "gained": 6259,
+          "interval_95_pp": [
+            7.900341796875,
+            9.79296875
+          ],
+          "lost": 1739,
+          "wrong_to_wrong": 2318
+        },
+        "mean_joint": {
+          "blocks_lost": 77,
+          "blocks_won": 101,
+          "changed": 5206,
+          "delta_pp": 1.76953125,
+          "gained": 2443,
+          "interval_95_pp": [
+            1.169921875,
+            2.4180175781249993
+          ],
+          "lost": 1537,
+          "wrong_to_wrong": 1226
+        },
+        "mix_00": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 39283,
+          "delta_pp": 58.86328125,
+          "gained": 31741,
+          "interval_95_pp": [
+            56.890576171875,
+            60.867236328125
+          ],
+          "lost": 1603,
+          "wrong_to_wrong": 5939
+        },
+        "mix_01": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 37486,
+          "delta_pp": 55.490234375,
+          "gained": 30119,
+          "interval_95_pp": [
+            53.566357421875,
+            57.435595703125
+          ],
+          "lost": 1708,
+          "wrong_to_wrong": 5659
+        },
+        "mix_10": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 35367,
+          "delta_pp": 51.86328125,
+          "gained": 28175,
+          "interval_95_pp": [
+            49.990185546875,
+            53.76181640625
+          ],
+          "lost": 1621,
+          "wrong_to_wrong": 5571
+        },
+        "mix_11": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 35055,
+          "delta_pp": 51.419921875,
+          "gained": 27947,
+          "interval_95_pp": [
+            49.624951171875,
+            53.24228515625
+          ],
+          "lost": 1620,
+          "wrong_to_wrong": 5488
+        },
+        "one_shared": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 37744,
+          "delta_pp": 56.470703125,
+          "gained": 30495,
+          "interval_95_pp": [
+            54.61328125,
+            58.302734375
+          ],
+          "lost": 1582,
+          "wrong_to_wrong": 5667
+        },
+        "partial_pool": {
+          "blocks_lost": 1,
+          "blocks_won": 199,
+          "changed": 20755,
+          "delta_pp": 25.875,
+          "gained": 15199,
+          "interval_95_pp": [
+            24.650341796875,
+            27.068408203125
+          ],
+          "lost": 1951,
+          "wrong_to_wrong": 3605
+        },
+        "pca_000": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 39249,
+          "delta_pp": 58.751953125,
+          "gained": 31697,
+          "interval_95_pp": [
+            56.7890625,
+            60.748095703125
+          ],
+          "lost": 1616,
+          "wrong_to_wrong": 5936
+        },
+        "pca_001": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 33142,
+          "delta_pp": 48.23046875,
+          "gained": 26351,
+          "interval_95_pp": [
+            46.464697265625,
+            50.001953125
+          ],
+          "lost": 1657,
+          "wrong_to_wrong": 5134
+        },
+        "pca_010": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 37436,
+          "delta_pp": 55.376953125,
+          "gained": 30067,
+          "interval_95_pp": [
+            53.44921875,
+            57.31845703125
+          ],
+          "lost": 1714,
+          "wrong_to_wrong": 5655
+        },
+        "pca_011": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 33051,
+          "delta_pp": 48.056640625,
+          "gained": 26270,
+          "interval_95_pp": [
+            46.287109375,
+            49.81640625
+          ],
+          "lost": 1665,
+          "wrong_to_wrong": 5116
+        },
+        "pca_100": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 35367,
+          "delta_pp": 51.86328125,
+          "gained": 28175,
+          "interval_95_pp": [
+            49.990185546875,
+            53.76181640625
+          ],
+          "lost": 1621,
+          "wrong_to_wrong": 5571
+        },
+        "pca_101": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 39720,
+          "delta_pp": 59.974609375,
+          "gained": 32189,
+          "interval_95_pp": [
+            58.099560546875,
+            61.826220703125
+          ],
+          "lost": 1482,
+          "wrong_to_wrong": 6049
+        },
+        "pca_110": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 35055,
+          "delta_pp": 51.419921875,
+          "gained": 27947,
+          "interval_95_pp": [
+            49.624951171875,
+            53.24228515625
+          ],
+          "lost": 1620,
+          "wrong_to_wrong": 5488
+        },
+        "pca_111": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 39685,
+          "delta_pp": 59.912109375,
+          "gained": 32156,
+          "interval_95_pp": [
+            58.031201171875,
+            61.757861328125
+          ],
+          "lost": 1481,
+          "wrong_to_wrong": 6048
+        },
+        "pooled_ols": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 37815,
+          "delta_pp": 56.767578125,
+          "gained": 30595,
+          "interval_95_pp": [
+            54.88671875,
+            58.630908203125
+          ],
+          "lost": 1530,
+          "wrong_to_wrong": 5690
+        },
+        "qda": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 30258,
+          "delta_pp": 42.494140625,
+          "gained": 23569,
+          "interval_95_pp": [
+            40.943359375,
+            44.06640625
+          ],
+          "lost": 1812,
+          "wrong_to_wrong": 4877
+        },
+        "sinkhorn": {
+          "blocks_lost": 38,
+          "blocks_won": 154,
+          "changed": 4034,
+          "delta_pp": 2.880859375,
+          "gained": 2316,
+          "interval_95_pp": [
+            2.306640625,
+            3.4492675781249993
+          ],
+          "lost": 841,
+          "wrong_to_wrong": 877
+        },
+        "sinkhorn_sharp": {
+          "blocks_lost": 44,
+          "blocks_won": 128,
+          "changed": 1754,
+          "delta_pp": 0.83203125,
+          "gained": 882,
+          "interval_95_pp": [
+            0.51953125,
+            1.1387207031249993
+          ],
+          "lost": 456,
+          "wrong_to_wrong": 416
+        },
+        "sinkhorn_soft": {
+          "blocks_lost": 31,
+          "blocks_won": 168,
+          "changed": 6076,
+          "delta_pp": 5.2265625,
+          "gained": 3722,
+          "interval_95_pp": [
+            4.456982421875,
+            5.97265625
+          ],
+          "lost": 1046,
+          "wrong_to_wrong": 1308
+        },
+        "svm": {
+          "blocks_lost": 0,
+          "blocks_won": 200,
+          "changed": 41152,
+          "delta_pp": 62.82421875,
+          "gained": 33539,
+          "interval_95_pp": [
+            60.978466796875,
+            64.640625
+          ],
+          "lost": 1373,
+          "wrong_to_wrong": 6240
+        }
+      },
+      "queries": 51200,
+      "tight_coverage_percent": 96.685546875,
+      "worlds": 200
+    },
+    "reverse": {
+      "ba_percent": {
+        "centroid": 22.345703125,
+        "class_ols": 2.875,
+        "diag_predictive": 12.546874999999998,
+        "forest": 17.16015625,
+        "full_predictive": 5.44921875,
+        "independent": 7.230468750000001,
+        "independent_channels": 18.650390625,
+        "joint": 4.572265625,
+        "knn": 14.78515625,
+        "lda": 23.45703125,
+        "lda2": 3.537109375,
+        "logistic": 23.642578125,
+        "map_joint": 3.03125,
+        "max_mixture": 4.517578125,
+        "mean_independent": 2.8984375,
+        "mean_joint": 2.177734375,
+        "mix_00": 12.90234375,
+        "mix_01": 13.767578124999998,
+        "mix_10": 10.06640625,
+        "mix_11": 11.26953125,
+        "one_shared": 23.71875,
+        "partial_pool": 2.7265625,
+        "pca_000": 12.814453125,
+        "pca_001": 13.44921875,
+        "pca_010": 13.623046875,
+        "pca_011": 13.5,
+        "pca_100": 10.06640625,
+        "pca_101": 20.8203125,
+        "pca_110": 11.26953125,
+        "pca_111": 20.916015625,
+        "pooled_ols": 23.421875,
+        "qda": 6.046875,
+        "sinkhorn": 7.056640625000001,
+        "sinkhorn_sharp": 5.37890625,
+        "sinkhorn_soft": 8.673828125,
+        "svm": 13.576171875000002
+      },
+      "blocks": 200,
+      "coarse_coverage_percent": 29.796875,
+      "conditional_gain_pp_under_nominal_model": 6.784799001717974,
+      "contrasts": {
+        "centroid": {
+          "blocks_lost": 199,
+          "blocks_won": 1,
+          "changed": 40167,
+          "delta_pp": -17.7734375,
+          "gained": 1265,
+          "interval_95_pp": [
+            -18.666064453125,
+            -16.867138671875
+          ],
+          "lost": 10365,
+          "wrong_to_wrong": 28537
+        },
+        "class_ols": {
+          "blocks_lost": 67,
+          "blocks_won": 116,
+          "changed": 36068,
+          "delta_pp": 1.697265625,
+          "gained": 2051,
+          "interval_95_pp": [
+            1.058544921875,
+            2.3320800781249993
+          ],
+          "lost": 1182,
+          "wrong_to_wrong": 32835
+        },
+        "diag_predictive": {
+          "blocks_lost": 153,
+          "blocks_won": 22,
+          "changed": 20354,
+          "delta_pp": -7.974609375,
+          "gained": 634,
+          "interval_95_pp": [
+            -9.000048828125,
+            -6.980419921875001
+          ],
+          "lost": 4717,
+          "wrong_to_wrong": 15003
+        },
+        "forest": {
+          "blocks_lost": 198,
+          "blocks_won": 2,
+          "changed": 40175,
+          "delta_pp": -12.587890625,
+          "gained": 1565,
+          "interval_95_pp": [
+            -13.423828125,
+            -11.740234375
+          ],
+          "lost": 8010,
+          "wrong_to_wrong": 30600
+        },
+        "full_predictive": {
+          "blocks_lost": 107,
+          "blocks_won": 55,
+          "changed": 10652,
+          "delta_pp": -0.876953125,
+          "gained": 758,
+          "interval_95_pp": [
+            -1.169970703125,
+            -0.58203125
+          ],
+          "lost": 1207,
+          "wrong_to_wrong": 8687
+        },
+        "independent": {
+          "blocks_lost": 168,
+          "blocks_won": 19,
+          "changed": 11575,
+          "delta_pp": -2.658203125,
+          "gained": 453,
+          "interval_95_pp": [
+            -2.984375,
+            -2.33203125
+          ],
+          "lost": 1814,
+          "wrong_to_wrong": 9308
+        },
+        "independent_channels": {
+          "blocks_lost": 199,
+          "blocks_won": 1,
+          "changed": 31707,
+          "delta_pp": -14.078125,
+          "gained": 847,
+          "interval_95_pp": [
+            -14.82421875,
+            -13.3125
+          ],
+          "lost": 8055,
+          "wrong_to_wrong": 22805
+        },
+        "knn": {
+          "blocks_lost": 193,
+          "blocks_won": 7,
+          "changed": 39133,
+          "delta_pp": -10.212890625,
+          "gained": 1572,
+          "interval_95_pp": [
+            -11.058642578125,
+            -9.378857421875
+          ],
+          "lost": 6801,
+          "wrong_to_wrong": 30760
+        },
+        "lda": {
+          "blocks_lost": 200,
+          "blocks_won": 0,
+          "changed": 39366,
+          "delta_pp": -18.884765625,
+          "gained": 1145,
+          "interval_95_pp": [
+            -19.76171875,
+            -17.978515625
+          ],
+          "lost": 10814,
+          "wrong_to_wrong": 27407
+        },
+        "lda2": {
+          "blocks_lost": 84,
+          "blocks_won": 101,
+          "changed": 36254,
+          "delta_pp": 1.03515625,
+          "gained": 1929,
+          "interval_95_pp": [
+            0.470703125,
+            1.623046875
+          ],
+          "lost": 1399,
+          "wrong_to_wrong": 32926
+        },
+        "logistic": {
+          "blocks_lost": 200,
+          "blocks_won": 0,
+          "changed": 38596,
+          "delta_pp": -19.0703125,
+          "gained": 1076,
+          "interval_95_pp": [
+            -19.978515625,
+            -18.146484375
+          ],
+          "lost": 10840,
+          "wrong_to_wrong": 26680
+        },
+        "map_joint": {
+          "blocks_lost": 34,
+          "blocks_won": 130,
+          "changed": 8564,
+          "delta_pp": 1.541015625,
+          "gained": 1253,
+          "interval_95_pp": [
+            1.177685546875,
+            1.923828125
+          ],
+          "lost": 464,
+          "wrong_to_wrong": 6847
+        },
+        "max_mixture": {
+          "blocks_lost": 35,
+          "blocks_won": 50,
+          "changed": 1449,
+          "delta_pp": 0.0546875,
+          "gained": 125,
+          "interval_95_pp": [
+            -0.00390625,
+            0.11328125
+          ],
+          "lost": 97,
+          "wrong_to_wrong": 1227
+        },
+        "mean_independent": {
+          "blocks_lost": 54,
+          "blocks_won": 124,
+          "changed": 18723,
+          "delta_pp": 1.673828125,
+          "gained": 1496,
+          "interval_95_pp": [
+            1.255859375,
+            2.11328125
+          ],
+          "lost": 639,
+          "wrong_to_wrong": 16588
+        },
+        "mean_joint": {
+          "blocks_lost": 12,
+          "blocks_won": 156,
+          "changed": 10956,
+          "delta_pp": 2.39453125,
+          "gained": 1495,
+          "interval_95_pp": [
+            2.02734375,
+            2.7754394531249993
+          ],
+          "lost": 269,
+          "wrong_to_wrong": 9192
+        },
+        "mix_00": {
+          "blocks_lost": 175,
+          "blocks_won": 19,
+          "changed": 41239,
+          "delta_pp": -8.330078125,
+          "gained": 1804,
+          "interval_95_pp": [
+            -9.244140625,
+            -7.412060546875001
+          ],
+          "lost": 6069,
+          "wrong_to_wrong": 33366
+        },
+        "mix_01": {
+          "blocks_lost": 184,
+          "blocks_won": 14,
+          "changed": 40127,
+          "delta_pp": -9.1953125,
+          "gained": 1670,
+          "interval_95_pp": [
+            -10.101611328125,
+            -8.294873046875
+          ],
+          "lost": 6378,
+          "wrong_to_wrong": 32079
+        },
+        "mix_10": {
+          "blocks_lost": 156,
+          "blocks_won": 38,
+          "changed": 38827,
+          "delta_pp": -5.494140625,
+          "gained": 1803,
+          "interval_95_pp": [
+            -6.560595703125,
+            -4.468701171875001
+          ],
+          "lost": 4616,
+          "wrong_to_wrong": 32408
+        },
+        "mix_11": {
+          "blocks_lost": 169,
+          "blocks_won": 28,
+          "changed": 38264,
+          "delta_pp": -6.697265625,
+          "gained": 1673,
+          "interval_95_pp": [
+            -7.71875,
+            -5.695263671875001
+          ],
+          "lost": 5102,
+          "wrong_to_wrong": 31489
+        },
+        "one_shared": {
+          "blocks_lost": 199,
+          "blocks_won": 1,
+          "changed": 37476,
+          "delta_pp": -19.146484375,
+          "gained": 951,
+          "interval_95_pp": [
+            -20.052783203125,
+            -18.236279296875
+          ],
+          "lost": 10754,
+          "wrong_to_wrong": 25771
+        },
+        "partial_pool": {
+          "blocks_lost": 63,
+          "blocks_won": 118,
+          "changed": 32046,
+          "delta_pp": 1.845703125,
+          "gained": 1864,
+          "interval_95_pp": [
+            1.34375,
+            2.3574707031249993
+          ],
+          "lost": 919,
+          "wrong_to_wrong": 29263
+        },
+        "pca_000": {
+          "blocks_lost": 177,
+          "blocks_won": 20,
+          "changed": 41245,
+          "delta_pp": -8.2421875,
+          "gained": 1806,
+          "interval_95_pp": [
+            -9.150390625,
+            -7.328076171875001
+          ],
+          "lost": 6026,
+          "wrong_to_wrong": 33413
+        },
+        "pca_001": {
+          "blocks_lost": 187,
+          "blocks_won": 11,
+          "changed": 36509,
+          "delta_pp": -8.876953125,
+          "gained": 1424,
+          "interval_95_pp": [
+            -9.765625,
+            -8.013623046875
+          ],
+          "lost": 5969,
+          "wrong_to_wrong": 29116
+        },
+        "pca_010": {
+          "blocks_lost": 184,
+          "blocks_won": 14,
+          "changed": 40140,
+          "delta_pp": -9.05078125,
+          "gained": 1682,
+          "interval_95_pp": [
+            -9.9453125,
+            -8.160107421875
+          ],
+          "lost": 6316,
+          "wrong_to_wrong": 32142
+        },
+        "pca_011": {
+          "blocks_lost": 187,
+          "blocks_won": 12,
+          "changed": 36490,
+          "delta_pp": -8.927734375,
+          "gained": 1420,
+          "interval_95_pp": [
+            -9.814501953125,
+            -8.064404296875
+          ],
+          "lost": 5991,
+          "wrong_to_wrong": 29079
+        },
+        "pca_100": {
+          "blocks_lost": 156,
+          "blocks_won": 38,
+          "changed": 38827,
+          "delta_pp": -5.494140625,
+          "gained": 1803,
+          "interval_95_pp": [
+            -6.560595703125,
+            -4.468701171875001
+          ],
+          "lost": 4616,
+          "wrong_to_wrong": 32408
+        },
+        "pca_101": {
+          "blocks_lost": 195,
+          "blocks_won": 5,
+          "changed": 40088,
+          "delta_pp": -16.248046875,
+          "gained": 1320,
+          "interval_95_pp": [
+            -17.283251953125,
+            -15.181640625
+          ],
+          "lost": 9639,
+          "wrong_to_wrong": 29129
+        },
+        "pca_110": {
+          "blocks_lost": 169,
+          "blocks_won": 28,
+          "changed": 38264,
+          "delta_pp": -6.697265625,
+          "gained": 1673,
+          "interval_95_pp": [
+            -7.71875,
+            -5.695263671875001
+          ],
+          "lost": 5102,
+          "wrong_to_wrong": 31489
+        },
+        "pca_111": {
+          "blocks_lost": 195,
+          "blocks_won": 5,
+          "changed": 40065,
+          "delta_pp": -16.34375,
+          "gained": 1319,
+          "interval_95_pp": [
+            -17.357470703125,
+            -15.2890625
+          ],
+          "lost": 9687,
+          "wrong_to_wrong": 29059
+        },
+        "pooled_ols": {
+          "blocks_lost": 198,
+          "blocks_won": 1,
+          "changed": 37520,
+          "delta_pp": -18.849609375,
+          "gained": 953,
+          "interval_95_pp": [
+            -19.75205078125,
+            -17.953125
+          ],
+          "lost": 10604,
+          "wrong_to_wrong": 25963
+        },
+        "qda": {
+          "blocks_lost": 125,
+          "blocks_won": 66,
+          "changed": 37505,
+          "delta_pp": -1.474609375,
+          "gained": 1934,
+          "interval_95_pp": [
+            -2.177734375,
+            -0.767578125
+          ],
+          "lost": 2689,
+          "wrong_to_wrong": 32882
+        },
+        "sinkhorn": {
+          "blocks_lost": 174,
+          "blocks_won": 15,
+          "changed": 8687,
+          "delta_pp": -2.484375,
+          "gained": 277,
+          "interval_95_pp": [
+            -2.76171875,
+            -2.205078125
+          ],
+          "lost": 1549,
+          "wrong_to_wrong": 6861
+        },
+        "sinkhorn_sharp": {
+          "blocks_lost": 136,
+          "blocks_won": 31,
+          "changed": 3935,
+          "delta_pp": -0.806640625,
+          "gained": 211,
+          "interval_95_pp": [
+            -0.970703125,
+            -0.6484375
+          ],
+          "lost": 624,
+          "wrong_to_wrong": 3100
+        },
+        "sinkhorn_soft": {
+          "blocks_lost": 184,
+          "blocks_won": 8,
+          "changed": 12697,
+          "delta_pp": -4.1015625,
+          "gained": 371,
+          "interval_95_pp": [
+            -4.490234375,
+            -3.7187011718750007
+          ],
+          "lost": 2471,
+          "wrong_to_wrong": 9855
+        },
+        "svm": {
+          "blocks_lost": 189,
+          "blocks_won": 11,
+          "changed": 42319,
+          "delta_pp": -9.00390625,
+          "gained": 1931,
+          "interval_95_pp": [
+            -9.734423828125,
+            -8.2734375
+          ],
+          "lost": 6541,
+          "wrong_to_wrong": 33847
+        }
+      },
+      "queries": 51200,
+      "tight_coverage_percent": 83.298828125,
+      "worlds": 200
+    },
+    "saturation": {
+      "ba_percent": {
+        "centroid": 24.484375,
+        "class_ols": 19.48046875,
+        "diag_predictive": 30.65625,
+        "forest": 22.3203125,
+        "full_predictive": 30.3828125,
+        "independent": 28.677734375000004,
+        "independent_channels": 30.64453125,
+        "joint": 28.876953125,
+        "knn": 23.033203125,
+        "lda": 26.904296875,
+        "lda2": 21.4140625,
+        "logistic": 28.44140625,
+        "map_joint": 27.7578125,
+        "max_mixture": 28.585937500000004,
+        "mean_independent": 29.13671875,
+        "mean_joint": 29.238281249999996,
+        "mix_00": 20.48828125,
+        "mix_01": 21.80859375,
+        "mix_10": 20.96484375,
+        "mix_11": 22.517578125,
+        "one_shared": 32.185546875,
+        "partial_pool": 26.94140625,
+        "pca_000": 20.416015625,
+        "pca_001": 26.810546875000004,
+        "pca_010": 21.720703125,
+        "pca_011": 26.845703124999996,
+        "pca_100": 20.96484375,
+        "pca_101": 23.494140625,
+        "pca_110": 22.517578125,
+        "pca_111": 23.58984375,
+        "pooled_ols": 31.5078125,
+        "qda": 22.205078125,
+        "sinkhorn": 29.068359375000004,
+        "sinkhorn_sharp": 28.986328125,
+        "sinkhorn_soft": 29.109375,
+        "svm": 20.021484375
+      },
+      "blocks": 200,
+      "coarse_coverage_percent": 27.28125,
+      "conditional_gain_pp_under_nominal_model": 5.11977245055378,
+      "contrasts": {
+        "centroid": {
+          "blocks_lost": 42,
+          "blocks_won": 154,
+          "changed": 42134,
+          "delta_pp": 4.392578125,
+          "gained": 10554,
+          "interval_95_pp": [
+            3.529248046875,
+            5.252001953124999
+          ],
+          "lost": 8305,
+          "wrong_to_wrong": 23275
+        },
+        "class_ols": {
+          "blocks_lost": 3,
+          "blocks_won": 197,
+          "changed": 36103,
+          "delta_pp": 9.396484375,
+          "gained": 9943,
+          "interval_95_pp": [
+            8.79677734375,
+            9.994189453125
+          ],
+          "lost": 5132,
+          "wrong_to_wrong": 21028
+        },
+        "diag_predictive": {
+          "blocks_lost": 149,
+          "blocks_won": 45,
+          "changed": 12068,
+          "delta_pp": -1.779296875,
+          "gained": 2188,
+          "interval_95_pp": [
+            -2.15625,
+            -1.412109375
+          ],
+          "lost": 3099,
+          "wrong_to_wrong": 6781
+        },
+        "forest": {
+          "blocks_lost": 23,
+          "blocks_won": 173,
+          "changed": 40809,
+          "delta_pp": 6.556640625,
+          "gained": 10569,
+          "interval_95_pp": [
+            5.775390625,
+            7.333984375
+          ],
+          "lost": 7212,
+          "wrong_to_wrong": 23028
+        },
+        "full_predictive": {
+          "blocks_lost": 141,
+          "blocks_won": 51,
+          "changed": 9859,
+          "delta_pp": -1.505859375,
+          "gained": 1780,
+          "interval_95_pp": [
+            -1.80078125,
+            -1.20703125
+          ],
+          "lost": 2551,
+          "wrong_to_wrong": 5528
+        },
+        "independent": {
+          "blocks_lost": 93,
+          "blocks_won": 95,
+          "changed": 10455,
+          "delta_pp": 0.19921875,
+          "gained": 2192,
+          "interval_95_pp": [
+            -0.166015625,
+            0.578125
+          ],
+          "lost": 2090,
+          "wrong_to_wrong": 6173
+        },
+        "independent_channels": {
+          "blocks_lost": 119,
+          "blocks_won": 72,
+          "changed": 30367,
+          "delta_pp": -1.767578125,
+          "gained": 6451,
+          "interval_95_pp": [
+            -2.41015625,
+            -1.134765625
+          ],
+          "lost": 7356,
+          "wrong_to_wrong": 16560
+        },
+        "knn": {
+          "blocks_lost": 27,
+          "blocks_won": 169,
+          "changed": 39990,
+          "delta_pp": 5.84375,
+          "gained": 10249,
+          "interval_95_pp": [
+            5.099560546875,
+            6.59375
+          ],
+          "lost": 7257,
+          "wrong_to_wrong": 22484
+        },
+        "lda": {
+          "blocks_lost": 70,
+          "blocks_won": 123,
+          "changed": 41453,
+          "delta_pp": 1.97265625,
+          "gained": 10136,
+          "interval_95_pp": [
+            1.11328125,
+            2.8320800781249993
+          ],
+          "lost": 9126,
+          "wrong_to_wrong": 22191
+        },
+        "lda2": {
+          "blocks_lost": 6,
+          "blocks_won": 190,
+          "changed": 35542,
+          "delta_pp": 7.462890625,
+          "gained": 9388,
+          "interval_95_pp": [
+            6.798828125,
+            8.142578125
+          ],
+          "lost": 5567,
+          "wrong_to_wrong": 20587
+        },
+        "logistic": {
+          "blocks_lost": 95,
+          "blocks_won": 102,
+          "changed": 40823,
+          "delta_pp": 0.435546875,
+          "gained": 9836,
+          "interval_95_pp": [
+            -0.3671875,
+            1.23828125
+          ],
+          "lost": 9613,
+          "wrong_to_wrong": 21374
+        },
+        "map_joint": {
+          "blocks_lost": 54,
+          "blocks_won": 114,
+          "changed": 6412,
+          "delta_pp": 1.119140625,
+          "gained": 1564,
+          "interval_95_pp": [
+            0.7734375,
+            1.498046875
+          ],
+          "lost": 991,
+          "wrong_to_wrong": 3857
+        },
+        "max_mixture": {
+          "blocks_lost": 33,
+          "blocks_won": 99,
+          "changed": 1134,
+          "delta_pp": 0.291015625,
+          "gained": 297,
+          "interval_95_pp": [
+            0.2109375,
+            0.375
+          ],
+          "lost": 148,
+          "wrong_to_wrong": 689
+        },
+        "mean_independent": {
+          "blocks_lost": 105,
+          "blocks_won": 90,
+          "changed": 20364,
+          "delta_pp": -0.259765625,
+          "gained": 4360,
+          "interval_95_pp": [
+            -0.734375,
+            0.234375
+          ],
+          "lost": 4493,
+          "wrong_to_wrong": 11511
+        },
+        "mean_joint": {
+          "blocks_lost": 107,
+          "blocks_won": 77,
+          "changed": 11016,
+          "delta_pp": -0.361328125,
+          "gained": 2254,
+          "interval_95_pp": [
+            -0.712890625,
+            -0.0078125
+          ],
+          "lost": 2439,
+          "wrong_to_wrong": 6323
+        },
+        "mix_00": {
+          "blocks_lost": 12,
+          "blocks_won": 187,
+          "changed": 40847,
+          "delta_pp": 8.388671875,
+          "gained": 10831,
+          "interval_95_pp": [
+            7.595703125,
+            9.175830078125
+          ],
+          "lost": 6536,
+          "wrong_to_wrong": 23480
+        },
+        "mix_01": {
+          "blocks_lost": 17,
+          "blocks_won": 180,
+          "changed": 40335,
+          "delta_pp": 7.068359375,
+          "gained": 10495,
+          "interval_95_pp": [
+            6.296875,
+            7.839892578124999
+          ],
+          "lost": 6876,
+          "wrong_to_wrong": 22964
+        },
+        "mix_10": {
+          "blocks_lost": 11,
+          "blocks_won": 186,
+          "changed": 38945,
+          "delta_pp": 7.912109375,
+          "gained": 10415,
+          "interval_95_pp": [
+            7.17578125,
+            8.658300781249999
+          ],
+          "lost": 6364,
+          "wrong_to_wrong": 22166
+        },
+        "mix_11": {
+          "blocks_lost": 18,
+          "blocks_won": 179,
+          "changed": 38991,
+          "delta_pp": 6.359375,
+          "gained": 10148,
+          "interval_95_pp": [
+            5.630859375,
+            7.09375
+          ],
+          "lost": 6892,
+          "wrong_to_wrong": 21951
+        },
+        "one_shared": {
+          "blocks_lost": 137,
+          "blocks_won": 61,
+          "changed": 39619,
+          "delta_pp": -3.30859375,
+          "gained": 8986,
+          "interval_95_pp": [
+            -4.146484375,
+            -2.48046875
+          ],
+          "lost": 10680,
+          "wrong_to_wrong": 19953
+        },
+        "partial_pool": {
+          "blocks_lost": 63,
+          "blocks_won": 133,
+          "changed": 30355,
+          "delta_pp": 1.935546875,
+          "gained": 7230,
+          "interval_95_pp": [
+            1.3515625,
+            2.525390625
+          ],
+          "lost": 6239,
+          "wrong_to_wrong": 16886
+        },
+        "pca_000": {
+          "blocks_lost": 10,
+          "blocks_won": 185,
+          "changed": 40791,
+          "delta_pp": 8.4609375,
+          "gained": 10832,
+          "interval_95_pp": [
+            7.685546875,
+            9.240234375
+          ],
+          "lost": 6500,
+          "wrong_to_wrong": 23459
+        },
+        "pca_001": {
+          "blocks_lost": 72,
+          "blocks_won": 122,
+          "changed": 38327,
+          "delta_pp": 2.06640625,
+          "gained": 9266,
+          "interval_95_pp": [
+            1.248046875,
+            2.8730957031249993
+          ],
+          "lost": 8208,
+          "wrong_to_wrong": 20853
+        },
+        "pca_010": {
+          "blocks_lost": 18,
+          "blocks_won": 181,
+          "changed": 40274,
+          "delta_pp": 7.15625,
+          "gained": 10494,
+          "interval_95_pp": [
+            6.3984375,
+            7.919921875
+          ],
+          "lost": 6830,
+          "wrong_to_wrong": 22950
+        },
+        "pca_011": {
+          "blocks_lost": 72,
+          "blocks_won": 121,
+          "changed": 38323,
+          "delta_pp": 2.03125,
+          "gained": 9262,
+          "interval_95_pp": [
+            1.212890625,
+            2.8359375
+          ],
+          "lost": 8222,
+          "wrong_to_wrong": 20839
+        },
+        "pca_100": {
+          "blocks_lost": 11,
+          "blocks_won": 186,
+          "changed": 38945,
+          "delta_pp": 7.912109375,
+          "gained": 10415,
+          "interval_95_pp": [
+            7.17578125,
+            8.658300781249999
+          ],
+          "lost": 6364,
+          "wrong_to_wrong": 22166
+        },
+        "pca_101": {
+          "blocks_lost": 37,
+          "blocks_won": 161,
+          "changed": 41788,
+          "delta_pp": 5.3828125,
+          "gained": 10625,
+          "interval_95_pp": [
+            4.47265625,
+            6.279345703124999
+          ],
+          "lost": 7869,
+          "wrong_to_wrong": 23294
+        },
+        "pca_110": {
+          "blocks_lost": 18,
+          "blocks_won": 179,
+          "changed": 38991,
+          "delta_pp": 6.359375,
+          "gained": 10148,
+          "interval_95_pp": [
+            5.630859375,
+            7.09375
+          ],
+          "lost": 6892,
+          "wrong_to_wrong": 21951
+        },
+        "pca_111": {
+          "blocks_lost": 37,
+          "blocks_won": 161,
+          "changed": 41777,
+          "delta_pp": 5.287109375,
+          "gained": 10608,
+          "interval_95_pp": [
+            4.388671875,
+            6.166064453124999
+          ],
+          "lost": 7901,
+          "wrong_to_wrong": 23268
+        },
+        "pooled_ols": {
+          "blocks_lost": 136,
+          "blocks_won": 60,
+          "changed": 39861,
+          "delta_pp": -2.630859375,
+          "gained": 9165,
+          "interval_95_pp": [
+            -3.468798828125,
+            -1.8046875
+          ],
+          "lost": 10512,
+          "wrong_to_wrong": 20184
+        },
+        "qda": {
+          "blocks_lost": 14,
+          "blocks_won": 184,
+          "changed": 36320,
+          "delta_pp": 6.671875,
+          "gained": 9549,
+          "interval_95_pp": [
+            6.021484375,
+            7.330078125
+          ],
+          "lost": 6133,
+          "wrong_to_wrong": 20638
+        },
+        "sinkhorn": {
+          "blocks_lost": 95,
+          "blocks_won": 88,
+          "changed": 6724,
+          "delta_pp": -0.19140625,
+          "gained": 1312,
+          "interval_95_pp": [
+            -0.44921875,
+            0.072265625
+          ],
+          "lost": 1410,
+          "wrong_to_wrong": 4002
+        },
+        "sinkhorn_sharp": {
+          "blocks_lost": 95,
+          "blocks_won": 78,
+          "changed": 3070,
+          "delta_pp": -0.109375,
+          "gained": 595,
+          "interval_95_pp": [
+            -0.271484375,
+            0.05859375
+          ],
+          "lost": 651,
+          "wrong_to_wrong": 1824
+        },
+        "sinkhorn_soft": {
+          "blocks_lost": 99,
+          "blocks_won": 90,
+          "changed": 9960,
+          "delta_pp": -0.232421875,
+          "gained": 1956,
+          "interval_95_pp": [
+            -0.5703125,
+            0.111328125
+          ],
+          "lost": 2075,
+          "wrong_to_wrong": 5929
+        },
+        "svm": {
+          "blocks_lost": 15,
+          "blocks_won": 185,
+          "changed": 41399,
+          "delta_pp": 8.85546875,
+          "gained": 11085,
+          "interval_95_pp": [
+            8.044873046875,
+            9.6796875
+          ],
+          "lost": 6551,
+          "wrong_to_wrong": 23763
+        }
+      },
+      "queries": 51200,
+      "tight_coverage_percent": 83.591796875,
+      "worlds": 200
+    }
+  },
+  "hard_checks": "passed",
+  "positive": {
+    "ba_percent": {
+      "centroid": 21.9072265625,
+      "class_ols": 46.6513671875,
+      "diag_predictive": 79.779296875,
+      "forest": 24.736328125,
+      "full_predictive": 79.9580078125,
+      "independent": 77.08984375,
+      "independent_channels": 71.70703125,
+      "joint": 81.1689453125,
+      "knn": 27.969726562500004,
+      "lda": 23.1259765625,
+      "lda2": 42.2734375,
+      "logistic": 22.978515625,
+      "map_joint": 78.3837890625,
+      "max_mixture": 81.1142578125,
+      "mean_independent": 72.7998046875,
+      "mean_joint": 79.060546875,
+      "mix_00": 22.7978515625,
+      "mix_01": 25.927734375,
+      "mix_10": 30.599609374999996,
+      "mix_11": 30.9267578125,
+      "one_shared": 25.240234374999996,
+      "partial_pool": 56.236328125,
+      "pca_000": 22.9033203125,
+      "pca_001": 33.8876953125,
+      "pca_010": 26.044921875,
+      "pca_011": 34.017578125,
+      "pca_100": 30.599609374999996,
+      "pca_101": 21.7275390625,
+      "pca_110": 30.9267578125,
+      "pca_111": 21.798828125,
+      "pooled_ols": 25.041015625,
+      "qda": 39.111328125,
+      "sinkhorn": 79.009765625,
+      "sinkhorn_sharp": 80.669921875,
+      "sinkhorn_soft": 76.9677734375,
+      "svm": 18.7822265625
+    },
+    "blocks": 200,
+    "coarse_coverage_percent": 59.5849609375,
+    "conditional_gain_pp_under_nominal_model": 4.005380288325866,
+    "contrasts": {
+      "centroid": {
+        "blocks_lost": 0,
+        "blocks_won": 200,
+        "changed": 79337,
+        "delta_pp": 59.26171875,
+        "gained": 63640,
+        "interval_95_pp": [
+          57.7704833984375,
+          60.728564453125
+        ],
+        "lost": 2956,
+        "wrong_to_wrong": 12741
+      },
+      "class_ols": {
+        "blocks_lost": 0,
+        "blocks_won": 200,
+        "changed": 52075,
+        "delta_pp": 34.517578125,
+        "gained": 39802,
+        "interval_95_pp": [
+          33.3818359375,
+          35.615234375
+        ],
+        "lost": 4456,
+        "wrong_to_wrong": 7817
+      },
+      "diag_predictive": {
+        "blocks_lost": 49,
+        "blocks_won": 141,
+        "changed": 8365,
+        "delta_pp": 1.3896484375,
+        "gained": 3875,
+        "interval_95_pp": [
+          1.138671875,
+          1.6533447265624996
+        ],
+        "lost": 2452,
+        "wrong_to_wrong": 2038
+      },
+      "forest": {
+        "blocks_lost": 0,
+        "blocks_won": 200,
+        "changed": 76344,
+        "delta_pp": 56.4326171875,
+        "gained": 60941,
+        "interval_95_pp": [
+          54.9989990234375,
+          57.845703125
+        ],
+        "lost": 3154,
+        "wrong_to_wrong": 12249
+      },
+      "full_predictive": {
+        "blocks_lost": 36,
+        "blocks_won": 149,
+        "changed": 7608,
+        "delta_pp": 1.2109375,
+        "gained": 3521,
+        "interval_95_pp": [
+          1.00390625,
+          1.4267822265624996
+        ],
+        "lost": 2281,
+        "wrong_to_wrong": 1806
+      },
+      "independent": {
+        "blocks_lost": 32,
+        "blocks_won": 166,
+        "changed": 12078,
+        "delta_pp": 4.0791015625,
+        "gained": 6991,
+        "interval_95_pp": [
+          3.499951171875,
+          4.6523681640625
+        ],
+        "lost": 2814,
+        "wrong_to_wrong": 2273
+      },
+      "independent_channels": {
+        "blocks_lost": 8,
+        "blocks_won": 192,
+        "changed": 21371,
+        "delta_pp": 9.4619140625,
+        "gained": 13180,
+        "interval_95_pp": [
+          8.76171875,
+          10.1474853515625
+        ],
+        "lost": 3491,
+        "wrong_to_wrong": 4700
+      },
+      "knn": {
+        "blocks_lost": 0,
+        "blocks_won": 200,
+        "changed": 72734,
+        "delta_pp": 53.19921875,
+        "gained": 57736,
+        "interval_95_pp": [
+          51.8388427734375,
+          54.5498046875
+        ],
+        "lost": 3260,
+        "wrong_to_wrong": 11738
+      },
+      "lda": {
+        "blocks_lost": 0,
+        "blocks_won": 200,
+        "changed": 78027,
+        "delta_pp": 58.04296875,
+        "gained": 62541,
+        "interval_95_pp": [
+          56.543896484375,
+          59.501953125
+        ],
+        "lost": 3105,
+        "wrong_to_wrong": 12381
+      },
+      "lda2": {
+        "blocks_lost": 0,
+        "blocks_won": 200,
+        "changed": 56797,
+        "delta_pp": 38.8955078125,
+        "gained": 43502,
+        "interval_95_pp": [
+          37.71484375,
+          40.04296875
+        ],
+        "lost": 3673,
+        "wrong_to_wrong": 9622
+      },
+      "logistic": {
+        "blocks_lost": 0,
+        "blocks_won": 200,
+        "changed": 78265,
+        "delta_pp": 58.1904296875,
+        "gained": 62777,
+        "interval_95_pp": [
+          56.7255615234375,
+          59.654296875
+        ],
+        "lost": 3190,
+        "wrong_to_wrong": 12298
+      },
+      "map_joint": {
+        "blocks_lost": 73,
+        "blocks_won": 118,
+        "changed": 10801,
+        "delta_pp": 2.78515625,
+        "gained": 5646,
+        "interval_95_pp": [
+          1.9111328125,
+          3.6885009765624996
+        ],
+        "lost": 2794,
+        "wrong_to_wrong": 2361
+      },
+      "max_mixture": {
+        "blocks_lost": 44,
+        "blocks_won": 68,
+        "changed": 411,
+        "delta_pp": 0.0546875,
+        "gained": 169,
+        "interval_95_pp": [
+          0.017578125,
+          0.0908203125
+        ],
+        "lost": 113,
+        "wrong_to_wrong": 129
+      },
+      "mean_independent": {
+        "blocks_lost": 6,
+        "blocks_won": 194,
+        "changed": 20048,
+        "delta_pp": 8.369140625,
+        "gained": 12118,
+        "interval_95_pp": [
+          7.685546875,
+          9.0947265625
+        ],
+        "lost": 3548,
+        "wrong_to_wrong": 4382
+      },
+      "mean_joint": {
+        "blocks_lost": 58,
+        "blocks_won": 138,
+        "changed": 10012,
+        "delta_pp": 2.1083984375,
+        "gained": 4895,
+        "interval_95_pp": [
+          1.6787109375,
+          2.5556884765624996
+        ],
+        "lost": 2736,
+        "wrong_to_wrong": 2381
+      },
+      "mix_00": {
+        "blocks_lost": 0,
+        "blocks_won": 200,
+        "changed": 78450,
+        "delta_pp": 58.37109375,
+        "gained": 62896,
+        "interval_95_pp": [
+          56.92578125,
+          59.7832275390625
+        ],
+        "lost": 3124,
+        "wrong_to_wrong": 12430
+      },
+      "mix_01": {
+        "blocks_lost": 0,
+        "blocks_won": 200,
+        "changed": 75027,
+        "delta_pp": 55.2412109375,
+        "gained": 59851,
+        "interval_95_pp": [
+          53.8095458984375,
+          56.6396484375
+        ],
+        "lost": 3284,
+        "wrong_to_wrong": 11892
+      },
+      "mix_10": {
+        "blocks_lost": 0,
+        "blocks_won": 200,
+        "changed": 69530,
+        "delta_pp": 50.5693359375,
+        "gained": 55045,
+        "interval_95_pp": [
+          49.2128662109375,
+          51.9267822265625
+        ],
+        "lost": 3262,
+        "wrong_to_wrong": 11223
+      },
+      "mix_11": {
+        "blocks_lost": 0,
+        "blocks_won": 200,
+        "changed": 69193,
+        "delta_pp": 50.2421875,
+        "gained": 54771,
+        "interval_95_pp": [
+          48.8916015625,
+          51.5655029296875
+        ],
+        "lost": 3323,
+        "wrong_to_wrong": 11099
+      },
+      "one_shared": {
+        "blocks_lost": 0,
+        "blocks_won": 200,
+        "changed": 75682,
+        "delta_pp": 55.9287109375,
+        "gained": 60574,
+        "interval_95_pp": [
+          54.482373046875,
+          57.377001953125
+        ],
+        "lost": 3303,
+        "wrong_to_wrong": 11805
+      },
+      "partial_pool": {
+        "blocks_lost": 0,
+        "blocks_won": 200,
+        "changed": 41028,
+        "delta_pp": 24.9326171875,
+        "gained": 29697,
+        "interval_95_pp": [
+          23.9765625,
+          25.8828125
+        ],
+        "lost": 4166,
+        "wrong_to_wrong": 7165
+      },
+      "pca_000": {
+        "blocks_lost": 0,
+        "blocks_won": 200,
+        "changed": 78365,
+        "delta_pp": 58.265625,
+        "gained": 62808,
+        "interval_95_pp": [
+          56.8173583984375,
+          59.6689453125
+        ],
+        "lost": 3144,
+        "wrong_to_wrong": 12413
+      },
+      "pca_001": {
+        "blocks_lost": 0,
+        "blocks_won": 200,
+        "changed": 66108,
+        "delta_pp": 47.28125,
+        "gained": 51906,
+        "interval_95_pp": [
+          45.8740234375,
+          48.6523681640625
+        ],
+        "lost": 3490,
+        "wrong_to_wrong": 10712
+      },
+      "pca_010": {
+        "blocks_lost": 0,
+        "blocks_won": 200,
+        "changed": 74920,
+        "delta_pp": 55.1240234375,
+        "gained": 59747,
+        "interval_95_pp": [
+          53.6952880859375,
+          56.5263671875
+        ],
+        "lost": 3300,
+        "wrong_to_wrong": 11873
+      },
+      "pca_011": {
+        "blocks_lost": 0,
+        "blocks_won": 200,
+        "changed": 65965,
+        "delta_pp": 47.1513671875,
+        "gained": 51780,
+        "interval_95_pp": [
+          45.7665771484375,
+          48.5126953125
+        ],
+        "lost": 3497,
+        "wrong_to_wrong": 10688
+      },
+      "pca_100": {
+        "blocks_lost": 0,
+        "blocks_won": 200,
+        "changed": 69530,
+        "delta_pp": 50.5693359375,
+        "gained": 55045,
+        "interval_95_pp": [
+          49.2128662109375,
+          51.9267822265625
+        ],
+        "lost": 3262,
+        "wrong_to_wrong": 11223
+      },
+      "pca_101": {
+        "blocks_lost": 0,
+        "blocks_won": 200,
+        "changed": 79537,
+        "delta_pp": 59.44140625,
+        "gained": 63794,
+        "interval_95_pp": [
+          57.9540771484375,
+          60.8916015625
+        ],
+        "lost": 2926,
+        "wrong_to_wrong": 12817
+      },
+      "pca_110": {
+        "blocks_lost": 0,
+        "blocks_won": 200,
+        "changed": 69193,
+        "delta_pp": 50.2421875,
+        "gained": 54771,
+        "interval_95_pp": [
+          48.8916015625,
+          51.5655029296875
+        ],
+        "lost": 3323,
+        "wrong_to_wrong": 11099
+      },
+      "pca_111": {
+        "blocks_lost": 0,
+        "blocks_won": 200,
+        "changed": 79461,
+        "delta_pp": 59.3701171875,
+        "gained": 63723,
+        "interval_95_pp": [
+          57.8818115234375,
+          60.8115478515625
+        ],
+        "lost": 2928,
+        "wrong_to_wrong": 12810
+      },
+      "pooled_ols": {
+        "blocks_lost": 0,
+        "blocks_won": 200,
+        "changed": 75834,
+        "delta_pp": 56.1279296875,
+        "gained": 60758,
+        "interval_95_pp": [
+          54.6737548828125,
+          57.585009765625
+        ],
+        "lost": 3283,
+        "wrong_to_wrong": 11793
+      },
+      "qda": {
+        "blocks_lost": 0,
+        "blocks_won": 200,
+        "changed": 60297,
+        "delta_pp": 42.0576171875,
+        "gained": 46767,
+        "interval_95_pp": [
+          40.876953125,
+          43.249072265625
+        ],
+        "lost": 3700,
+        "wrong_to_wrong": 9830
+      },
+      "sinkhorn": {
+        "blocks_lost": 46,
+        "blocks_won": 151,
+        "changed": 8109,
+        "delta_pp": 2.1591796875,
+        "gained": 4334,
+        "interval_95_pp": [
+          1.6904296875,
+          2.6142578125
+        ],
+        "lost": 2123,
+        "wrong_to_wrong": 1652
+      },
+      "sinkhorn_sharp": {
+        "blocks_lost": 59,
+        "blocks_won": 134,
+        "changed": 3600,
+        "delta_pp": 0.4990234375,
+        "gained": 1660,
+        "interval_95_pp": [
+          0.232421875,
+          0.7636962890624996
+        ],
+        "lost": 1149,
+        "wrong_to_wrong": 791
+      },
+      "sinkhorn_soft": {
+        "blocks_lost": 30,
+        "blocks_won": 168,
+        "changed": 12048,
+        "delta_pp": 4.201171875,
+        "gained": 6939,
+        "interval_95_pp": [
+          3.6122802734375,
+          4.7822509765625
+        ],
+        "lost": 2637,
+        "wrong_to_wrong": 2472
+      },
+      "svm": {
+        "blocks_lost": 0,
+        "blocks_won": 200,
+        "changed": 82493,
+        "delta_pp": 62.38671875,
+        "gained": 66549,
+        "interval_95_pp": [
+          60.995068359375,
+          63.7656494140625
+        ],
+        "lost": 2665,
+        "wrong_to_wrong": 13279
+      }
+    },
+    "queries": 102400,
+    "tight_coverage_percent": 96.892578125,
+    "worlds": 400
+  },
+  "protocol_sha256": "a283c1917b8cdbb7af074a46af3b02199ca72a5fb1af5239ef2f0ee60fbd17f1",
+  "stage": "evaluation",
+  "stronger_claim": false
+}
