@@ -1,0 +1,2728 @@
+{
+  "aggregation": "Sum the matched repeat across folds, then take the median over repeats. Total includes method setup on each fold. Setup and query medians are separate. Host loads are weighted by wall time and include the measured process.",
+  "break_even": "Descriptive linear projection using median setup and query timings, fixed mix of sources and nine preparations for the pooled experiment. Pass counts cover complete repetitions with one initial setup. Equivalent rows use a linear scaling. Strict inequality. Null means no advantageous positive integer count, null max_rows means no upper cutoff. Batch occupancy may change with workload. The thresholds are not measured latencies.",
+  "scopes": {
+    "iris": [
+      {
+        "horizon": 0.15,
+        "queries": 149,
+        "sampled_departures": 2,
+        "sampled_losses": 2,
+        "methods": {
+          "facet": {
+            "strict_initial": 149,
+            "stable": 146,
+            "terminal_loss": 1,
+            "unresolved": 2,
+            "row_steps": 0,
+            "decided": 147,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 761000,
+              "query_ns": 3001000,
+              "total_ns": 3762000,
+              "process_ns": 0
+            },
+            "pass_totals": {
+              "setup_ns": [
+                766200,
+                761000,
+                729800
+              ],
+              "query_ns": [
+                3013300,
+                3001000,
+                2960200
+              ],
+              "total_ns": [
+                3779500,
+                3762000,
+                3690000
+              ],
+              "process_ns": [
+                0,
+                0,
+                0
+              ]
+            },
+            "weighted_load_percent": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "process_wall_ratio": 0.0
+          },
+          "interval": {
+            "strict_initial": 149,
+            "stable": 147,
+            "terminal_loss": 2,
+            "unresolved": 0,
+            "row_steps": 369,
+            "decided": 149,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 230300,
+              "query_ns": 149855200,
+              "total_ns": 150085500,
+              "process_ns": 140625000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                230300,
+                242300,
+                228800
+              ],
+              "query_ns": [
+                149855200,
+                150040900,
+                148334700
+              ],
+              "total_ns": [
+                150085500,
+                150283200,
+                148563500
+              ],
+              "process_ns": [
+                156250000,
+                140625000,
+                140625000
+              ]
+            },
+            "weighted_load_percent": [
+              11.98,
+              0.0,
+              0.0,
+              28.55,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              28.78,
+              0.0,
+              8.5,
+              18.1,
+              100.0,
+              0.0,
+              1.9,
+              0.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0
+            ],
+            "process_wall_ratio": 0.9745
+          },
+          "facet_then_interval": {
+            "strict_initial": 149,
+            "stable": 147,
+            "terminal_loss": 2,
+            "unresolved": 0,
+            "row_steps": 90,
+            "decided": 149,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 971300,
+              "query_ns": 99012700,
+              "total_ns": 99984000,
+              "process_ns": 109375000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                974700,
+                971300,
+                935900
+              ],
+              "query_ns": [
+                99647200,
+                99012700,
+                98986200
+              ],
+              "total_ns": [
+                100621900,
+                99984000,
+                99922100
+              ],
+              "process_ns": [
+                109375000,
+                93750000,
+                109375000
+              ]
+            },
+            "weighted_load_percent": [
+              13.57,
+              0.0,
+              0.0,
+              9.3,
+              0.0,
+              5.41,
+              0.0,
+              0.0,
+              25.11,
+              0.0,
+              0.0,
+              4.67,
+              97.46,
+              0.0,
+              0.0,
+              0.0,
+              97.84,
+              97.84,
+              97.84,
+              97.84,
+              97.84,
+              97.84,
+              97.84,
+              97.84,
+              97.84,
+              97.84,
+              97.84,
+              97.84
+            ],
+            "process_wall_ratio": 1.0398
+          }
+        },
+        "hybrid_faster_at_rows": {
+          "min_rows": 3,
+          "max_rows": null
+        },
+        "hybrid_faster_at_passes": {
+          "min_rows": 1,
+          "max_rows": null
+        },
+        "interval_over_hybrid": {
+          "query_ns": 1.51349,
+          "total_ns": 1.5011
+        }
+      },
+      {
+        "horizon": 0.5,
+        "queries": 149,
+        "sampled_departures": 4,
+        "sampled_losses": 4,
+        "methods": {
+          "facet": {
+            "strict_initial": 149,
+            "stable": 144,
+            "terminal_loss": 4,
+            "unresolved": 1,
+            "row_steps": 0,
+            "decided": 148,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 752400,
+              "query_ns": 4129500,
+              "total_ns": 4892200,
+              "process_ns": 0
+            },
+            "pass_totals": {
+              "setup_ns": [
+                752400,
+                762700,
+                738600
+              ],
+              "query_ns": [
+                4099700,
+                4129500,
+                4174600
+              ],
+              "total_ns": [
+                4852100,
+                4892200,
+                4913200
+              ],
+              "process_ns": [
+                0,
+                0,
+                0
+              ]
+            },
+            "weighted_load_percent": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "process_wall_ratio": 0.0
+          },
+          "interval": {
+            "strict_initial": 149,
+            "stable": 145,
+            "terminal_loss": 4,
+            "unresolved": 0,
+            "row_steps": 885,
+            "decided": 149,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 242100,
+              "query_ns": 227997200,
+              "total_ns": 228233300,
+              "process_ns": 218750000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                254300,
+                242100,
+                236100
+              ],
+              "query_ns": [
+                227850100,
+                228190600,
+                227997200
+              ],
+              "total_ns": [
+                228104400,
+                228432700,
+                228233300
+              ],
+              "process_ns": [
+                218750000,
+                234375000,
+                218750000
+              ]
+            },
+            "weighted_load_percent": [
+              16.83,
+              0.0,
+              0.0,
+              5.45,
+              0.0,
+              4.16,
+              2.44,
+              0.0,
+              27.15,
+              0.0,
+              6.96,
+              8.66,
+              100.0,
+              0.0,
+              0.0,
+              0.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0
+            ],
+            "process_wall_ratio": 0.9812
+          },
+          "facet_then_interval": {
+            "strict_initial": 149,
+            "stable": 145,
+            "terminal_loss": 4,
+            "unresolved": 0,
+            "row_steps": 21,
+            "decided": 149,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 975200,
+              "query_ns": 28536600,
+              "total_ns": 29537300,
+              "process_ns": 31250000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                975200,
+                1000700,
+                907200
+              ],
+              "query_ns": [
+                28674100,
+                28536600,
+                28356400
+              ],
+              "total_ns": [
+                29649300,
+                29537300,
+                29263600
+              ],
+              "process_ns": [
+                31250000,
+                15625000,
+                31250000
+              ]
+            },
+            "weighted_load_percent": [
+              14.67,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              29.42,
+              0.0,
+              44.24,
+              0.0,
+              88.39,
+              0.0,
+              0.0,
+              0.0,
+              90.29,
+              90.29,
+              90.29,
+              90.29,
+              90.29,
+              90.29,
+              90.29,
+              90.29,
+              90.29,
+              90.29,
+              90.29,
+              90.29
+            ],
+            "process_wall_ratio": 0.8833
+          }
+        },
+        "hybrid_faster_at_rows": {
+          "min_rows": 1,
+          "max_rows": null
+        },
+        "hybrid_faster_at_passes": {
+          "min_rows": 1,
+          "max_rows": null
+        },
+        "interval_over_hybrid": {
+          "query_ns": 7.98964,
+          "total_ns": 7.72695
+        }
+      },
+      {
+        "horizon": 1.25,
+        "queries": 149,
+        "sampled_departures": 6,
+        "sampled_losses": 6,
+        "methods": {
+          "facet": {
+            "strict_initial": 149,
+            "stable": 114,
+            "terminal_loss": 4,
+            "unresolved": 31,
+            "row_steps": 0,
+            "decided": 118,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 800400,
+              "query_ns": 4832900,
+              "total_ns": 5633300,
+              "process_ns": 0
+            },
+            "pass_totals": {
+              "setup_ns": [
+                800400,
+                813300,
+                781800
+              ],
+              "query_ns": [
+                4832900,
+                4935800,
+                4624800
+              ],
+              "total_ns": [
+                5633300,
+                5749100,
+                5406600
+              ],
+              "process_ns": [
+                0,
+                0,
+                31250000
+              ]
+            },
+            "weighted_load_percent": [
+              10.73,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              21.23,
+              0.0,
+              0.0,
+              0.0,
+              21.23,
+              21.23,
+              21.23,
+              21.23,
+              21.23,
+              21.23,
+              21.23,
+              21.23,
+              21.23,
+              21.23,
+              21.23,
+              21.23
+            ],
+            "process_wall_ratio": 1.8613
+          },
+          "interval": {
+            "strict_initial": 149,
+            "stable": 141,
+            "terminal_loss": 6,
+            "unresolved": 2,
+            "row_steps": 2825,
+            "decided": 147,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 253800,
+              "query_ns": 334383800,
+              "total_ns": 334645500,
+              "process_ns": 328125000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                253800,
+                261700,
+                233800
+              ],
+              "query_ns": [
+                334600500,
+                334383800,
+                332856400
+              ],
+              "total_ns": [
+                334854300,
+                334645500,
+                333090200
+              ],
+              "process_ns": [
+                343750000,
+                328125000,
+                328125000
+              ]
+            },
+            "weighted_load_percent": [
+              24.93,
+              0.0,
+              4.37,
+              18.31,
+              0.0,
+              8.58,
+              0.0,
+              0.0,
+              15.27,
+              0.0,
+              1.6,
+              10.12,
+              100.0,
+              0.0,
+              0.0,
+              0.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0
+            ],
+            "process_wall_ratio": 0.9974
+          },
+          "facet_then_interval": {
+            "strict_initial": 149,
+            "stable": 142,
+            "terminal_loss": 6,
+            "unresolved": 1,
+            "row_steps": 811,
+            "decided": 148,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 975600,
+              "query_ns": 306128800,
+              "total_ns": 307104400,
+              "process_ns": 296875000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                975600,
+                985900,
+                943800
+              ],
+              "query_ns": [
+                306128800,
+                306775200,
+                304758100
+              ],
+              "total_ns": [
+                307104400,
+                307761100,
+                305701900
+              ],
+              "process_ns": [
+                296875000,
+                328125000,
+                296875000
+              ]
+            },
+            "weighted_load_percent": [
+              31.09,
+              0.0,
+              10.18,
+              10.44,
+              1.63,
+              0.0,
+              0.0,
+              0.0,
+              24.05,
+              0.0,
+              3.27,
+              10.44,
+              100.0,
+              0.0,
+              0.0,
+              0.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0
+            ],
+            "process_wall_ratio": 1.0014
+          }
+        },
+        "hybrid_faster_at_rows": {
+          "min_rows": 4,
+          "max_rows": null
+        },
+        "hybrid_faster_at_passes": {
+          "min_rows": 1,
+          "max_rows": null
+        },
+        "interval_over_hybrid": {
+          "query_ns": 1.0923,
+          "total_ns": 1.08968
+        }
+      }
+    ],
+    "letter": [
+      {
+        "horizon": 0.15,
+        "queries": 3620,
+        "sampled_departures": 200,
+        "sampled_losses": 200,
+        "methods": {
+          "facet": {
+            "strict_initial": 3620,
+            "stable": 3377,
+            "terminal_loss": 160,
+            "unresolved": 83,
+            "row_steps": 0,
+            "decided": 3537,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 126219300,
+              "query_ns": 923455900,
+              "total_ns": 1049704600,
+              "process_ns": 1062500000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                126248700,
+                126219300,
+                124229500
+              ],
+              "query_ns": [
+                923455900,
+                923586900,
+                923245700
+              ],
+              "total_ns": [
+                1049704600,
+                1049806200,
+                1047475200
+              ],
+              "process_ns": [
+                1062500000,
+                1015625000,
+                1062500000
+              ]
+            },
+            "weighted_load_percent": [
+              28.99,
+              9.39,
+              33.83,
+              14.71,
+              13.35,
+              32.84,
+              27.8,
+              21.84,
+              32.96,
+              17.33,
+              27.52,
+              21.18,
+              100.0,
+              0.0,
+              7.4,
+              12.33,
+              54.6,
+              40.68,
+              36.97,
+              36.42,
+              42.37,
+              48.63,
+              38.24,
+              34.21,
+              56.31,
+              35.64,
+              34.21,
+              48.43
+            ],
+            "process_wall_ratio": 0.998
+          },
+          "interval": {
+            "strict_initial": 3620,
+            "stable": 3395,
+            "terminal_loss": 200,
+            "unresolved": 25,
+            "row_steps": 26028,
+            "decided": 3595,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 1119400,
+              "query_ns": 11348659000,
+              "total_ns": 11349760200,
+              "process_ns": 11156250000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                1119400,
+                1125700,
+                1101200
+              ],
+              "query_ns": [
+                11222392300,
+                11481481500,
+                11348659000
+              ],
+              "total_ns": [
+                11223511700,
+                11482607200,
+                11349760200
+              ],
+              "process_ns": [
+                11140625000,
+                11390625000,
+                11156250000
+              ]
+            },
+            "weighted_load_percent": [
+              24.1,
+              9.46,
+              35.02,
+              4.88,
+              17.47,
+              19.58,
+              25.27,
+              16.37,
+              31.2,
+              15.82,
+              29.39,
+              19.51,
+              100.0,
+              0.0,
+              6.34,
+              9.37,
+              50.88,
+              44.86,
+              42.12,
+              40.98,
+              47.76,
+              47.35,
+              41.67,
+              40.35,
+              51.42,
+              40.83,
+              40.17,
+              50.96
+            ],
+            "process_wall_ratio": 0.9892
+          },
+          "facet_then_interval": {
+            "strict_initial": 3620,
+            "stable": 3409,
+            "terminal_loss": 200,
+            "unresolved": 11,
+            "row_steps": 2831,
+            "decided": 3609,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 125091600,
+              "query_ns": 5133064000,
+              "total_ns": 5260786300,
+              "process_ns": 5171875000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                124557400,
+                125091600,
+                129709100
+              ],
+              "query_ns": [
+                5117241000,
+                5135694700,
+                5133064000
+              ],
+              "total_ns": [
+                5241798400,
+                5260786300,
+                5262773100
+              ],
+              "process_ns": [
+                5140625000,
+                5171875000,
+                5203125000
+              ]
+            },
+            "weighted_load_percent": [
+              24.04,
+              11.39,
+              30.84,
+              10.91,
+              19.4,
+              21.01,
+              27.35,
+              17.58,
+              34.73,
+              14.3,
+              24.53,
+              24.63,
+              100.0,
+              0.0,
+              7.71,
+              11.16,
+              42.28,
+              37.57,
+              33.91,
+              32.73,
+              39.4,
+              37.84,
+              32.34,
+              32.05,
+              43.96,
+              32.04,
+              31.75,
+              42.44
+            ],
+            "process_wall_ratio": 0.9842
+          }
+        },
+        "hybrid_faster_at_rows": {
+          "min_rows": 73,
+          "max_rows": null
+        },
+        "hybrid_faster_at_passes": {
+          "min_rows": 1,
+          "max_rows": null
+        },
+        "interval_over_hybrid": {
+          "query_ns": 2.21089,
+          "total_ns": 2.15743
+        }
+      },
+      {
+        "horizon": 0.5,
+        "queries": 3620,
+        "sampled_departures": 716,
+        "sampled_losses": 715,
+        "methods": {
+          "facet": {
+            "strict_initial": 3620,
+            "stable": 2355,
+            "terminal_loss": 348,
+            "unresolved": 917,
+            "row_steps": 0,
+            "decided": 2703,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 125261100,
+              "query_ns": 2474164700,
+              "total_ns": 2601978900,
+              "process_ns": 2546875000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                125261100,
+                125076800,
+                127814200
+              ],
+              "query_ns": [
+                2611953300,
+                2444051100,
+                2474164700
+              ],
+              "total_ns": [
+                2737214400,
+                2569127900,
+                2601978900
+              ],
+              "process_ns": [
+                2718750000,
+                2546875000,
+                2546875000
+              ]
+            },
+            "weighted_load_percent": [
+              29.16,
+              5.83,
+              36.04,
+              9.23,
+              25.94,
+              0.0,
+              13.04,
+              5.77,
+              38.65,
+              10.88,
+              33.41,
+              14.94,
+              100.0,
+              0.0,
+              14.47,
+              0.0,
+              47.77,
+              40.39,
+              37.68,
+              37.72,
+              42.03,
+              38.29,
+              41.65,
+              41.21,
+              53.54,
+              39.64,
+              38.91,
+              38.98
+            ],
+            "process_wall_ratio": 0.9879
+          },
+          "interval": {
+            "strict_initial": 3620,
+            "stable": 2825,
+            "terminal_loss": 712,
+            "unresolved": 83,
+            "row_steps": 82584,
+            "decided": 3537,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 1102400,
+              "query_ns": 22333403900,
+              "total_ns": 22334507300,
+              "process_ns": 22046875000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                1102400,
+                1103400,
+                1092100
+              ],
+              "query_ns": [
+                22274600900,
+                22333403900,
+                22404124100
+              ],
+              "total_ns": [
+                22275703300,
+                22334507300,
+                22405216200
+              ],
+              "process_ns": [
+                22109375000,
+                22046875000,
+                22046875000
+              ]
+            },
+            "weighted_load_percent": [
+              24.86,
+              4.16,
+              22.95,
+              9.69,
+              17.27,
+              0.02,
+              15.73,
+              5.95,
+              43.89,
+              10.95,
+              41.22,
+              12.57,
+              100.0,
+              0.02,
+              16.59,
+              0.0,
+              44.18,
+              38.62,
+              35.85,
+              34.81,
+              40.99,
+              35.67,
+              38.69,
+              37.96,
+              46.19,
+              35.7,
+              34.93,
+              34.77
+            ],
+            "process_wall_ratio": 0.9879
+          },
+          "facet_then_interval": {
+            "strict_initial": 3620,
+            "stable": 2840,
+            "terminal_loss": 712,
+            "unresolved": 68,
+            "row_steps": 36249,
+            "decided": 3552,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 124471400,
+              "query_ns": 17333444100,
+              "total_ns": 17458473100,
+              "process_ns": 17203125000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                123973200,
+                124471400,
+                125029000
+              ],
+              "query_ns": [
+                17287636500,
+                17336596500,
+                17333444100
+              ],
+              "total_ns": [
+                17411609700,
+                17461067900,
+                17458473100
+              ],
+              "process_ns": [
+                17265625000,
+                17093750000,
+                17203125000
+              ]
+            },
+            "weighted_load_percent": [
+              20.73,
+              7.11,
+              20.41,
+              8.01,
+              14.13,
+              0.06,
+              13.98,
+              6.47,
+              38.25,
+              10.17,
+              34.58,
+              14.79,
+              100.0,
+              0.0,
+              15.52,
+              0.0,
+              40.44,
+              40.36,
+              34.8,
+              33.9,
+              40.34,
+              34.42,
+              36.2,
+              38.67,
+              46.45,
+              34.86,
+              34.12,
+              33.78
+            ],
+            "process_wall_ratio": 0.9853
+          }
+        },
+        "hybrid_faster_at_rows": {
+          "min_rows": 90,
+          "max_rows": null
+        },
+        "hybrid_faster_at_passes": {
+          "min_rows": 1,
+          "max_rows": null
+        },
+        "interval_over_hybrid": {
+          "query_ns": 1.28846,
+          "total_ns": 1.27929
+        }
+      },
+      {
+        "horizon": 1.25,
+        "queries": 3620,
+        "sampled_departures": 2117,
+        "sampled_losses": 2116,
+        "methods": {
+          "facet": {
+            "strict_initial": 3620,
+            "stable": 157,
+            "terminal_loss": 467,
+            "unresolved": 2996,
+            "row_steps": 0,
+            "decided": 624,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 141076700,
+              "query_ns": 3059552600,
+              "total_ns": 3200629300,
+              "process_ns": 3187500000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                138425300,
+                147232300,
+                141076700
+              ],
+              "query_ns": [
+                3020721000,
+                3106258300,
+                3059552600
+              ],
+              "total_ns": [
+                3159146300,
+                3253490600,
+                3200629300
+              ],
+              "process_ns": [
+                3093750000,
+                3218750000,
+                3187500000
+              ]
+            },
+            "weighted_load_percent": [
+              39.37,
+              7.31,
+              37.33,
+              9.67,
+              37.64,
+              9.47,
+              38.13,
+              9.96,
+              46.35,
+              19.81,
+              52.86,
+              24.08,
+              100.0,
+              14.87,
+              34.78,
+              14.95,
+              38.73,
+              31.45,
+              38.7,
+              35.34,
+              53.52,
+              36.55,
+              29.71,
+              30.75,
+              39.81,
+              29.52,
+              46.23,
+              42.52
+            ],
+            "process_wall_ratio": 0.9882
+          },
+          "interval": {
+            "strict_initial": 3620,
+            "stable": 1318,
+            "terminal_loss": 2088,
+            "unresolved": 214,
+            "row_steps": 188020,
+            "decided": 3406,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 1109100,
+              "query_ns": 39199322400,
+              "total_ns": 39200438000,
+              "process_ns": 38875000000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                1109100,
+                1081800,
+                1115600
+              ],
+              "query_ns": [
+                38277904800,
+                40271411800,
+                39199322400
+              ],
+              "total_ns": [
+                38279013900,
+                40272493600,
+                39200438000
+              ],
+              "process_ns": [
+                37812500000,
+                38906250000,
+                38875000000
+              ]
+            },
+            "weighted_load_percent": [
+              23.58,
+              2.07,
+              23.75,
+              5.1,
+              21.22,
+              4.67,
+              21.42,
+              4.92,
+              32.52,
+              17.46,
+              34.33,
+              17.14,
+              100.0,
+              3.9,
+              20.45,
+              4.55,
+              37.19,
+              26.63,
+              25.0,
+              24.79,
+              41.26,
+              23.82,
+              19.14,
+              18.44,
+              29.96,
+              31.66,
+              32.0,
+              32.08
+            ],
+            "process_wall_ratio": 0.9817
+          },
+          "facet_then_interval": {
+            "strict_initial": 3620,
+            "stable": 1320,
+            "terminal_loss": 2088,
+            "unresolved": 212,
+            "row_steps": 170692,
+            "decided": 3408,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 130967500,
+              "query_ns": 42673880700,
+              "total_ns": 42808782800,
+              "process_ns": 42187500000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                126412200,
+                130967500,
+                134902100
+              ],
+              "query_ns": [
+                38976080100,
+                42796054300,
+                42673880700
+              ],
+              "total_ns": [
+                39102492300,
+                42927021800,
+                42808782800
+              ],
+              "process_ns": [
+                38484375000,
+                42187500000,
+                42390625000
+              ]
+            },
+            "weighted_load_percent": [
+              33.34,
+              6.9,
+              32.75,
+              9.74,
+              35.9,
+              5.61,
+              32.95,
+              12.76,
+              43.93,
+              22.56,
+              45.94,
+              25.53,
+              100.0,
+              15.21,
+              32.69,
+              15.08,
+              35.08,
+              27.49,
+              26.68,
+              29.64,
+              42.43,
+              28.81,
+              22.28,
+              23.5,
+              31.67,
+              32.69,
+              42.56,
+              35.92
+            ],
+            "process_wall_ratio": 0.9858
+          }
+        },
+        "hybrid_faster_at_rows": null,
+        "hybrid_faster_at_passes": null,
+        "interval_over_hybrid": {
+          "query_ns": 0.91858,
+          "total_ns": 0.91571
+        }
+      }
+    ],
+    "har": [
+      {
+        "horizon": 0.15,
+        "queries": 864,
+        "sampled_departures": 14,
+        "sampled_losses": 14,
+        "methods": {
+          "facet": {
+            "strict_initial": 864,
+            "stable": 848,
+            "terminal_loss": 11,
+            "unresolved": 5,
+            "row_steps": 0,
+            "decided": 859,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 7693500,
+              "query_ns": 89995900,
+              "total_ns": 97689400,
+              "process_ns": 93750000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                7699500,
+                7660900,
+                7693500
+              ],
+              "query_ns": [
+                89750300,
+                90256800,
+                89995900
+              ],
+              "total_ns": [
+                97449800,
+                97917700,
+                97689400
+              ],
+              "process_ns": [
+                93750000,
+                93750000,
+                93750000
+              ]
+            },
+            "weighted_load_percent": [
+              18.31,
+              0.0,
+              21.92,
+              0.0,
+              5.52,
+              0.0,
+              5.52,
+              0.0,
+              11.23,
+              0.0,
+              0.0,
+              11.0,
+              100.0,
+              0.0,
+              0.0,
+              0.0,
+              40.65,
+              34.45,
+              9.51,
+              0.0,
+              58.63,
+              5.68,
+              0.0,
+              0.0,
+              22.37,
+              0.0,
+              0.0,
+              34.73
+            ],
+            "process_wall_ratio": 0.9597
+          },
+          "interval": {
+            "strict_initial": 864,
+            "stable": 849,
+            "terminal_loss": 14,
+            "unresolved": 1,
+            "row_steps": 3344,
+            "decided": 863,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 6982200,
+              "query_ns": 748876400,
+              "total_ns": 755858600,
+              "process_ns": 750000000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                6982300,
+                6968600,
+                6982200
+              ],
+              "query_ns": [
+                748437800,
+                753915300,
+                748876400
+              ],
+              "total_ns": [
+                755420100,
+                760883900,
+                755858600
+              ],
+              "process_ns": [
+                765625000,
+                750000000,
+                734375000
+              ]
+            },
+            "weighted_load_percent": [
+              16.16,
+              0.0,
+              12.35,
+              1.24,
+              4.53,
+              0.0,
+              3.29,
+              0.0,
+              14.32,
+              0.0,
+              4.83,
+              14.37,
+              100.0,
+              0.0,
+              0.0,
+              4.85,
+              52.56,
+              43.59,
+              10.55,
+              7.64,
+              62.34,
+              12.28,
+              0.71,
+              0.68,
+              27.34,
+              0.0,
+              0.0,
+              36.82
+            ],
+            "process_wall_ratio": 0.9902
+          },
+          "facet_then_interval": {
+            "strict_initial": 864,
+            "stable": 850,
+            "terminal_loss": 14,
+            "unresolved": 0,
+            "row_steps": 101,
+            "decided": 864,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 14661600,
+              "query_ns": 211000100,
+              "total_ns": 225661700,
+              "process_ns": 218750000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                14620400,
+                14661600,
+                14662400
+              ],
+              "query_ns": [
+                210323100,
+                211000100,
+                211465500
+              ],
+              "total_ns": [
+                224943500,
+                225661700,
+                226127900
+              ],
+              "process_ns": [
+                218750000,
+                203125000,
+                234375000
+              ]
+            },
+            "weighted_load_percent": [
+              5.01,
+              0.0,
+              15.24,
+              0.0,
+              2.1,
+              0.0,
+              0.0,
+              0.0,
+              9.63,
+              0.0,
+              8.95,
+              4.61,
+              100.0,
+              0.0,
+              0.0,
+              2.1,
+              54.1,
+              41.42,
+              30.49,
+              6.91,
+              64.81,
+              30.25,
+              0.0,
+              0.0,
+              36.52,
+              2.17,
+              0.0,
+              32.98
+            ],
+            "process_wall_ratio": 0.9697
+          }
+        },
+        "hybrid_faster_at_rows": {
+          "min_rows": 13,
+          "max_rows": null
+        },
+        "hybrid_faster_at_passes": {
+          "min_rows": 1,
+          "max_rows": null
+        },
+        "interval_over_hybrid": {
+          "query_ns": 3.54918,
+          "total_ns": 3.34952
+        }
+      },
+      {
+        "horizon": 0.5,
+        "queries": 864,
+        "sampled_departures": 55,
+        "sampled_losses": 55,
+        "methods": {
+          "facet": {
+            "strict_initial": 864,
+            "stable": 745,
+            "terminal_loss": 19,
+            "unresolved": 100,
+            "row_steps": 0,
+            "decided": 764,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 7679400,
+              "query_ns": 109956300,
+              "total_ns": 117681000,
+              "process_ns": 140625000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                7724700,
+                7676800,
+                7679400
+              ],
+              "query_ns": [
+                109956300,
+                108709900,
+                145268200
+              ],
+              "total_ns": [
+                117681000,
+                116386700,
+                152947600
+              ],
+              "process_ns": [
+                125000000,
+                140625000,
+                140625000
+              ]
+            },
+            "weighted_load_percent": [
+              7.26,
+              0.0,
+              6.43,
+              0.0,
+              6.43,
+              0.0,
+              11.62,
+              0.0,
+              36.13,
+              0.0,
+              10.17,
+              30.55,
+              100.0,
+              0.0,
+              0.0,
+              11.58,
+              47.97,
+              40.08,
+              21.6,
+              3.22,
+              44.55,
+              10.78,
+              6.43,
+              3.86,
+              27.51,
+              0.0,
+              0.0,
+              37.73
+            ],
+            "process_wall_ratio": 1.0497
+          },
+          "interval": {
+            "strict_initial": 864,
+            "stable": 802,
+            "terminal_loss": 55,
+            "unresolved": 7,
+            "row_steps": 11912,
+            "decided": 857,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 6985300,
+              "query_ns": 1745938800,
+              "total_ns": 1752924100,
+              "process_ns": 1750000000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                7055000,
+                6977100,
+                6985300
+              ],
+              "query_ns": [
+                1740710400,
+                1760752400,
+                1745938800
+              ],
+              "total_ns": [
+                1747765400,
+                1767729500,
+                1752924100
+              ],
+              "process_ns": [
+                1750000000,
+                1765625000,
+                1750000000
+              ]
+            },
+            "weighted_load_percent": [
+              15.66,
+              0.58,
+              15.36,
+              0.0,
+              3.75,
+              0.0,
+              4.85,
+              0.0,
+              23.49,
+              0.0,
+              8.22,
+              25.79,
+              100.0,
+              0.0,
+              0.89,
+              5.25,
+              47.59,
+              25.22,
+              9.84,
+              4.15,
+              45.58,
+              9.7,
+              1.45,
+              0.3,
+              21.16,
+              0.0,
+              0.0,
+              42.79
+            ],
+            "process_wall_ratio": 0.9995
+          },
+          "facet_then_interval": {
+            "strict_initial": 864,
+            "stable": 804,
+            "terminal_loss": 55,
+            "unresolved": 5,
+            "row_steps": 1744,
+            "decided": 859,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 14574000,
+              "query_ns": 904297800,
+              "total_ns": 918871800,
+              "process_ns": 906250000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                14653800,
+                14574000,
+                14530600
+              ],
+              "query_ns": [
+                911761400,
+                904297800,
+                901211500
+              ],
+              "total_ns": [
+                926415200,
+                918871800,
+                915742100
+              ],
+              "process_ns": [
+                906250000,
+                906250000,
+                890625000
+              ]
+            },
+            "weighted_load_percent": [
+              18.21,
+              0.57,
+              12.59,
+              0.0,
+              3.26,
+              0.0,
+              1.74,
+              0.0,
+              21.14,
+              0.0,
+              5.21,
+              14.36,
+              100.0,
+              0.0,
+              0.0,
+              3.37,
+              58.08,
+              18.93,
+              5.91,
+              6.59,
+              57.71,
+              11.65,
+              0.0,
+              0.0,
+              28.61,
+              0.0,
+              0.0,
+              35.74
+            ],
+            "process_wall_ratio": 0.979
+          }
+        },
+        "hybrid_faster_at_rows": {
+          "min_rows": 8,
+          "max_rows": null
+        },
+        "hybrid_faster_at_passes": {
+          "min_rows": 1,
+          "max_rows": null
+        },
+        "interval_over_hybrid": {
+          "query_ns": 1.93071,
+          "total_ns": 1.90769
+        }
+      },
+      {
+        "horizon": 1.25,
+        "queries": 864,
+        "sampled_departures": 251,
+        "sampled_losses": 251,
+        "methods": {
+          "facet": {
+            "strict_initial": 864,
+            "stable": 136,
+            "terminal_loss": 44,
+            "unresolved": 684,
+            "row_steps": 0,
+            "decided": 180,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 7762700,
+              "query_ns": 123617800,
+              "total_ns": 131437000,
+              "process_ns": 140625000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                7819200,
+                7762700,
+                7743300
+              ],
+              "query_ns": [
+                123617800,
+                124983800,
+                123315500
+              ],
+              "total_ns": [
+                131437000,
+                132746500,
+                131058800
+              ],
+              "process_ns": [
+                140625000,
+                140625000,
+                140625000
+              ]
+            },
+            "weighted_load_percent": [
+              22.15,
+              0.0,
+              24.05,
+              0.0,
+              3.78,
+              0.0,
+              0.0,
+              0.0,
+              18.54,
+              0.0,
+              18.49,
+              11.13,
+              100.0,
+              0.0,
+              0.0,
+              3.78,
+              59.28,
+              50.27,
+              17.95,
+              14.87,
+              48.21,
+              16.34,
+              9.28,
+              8.35,
+              45.48,
+              6.51,
+              3.71,
+              33.56
+            ],
+            "process_wall_ratio": 1.0674
+          },
+          "interval": {
+            "strict_initial": 864,
+            "stable": 574,
+            "terminal_loss": 251,
+            "unresolved": 39,
+            "row_steps": 27504,
+            "decided": 825,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 6977700,
+              "query_ns": 2228966600,
+              "total_ns": 2235950800,
+              "process_ns": 2203125000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                6984200,
+                6977700,
+                6972200
+              ],
+              "query_ns": [
+                2228966600,
+                2220434200,
+                2238576600
+              ],
+              "total_ns": [
+                2235950800,
+                2227411900,
+                2245548800
+              ],
+              "process_ns": [
+                2203125000,
+                2203125000,
+                2203125000
+              ]
+            },
+            "weighted_load_percent": [
+              22.25,
+              0.0,
+              19.73,
+              0.0,
+              6.54,
+              0.0,
+              4.21,
+              0.0,
+              27.33,
+              0.0,
+              12.63,
+              21.11,
+              100.0,
+              0.0,
+              0.69,
+              5.58,
+              66.35,
+              33.51,
+              16.63,
+              12.14,
+              57.95,
+              20.84,
+              1.19,
+              1.21,
+              38.22,
+              1.18,
+              1.18,
+              39.25
+            ],
+            "process_wall_ratio": 0.9852
+          },
+          "facet_then_interval": {
+            "strict_initial": 864,
+            "stable": 574,
+            "terminal_loss": 251,
+            "unresolved": 39,
+            "row_steps": 22972,
+            "decided": 825,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 14689900,
+              "query_ns": 2223790700,
+              "total_ns": 2238480600,
+              "process_ns": 2250000000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                14751900,
+                14689600,
+                14689900
+              ],
+              "query_ns": [
+                2244339500,
+                2216980100,
+                2223790700
+              ],
+              "total_ns": [
+                2259091400,
+                2231669700,
+                2238480600
+              ],
+              "process_ns": [
+                2250000000,
+                2250000000,
+                2187500000
+              ]
+            },
+            "weighted_load_percent": [
+              18.73,
+              0.0,
+              17.56,
+              0.0,
+              4.62,
+              0.0,
+              3.92,
+              0.0,
+              28.08,
+              0.0,
+              16.52,
+              18.26,
+              100.0,
+              0.0,
+              0.69,
+              4.43,
+              61.07,
+              36.63,
+              16.02,
+              8.53,
+              65.06,
+              20.5,
+              2.23,
+              2.79,
+              40.06,
+              2.21,
+              0.23,
+              28.08
+            ],
+            "process_wall_ratio": 0.9938
+          }
+        },
+        "hybrid_faster_at_rows": {
+          "min_rows": 1288,
+          "max_rows": null
+        },
+        "hybrid_faster_at_passes": {
+          "min_rows": 2,
+          "max_rows": null
+        },
+        "interval_over_hybrid": {
+          "query_ns": 1.00233,
+          "total_ns": 0.99887
+        }
+      }
+    ],
+    "all": [
+      {
+        "horizon": 0.15,
+        "queries": 4633,
+        "sampled_departures": 216,
+        "sampled_losses": 216,
+        "methods": {
+          "facet": {
+            "strict_initial": 4633,
+            "stable": 4371,
+            "terminal_loss": 172,
+            "unresolved": 90,
+            "row_steps": 0,
+            "decided": 4543,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 134641200,
+              "query_ns": 1016219500,
+              "total_ns": 1150933900,
+              "process_ns": 1156250000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                134714400,
+                134641200,
+                132652800
+              ],
+              "query_ns": [
+                1016219500,
+                1016844700,
+                1016201800
+              ],
+              "total_ns": [
+                1150933900,
+                1151485900,
+                1148854600
+              ],
+              "process_ns": [
+                1156250000,
+                1109375000,
+                1156250000
+              ]
+            },
+            "weighted_load_percent": [
+              27.98,
+              8.57,
+              32.71,
+              13.42,
+              12.64,
+              29.94,
+              25.81,
+              19.91,
+              31.01,
+              15.8,
+              25.1,
+              20.25,
+              99.67,
+              0.0,
+              6.74,
+              11.25,
+              53.24,
+              40.02,
+              34.52,
+              33.21,
+              43.61,
+              44.82,
+              34.87,
+              31.19,
+              53.25,
+              32.5,
+              31.19,
+              47.11
+            ],
+            "process_wall_ratio": 0.9915
+          },
+          "interval": {
+            "strict_initial": 4633,
+            "stable": 4391,
+            "terminal_loss": 216,
+            "unresolved": 26,
+            "row_steps": 29741,
+            "decided": 4607,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 8332000,
+              "query_ns": 12245870100,
+              "total_ns": 12254182300,
+              "process_ns": 12062500000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                8332000,
+                8336600,
+                8312200
+              ],
+              "query_ns": [
+                12120685300,
+                12385437700,
+                12245870100
+              ],
+              "total_ns": [
+                12129017300,
+                12393774300,
+                12254182300
+              ],
+              "process_ns": [
+                12062500000,
+                12281250000,
+                12031250000
+              ]
+            },
+            "weighted_load_percent": [
+              23.46,
+              8.76,
+              33.19,
+              4.94,
+              16.46,
+              18.13,
+              23.6,
+              15.16,
+              30.13,
+              14.65,
+              27.62,
+              19.17,
+              100.0,
+              0.0,
+              5.89,
+              8.98,
+              51.59,
+              45.46,
+              40.88,
+              39.64,
+              49.3,
+              45.83,
+              39.85,
+              38.62,
+              50.53,
+              39.03,
+              38.42,
+              50.69
+            ],
+            "process_wall_ratio": 0.9891
+          },
+          "facet_then_interval": {
+            "strict_initial": 4633,
+            "stable": 4406,
+            "terminal_loss": 216,
+            "unresolved": 11,
+            "row_steps": 3022,
+            "decided": 4622,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 140724500,
+              "query_ns": 5443515700,
+              "total_ns": 5586432000,
+              "process_ns": 5468750000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                140152500,
+                140724500,
+                145307400
+              ],
+              "query_ns": [
+                5427211300,
+                5445707500,
+                5443515700
+              ],
+              "total_ns": [
+                5567363800,
+                5586432000,
+                5588823100
+              ],
+              "process_ns": [
+                5468750000,
+                5468750000,
+                5546875000
+              ]
+            },
+            "weighted_load_percent": [
+              23.08,
+              10.73,
+              29.66,
+              10.44,
+              18.35,
+              19.88,
+              25.75,
+              16.55,
+              33.54,
+              13.47,
+              23.46,
+              23.46,
+              99.95,
+              0.0,
+              7.26,
+              10.6,
+              43.76,
+              38.8,
+              34.92,
+              32.85,
+              41.48,
+              38.61,
+              32.21,
+              31.93,
+              44.63,
+              32.01,
+              31.65,
+              43.05
+            ],
+            "process_wall_ratio": 0.9846
+          }
+        },
+        "hybrid_faster_at_rows": {
+          "min_rows": 91,
+          "max_rows": null
+        },
+        "hybrid_faster_at_passes": {
+          "min_rows": 1,
+          "max_rows": null
+        },
+        "interval_over_hybrid": {
+          "query_ns": 2.24963,
+          "total_ns": 2.19356
+        }
+      },
+      {
+        "horizon": 0.5,
+        "queries": 4633,
+        "sampled_departures": 775,
+        "sampled_losses": 774,
+        "methods": {
+          "facet": {
+            "strict_initial": 4633,
+            "stable": 3244,
+            "terminal_loss": 371,
+            "unresolved": 1018,
+            "row_steps": 0,
+            "decided": 3615,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 133738200,
+              "query_ns": 2623607500,
+              "total_ns": 2759839700,
+              "process_ns": 2687500000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                133738200,
+                133516300,
+                136232200
+              ],
+              "query_ns": [
+                2726009300,
+                2556890500,
+                2623607500
+              ],
+              "total_ns": [
+                2859747500,
+                2690406800,
+                2759839700
+              ],
+              "process_ns": [
+                2843750000,
+                2687500000,
+                2687500000
+              ]
+            },
+            "weighted_load_percent": [
+              28.09,
+              5.55,
+              34.59,
+              8.79,
+              24.98,
+              0.0,
+              12.95,
+              5.49,
+              38.46,
+              10.35,
+              32.27,
+              15.64,
+              99.82,
+              0.0,
+              13.77,
+              0.54,
+              47.7,
+              40.3,
+              36.87,
+              36.05,
+              42.07,
+              36.94,
+              39.93,
+              39.4,
+              52.24,
+              37.72,
+              37.03,
+              38.85
+            ],
+            "process_wall_ratio": 0.989
+          },
+          "interval": {
+            "strict_initial": 4633,
+            "stable": 3772,
+            "terminal_loss": 771,
+            "unresolved": 90,
+            "row_steps": 95381,
+            "decided": 4543,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 8322600,
+              "query_ns": 24322346900,
+              "total_ns": 24330669500,
+              "process_ns": 24046875000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                8411700,
+                8322600,
+                8313500
+              ],
+              "query_ns": [
+                24243161400,
+                24322346900,
+                24378060100
+              ],
+              "total_ns": [
+                24251573100,
+                24330669500,
+                24386373600
+              ],
+              "process_ns": [
+                24078125000,
+                24046875000,
+                24015625000
+              ]
+            },
+            "weighted_load_percent": [
+              24.12,
+              3.87,
+              22.18,
+              8.95,
+              16.13,
+              0.06,
+              14.82,
+              5.46,
+              42.26,
+              10.06,
+              38.52,
+              13.49,
+              100.0,
+              0.02,
+              15.3,
+              0.38,
+              44.95,
+              38.23,
+              34.57,
+              33.21,
+              41.87,
+              34.39,
+              36.58,
+              35.82,
+              44.89,
+              33.72,
+              33.01,
+              35.96
+            ],
+            "process_wall_ratio": 0.9887
+          },
+          "facet_then_interval": {
+            "strict_initial": 4633,
+            "stable": 3789,
+            "terminal_loss": 771,
+            "unresolved": 73,
+            "row_steps": 38014,
+            "decided": 4560,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 140046100,
+              "query_ns": 18263012000,
+              "total_ns": 18403478800,
+              "process_ns": 18125000000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                139602200,
+                140046100,
+                140466800
+              ],
+              "query_ns": [
+                18228072000,
+                18269430900,
+                18263012000
+              ],
+              "total_ns": [
+                18367674200,
+                18409477000,
+                18403478800
+              ],
+              "process_ns": [
+                18203125000,
+                18015625000,
+                18125000000
+              ]
+            },
+            "weighted_load_percent": [
+              20.6,
+              6.77,
+              19.99,
+              7.59,
+              13.56,
+              0.06,
+              13.35,
+              6.14,
+              37.38,
+              9.65,
+              33.13,
+              14.75,
+              99.98,
+              0.0,
+              14.72,
+              0.17,
+              41.4,
+              39.37,
+              33.44,
+              32.62,
+              41.29,
+              33.37,
+              34.48,
+              36.82,
+              45.63,
+              33.2,
+              32.5,
+              33.96
+            ],
+            "process_wall_ratio": 0.9848
+          }
+        },
+        "hybrid_faster_at_rows": {
+          "min_rows": 101,
+          "max_rows": null
+        },
+        "hybrid_faster_at_passes": {
+          "min_rows": 1,
+          "max_rows": null
+        },
+        "interval_over_hybrid": {
+          "query_ns": 1.33178,
+          "total_ns": 1.32207
+        }
+      },
+      {
+        "horizon": 1.25,
+        "queries": 4633,
+        "sampled_departures": 2374,
+        "sampled_losses": 2373,
+        "methods": {
+          "facet": {
+            "strict_initial": 4633,
+            "stable": 407,
+            "terminal_loss": 515,
+            "unresolved": 3711,
+            "row_steps": 0,
+            "decided": 922,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 149601800,
+              "query_ns": 3187492900,
+              "total_ns": 3337094700,
+              "process_ns": 3359375000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                147044900,
+                155808300,
+                149601800
+              ],
+              "query_ns": [
+                3149171700,
+                3236177900,
+                3187492900
+              ],
+              "total_ns": [
+                3296216600,
+                3391986200,
+                3337094700
+              ],
+              "process_ns": [
+                3234375000,
+                3359375000,
+                3359375000
+              ]
+            },
+            "weighted_load_percent": [
+              38.64,
+              7.01,
+              36.74,
+              9.27,
+              36.25,
+              9.08,
+              36.56,
+              9.55,
+              45.18,
+              19.0,
+              51.41,
+              23.53,
+              99.87,
+              14.26,
+              33.35,
+              14.49,
+              39.51,
+              32.18,
+              37.85,
+              34.51,
+              53.26,
+              35.72,
+              28.89,
+              29.85,
+              40.01,
+              28.6,
+              44.51,
+              42.13
+            ],
+            "process_wall_ratio": 0.9928
+          },
+          "interval": {
+            "strict_initial": 4633,
+            "stable": 2033,
+            "terminal_loss": 2345,
+            "unresolved": 255,
+            "row_steps": 218349,
+            "decided": 4378,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 8321600,
+              "query_ns": 41770755400,
+              "total_ns": 41779077000,
+              "process_ns": 41406250000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                8347100,
+                8321200,
+                8321600
+              ],
+              "query_ns": [
+                40841471900,
+                42826229800,
+                41770755400
+              ],
+              "total_ns": [
+                40849819000,
+                42834551000,
+                41779077000
+              ],
+              "process_ns": [
+                40359375000,
+                41437500000,
+                41406250000
+              ]
+            },
+            "weighted_load_percent": [
+              23.52,
+              1.94,
+              23.38,
+              4.93,
+              20.27,
+              4.45,
+              20.33,
+              4.61,
+              32.11,
+              16.38,
+              32.91,
+              17.3,
+              100.0,
+              3.66,
+              19.23,
+              4.57,
+              39.25,
+              27.59,
+              25.15,
+              24.72,
+              42.62,
+              24.27,
+              18.82,
+              18.17,
+              30.96,
+              30.57,
+              30.9,
+              33.01
+            ],
+            "process_wall_ratio": 0.982
+          },
+          "facet_then_interval": {
+            "strict_initial": 4633,
+            "stable": 2036,
+            "terminal_loss": 2345,
+            "unresolved": 252,
+            "row_steps": 194475,
+            "decided": 4381,
+            "facet_failures": 0,
+            "interval_failures": 0,
+            "median": {
+              "setup_ns": 146643000,
+              "query_ns": 45202429500,
+              "total_ns": 45352965300,
+              "process_ns": 44765625000
+            },
+            "pass_totals": {
+              "setup_ns": [
+                142139700,
+                146643000,
+                150535800
+              ],
+              "query_ns": [
+                41526548400,
+                45319809600,
+                45202429500
+              ],
+              "total_ns": [
+                41668688100,
+                45466452600,
+                45352965300
+              ],
+              "process_ns": [
+                41031250000,
+                44765625000,
+                44875000000
+              ]
+            },
+            "weighted_load_percent": [
+              32.58,
+              6.5,
+              31.82,
+              9.25,
+              34.07,
+              5.29,
+              31.25,
+              12.03,
+              42.99,
+              21.26,
+              44.15,
+              25.05,
+              100.0,
+              14.33,
+              30.84,
+              14.44,
+              36.85,
+              28.46,
+              26.65,
+              29.06,
+              43.98,
+              28.88,
+              21.81,
+              22.98,
+              32.57,
+              31.61,
+              40.81,
+              35.97
+            ],
+            "process_wall_ratio": 0.9863
+          }
+        },
+        "hybrid_faster_at_rows": null,
+        "hybrid_faster_at_passes": null,
+        "interval_over_hybrid": {
+          "query_ns": 0.92408,
+          "total_ns": 0.9212
+        }
+      }
+    ]
+  },
+  "raw_sha256": "eb7e6073713b6c769a52fb13d9e4a93b8c9df7a2aa8e608a36ad91470ac74941",
+  "aggregation_code_sha256": "c34382dfa9eadc789d073a7109b7a9587b3f350581af64514fd1628031cdf07e"
+}
