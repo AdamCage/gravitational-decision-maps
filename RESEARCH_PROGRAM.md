@@ -19,6 +19,8 @@ The most useful empirical result is [paired recovery of standardized scores](pai
 | [v0.13.0](https://github.com/AdamCage/gravitational-decision-maps/releases/tag/v0.13.0) | [Revised SIAM draft](output/pdf/article.pdf) with prior results, hypotheses and grid sensitivity clarified |
 | [v0.14.0](https://github.com/AdamCage/gravitational-decision-maps/releases/tag/v0.14.0) | [Paired study](paired_study/RESULTS.md) on 44,048 held-out images across two tasks |
 | [v0.15.0](https://github.com/AdamCage/gravitational-decision-maps/releases/tag/v0.15.0) | [Installable CPU package](gdm_estimators/README.md) and tested examples |
+| [v0.16.0](https://github.com/AdamCage/gravitational-decision-maps/releases/tag/v0.16.0) | Single offline audit of new evidence and released source digests |
+| [v0.17.0](https://github.com/AdamCage/gravitational-decision-maps/releases/tag/v0.17.0) | [Standalone ML preprint](output/pdf/profile_recovery.pdf) and [draft mathematical journal correspondence](paper/COVER_LETTER.md) |
 
 ## Rechecking the evidence
 

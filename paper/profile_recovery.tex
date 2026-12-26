@@ -1,0 +1,464 @@
+% Standalone technical preprint. From paper/ run
+% tectonic --outdir ../output/pdf profile_recovery.tex
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.30in,textheight=8.50in,centering,headheight=15pt,headsep=15pt,footskip=25pt]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs,graphicx,tikz,fancyhdr}
+\usepackage{microtype}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143047}
+\definecolor{teal}{HTML}{00736E}
+\definecolor{clay}{HTML}{A34323}
+\definecolor{muted}{HTML}{4A6170}
+\definecolor{pale}{HTML}{D6E4E7}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+ pdftitle={Recovering standardized logits after a recurring additive error},
+ pdfsubject={Paired calibration and two-moment recovery in a simulated score channel}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}\bfseries Recovering standardized logits}
+\fancyhead[R]{\sffamily\small\color{muted}Technical preprint\enspace/\enspace December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Paired calibration\quad$\cdot$\quad Simulated score errors on real recognition data}
+\fancyfoot[R]{\sffamily\small\color{ink}\bfseries\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height .7pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.3pt plus .6pt minus .4pt}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.055}
+\renewcommand{\arraystretch}{1.11}
+\raggedbottom
+\newcommand{\topic}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{17}{20}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\subtopic}[1]{\par\vspace{2.8pt}{\sffamily\bfseries\color{teal}\fontsize{11.3}{13.5}\selectfont #1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\note}[1]{{\footnotesize\color{muted}#1\par}}
+\newcommand{\tabname}[2]{\par\vspace{3pt}{\sffamily\small\bfseries\color{ink}Table #1.\enspace#2\par}\nobreak}
+\newcommand{\ones}{\mathbf{1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\R}{\mathbb R}
+\newcommand{\gain}[1]{\textbf{\color{teal}#1}}
+\newcommand{\loss}[1]{\textbf{\color{clay}#1}}
+\newcommand{\repourl}{https://github.com/AdamCage/gravitational-decision-maps}
+\newcommand{\protocol}{\href{\repourl/blob/v0.12.0/paired_study/EXTERNAL.md}{protocol v0.12.0}}
+\newcommand{\archive}{\href{\repourl/tree/v0.14.0/paired_study/results}{results v0.14.0}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{24}{27}\selectfont
+ Recovering standardized logits\\after a recurring additive error\par}
+\vspace{2pt}
+{\sffamily\large\color{muted}A two-moment estimator with paired calibration\par}
+\vspace{5pt}
+\lead{Abstract}A fixed classifier transmits a centered, unit-variance vector of class scores.
+A measurement error changes one score and spills into a second. From paired transmissions
+we learn a dictionary of recurring error directions. At inference the row sum determines
+a signed amplitude, and the second moment selects among the resulting inverse candidates.
+For a single event and a correctly represented direction, recovery in exact arithmetic
+fails only at finitely many amplitudes above the correction threshold. We give a
+perturbation bound and a finite example separating true-label accuracy from that of
+a matched Gaussian selector and all affine classifiers on the received scores.
+
+A public protocol fixed two evaluations on real recognition scores with simulated
+errors. Across five calibrations per source, mean top-1 accuracy improved over a
+validation-selected control by \textbf{1.84 percentage points on Food-101} and
+\textbf{1.79 on EMNIST Balanced}. The method passed the prespecified accuracy,
+clean-input, storage and latency criteria on both sources. It lost to the selected
+control under two simultaneous events and under additive white noise.
+The experiment measures performance conditional on the specified errors.
+Their prevalence in deployed systems is unknown.
+
+\subtopic{How consistent was the gain?}
+\begin{center}
+\begin{tikzpicture}[x=3.23cm,y=1cm,font=\sffamily\footnotesize]
+\foreach \x in {0,0.5,1,1.5,2,2.5,3}{
+  \draw[pale] (\x,.08)--(\x,2.55);
+  \node[below,text=muted] at (\x,.08) {\x};
+}
+\draw[muted,densely dashed] (1,.08)--(1,2.55);
+\node[above,text=muted] at (1,2.55) {1 pp target};
+\foreach \lab/\yy/\m/\l/\h/\txt in {Food-101/1.94/1.83698/1.74747/1.92649/1.84,EMNIST Balanced/.68/1.79255/1.67872/1.90641/1.79}{
+ \node[anchor=east,text=ink,font=\sffamily\small\bfseries] at (-.045,\yy){\lab};
+ \draw[teal,line width=2.2pt] (\l,\yy)--(\h,\yy);
+ \fill[teal] (\m,\yy) circle (3.15pt);
+ \node[anchor=west,text=teal,font=\sffamily\small\bfseries] at (2.03,\yy){+\txt};
+}
+\foreach \x/\dy in {1.38229/0,1.86946/0,1.51695/.045,1.56844/-.045,2.84775/0}
+ \draw[ink,fill=white,line width=.9pt] (\x,{1.56+\dy}) circle (2.15pt);
+\foreach \x in {1.28191,3,1.51596,1.05319,2.1117}
+ \draw[ink,fill=white,line width=.9pt] (\x,.30) circle (2.15pt);
+\node[text=ink] at (1.5,-.51) {Top-1 gain over the selected control (percentage points)};
+\end{tikzpicture}
+\end{center}
+\vspace{-5pt}
+\note{\textbf{Figure 1.} Filled dots and lines show the paired mean and 95\% image-bootstrap
+interval. Open dots show the five separate gains. The intervals condition on the
+calibrations and simulated observations. The same test images occur in all five runs.}
+
+\subtopic{What the comparison isolates}
+The corrector receives only the measured scores at prediction time. Its calibration
+pairs require access to the uncorrupted scores, but no ground-truth labels. Two
+matched controls also use the observed sum and learned profiles. The experiment
+therefore tests whether the known row norm helps choose the inverse. It concerns a
+disturbance \emph{after} standardization. A corrupted image can still produce perfectly
+standardized scores, with no error signal in either moment.
+
+\lead{Design and scope}The \protocol{} defines the primary comparison. The
+\archive{} retain validation and test decisions, timing samples and split identifiers.
+The finite example in Sections 2--3 illustrates a possible mechanism. Its synthetic
+atoms are separate from the external evaluation.
+\newpage
+
+\topic{1\quad Learning and inverting a single error}
+For $d\ge3$ classes, center the nonconstant raw score row and divide by its root mean
+square after centering. This preserves rank and gives $z\in\R^d$ with
+$\ones^\top z=0$ and $\norm{z}^2=d$. All norms below are Euclidean unless marked.
+Write the ideal measurement as
+\[
+ x_0=z+t b_i=z+a r_i,\qquad
+ s_i=\ones^\top b_i\ne0,\qquad r_i=b_i/s_i,\qquad a=t s_i.
+\]
+The profile $b_i$ has a unique largest absolute entry at $i$, scaled to one.
+The sign of $t$ is unrestricted. Different profiles have distinct peak indices.
+
+\subtopic{Paired fit and inference}
+For a pair $(x,z)$ form $v=x-z$ and $i=\arg\max_k|v_k|$. Keep the pair if
+$|v_i|>0.25$. For each observed peak, fit a regression through the origin,
+\[
+ \widetilde b_i=\frac{\sum_{\ell\in I_i} v_{\ell i}\,v_\ell}
+                         {\sum_{\ell\in I_i} v_{\ell i}^2},
+\]
+where $I_i$ indexes retained pairs with peak $i$. Set entries smaller than 0.025
+in absolute value to zero. Discard rows with absolute sum at most 0.05, then divide
+each remaining row by its sum. With exact pairs $v_\ell=t_\ell b_i$, the slope is
+$b_i$ even with both signs present. Recovery of the dictionary requires coverage
+and that filtering preserve the true entries. Noisy peaks can bias the regression.
+
+At prediction let $\widehat a=\ones^\top x$. Pass $x$ through unchanged if the bank is
+empty or $|\widehat a|\le0.1$. Otherwise form $u_j=x-\widehat a\,\widehat r_j$.
+Return the candidate with the smallest score, taking the first in case of a tie,
+\[
+ D_j=\left|\norm{u_j}^2-d\right|
+ =\left|\norm{x}^2-d+\widehat a
+    \big(\widehat a\norm{\widehat r_j}^{\,2}-2x^\top\widehat r_j\big)\right|.
+\]
+Predict the largest returned coordinate. Every candidate has sum zero in exact
+arithmetic. With two entries per profile, the shared energy and sum, the $d$ scores,
+the winning correction and top-1 all take $O(d)$ time. The dense implementation takes
+$O(d^2)$ time with a complete bank.
+
+\subtopic{When does the inverse identify the correct profile?}
+\lead{Proposition 1}Suppose $x=x_0$, the bank contains the true normalized direction
+and its rows are distinct. For fixed $z,i$ and bank, at most one nonzero amplitude
+per rival above the gate can prevent unique recovery.
+
+\lead{Proof}The sum gives $\widehat a=a$. The true score vanishes. For each
+$j\ne i$ let $h_j=r_i-\widehat r_j\ne0$. Its score factors as
+\[
+ D_j=|2a z^\top h_j+a^2\norm{h_j}^2|
+ =|a|\norm{h_j}^2\,|a-a_j^*|,\qquad
+ a_j^*=-2z^\top h_j/\norm{h_j}^2 .
+\]
+Thus only the finite set of exceptional amplitudes can cause a tie. \hfill$\square$
+
+For an atomless conditional amplitude law above the gate, recovery holds almost surely,
+even for discrete $z$. With $n$ independent uniform calibration indices and perfect
+retention, an independent event uses an unseen profile with probability $(1-1/d)^n$.
+Quantization and perturbations of the true row require a separate argument.
+\newpage
+
+\topic{2\quad Perturbations and classification risk}
+\lead{Proposition 2}Let $x=z+a r_i+e$, $\norm{e}\le\varepsilon$,
+$|\widehat a-a|\le q$, $|a|-q>0.1$ and
+$\norm{\widehat r_j-r_j}\le\gamma_j$ for each matched bank row.
+Assume $i$ is represented. For exact evaluation of the scores define
+\[
+ \begin{split}
+ w_j&=z+a(r_i-r_j),\qquad E_j=\varepsilon+|a|\gamma_j+q\norm{\widehat r_j},\\
+ B_j&=(2\norm{w_j}+E_j)E_j .
+ \end{split}
+\]
+If $|\norm{w_j}^2-d|> B_i+B_j$ for every $j\ne i$, the method selects $i$ and
+$\norm{u_i-z}\le E_i$. A clean top-two gap exceeding $\sqrt{2}E_i$ preserves top-1.
+
+\lead{Proof}Write $u_j-w_j=e+a(r_j-\widehat r_j)+(a-\widehat a)\widehat r_j$.
+Its norm is at most $E_j$. Expanding the squared norm bounds the score change by
+$B_j$. The true score is then at most $B_i$, while every rival exceeds $B_i$.
+The norm of a coordinate contrast is $\sqrt2$, giving the last assertion. \hfill$\square$
+
+One can add an absolute bound on numerical score error to each $B_j$. The experiments
+use ordinary floating-point comparisons. Proposition 2 supplies a sufficient condition,
+without certifying individual experimental decisions.
+
+\lead{Effect of rounding}For the two-coordinate responses in Section 3, suppose
+binary16 rounding to nearest is the only source of noise and $d\le101$. Centering
+gives $|z_k|\le\sqrt{d-1}$ by Cauchy--Schwarz. With gradual underflow the largest
+coordinate error is at most $\nu=2^{-11}(\sqrt{d-1}+9)+2^{-25}<0.0093$.
+The peak gap of at least $0.55$ survives this perturbation. Each ratio $v_k/v_i$
+changes by at most $2\nu/(1-\nu)<0.019$ because $|t|\ge1$. The regression slope
+averages these ratios with squared-peak weights, so thresholding preserves the
+support of every observed profile. This does not imply correct inverse selection.
+
+\subtopic{An explicit separation by true label}
+Let independent uniform indices $C,I\in\{1,\ldots,5\}$ specify the class and the
+error profile. Independently draw $t$ uniformly from $\{-4,-2,2,4\}$. With $e_c$ a
+coordinate vector set
+\[
+ z_c=\tfrac52e_c-\tfrac12\ones,\qquad b_i=e_i+\tfrac14e_{j(i)},\qquad
+ (j(1),\ldots,j(5))=(3,3,4,5,3),\qquad X=z_C+t b_I .
+\]
+Five pairs $(z_i+3b_i,z_i)$ learn the dictionary. All observations are exactly
+representable in binary16. For $C=c,I=i$ and rival $k\ne i$, the signed excess is
+\[
+ \Delta_k=t^2\norm{b_i-b_k}^2+5t\big((b_i)_c-(b_k)_c\big).
+\]
+The squared distances belong to $\{13/8,2,17/8\}$. At $|t|=4$ the excess is at
+least six. At $|t|=2$, if neither index is $c$, it is at least four. Otherwise the
+coordinate difference has magnitude one or $3/4$, the latter forcing distance
+squared $13/8$. Thus $|\Delta_k|\ge1$, proving perfect recovery on all 100 atoms.
+
+A Gaussian selector fitted to the same clean rows has mean zero and covariance
+$\tfrac54(I_5-\ones\ones^\top/5)$. With any positive shrinkage toward the identity
+up to one, its metric on centered candidates is scalar. It minimizes the signed
+excess. A negative excess occurs for $t=2$, $i\ne c$, $k=c$, or $t=-2$, $i=c$,
+$k\ne c$. Then the true class score is at most $1/2$ and the rival primary at least
+one. Its accuracy is $(100-20-5)/100=75\%$.
+
+No deterministic inverse works on every amplitude. Indeed,
+$z_1+(5/2)b_2=z_2+(5/2)b_1$. Both possibilities meet the moment constraints.
+\newpage
+
+\topic{3\quad From a finite example to a fixed protocol}
+\lead{Affine comparison}An affine multiclass classifier on $X$ with fixed tie priority
+has convex winning regions. For $i,j$ among the three indices $\{1,2,5\}$ that
+share a secondary coordinate, put $X_{ij}=z_i+t b_j$. At $t=4$,
+$X_{ij}=(3X_{jj}+5X_{ji})/8$. If both points on the right are correctly classified
+as $j$, the left is wrong for $i\ne j$. With $D$ incorrect diagonal points, each
+unordered pair having a correct diagonal forces at least one off-diagonal error.
+There are at least $D+3-\binom D2\ge3$ errors on this slice.
+
+At $t=-4$, $X_{ii}=(3X_{ji}+5X_{jj})/8$. If both diagonals are correct, both
+off-diagonals must be wrong. The count is at least $D+2\binom{3-D}{2}\ge2$,
+using the diagonal count for this slice. Thus every such classifier scores at most
+$95\%$ on the 100 atoms.
+
+\lead{An imperfect clean classifier}Independently given $C$, retain label $Y=C$
+with probability $1-\eta$ and otherwise choose uniformly among the other four classes.
+Then $\Pr(\widehat Y=Y)=\eta/4+(1-5\eta/4)\Pr(\widehat Y=C)$. At $\eta=0.2$ the
+profile rule scores $80\%$, the Gaussian $61.25\%$ and any affine classifier at most
+$76.25\%$. This is an existence example. Without a relation between clean scores and
+labels, an exact inverse can restore a clean error.
+
+\subtopic{Recognition scores and evaluation design}
+The public \protocol{} fixed the following experiment before external feature
+extraction and scoring. It is a repository timestamp, independent of any journal or
+trial registry. We used the official splits and removed exact byte duplicates in
+training-first order. Five disjoint blocks of 1,280 training images were reserved
+per source. Each block supplied 1,024 calibration and 256 validation pairs.
+
+\tabname{1}{Rows after deduplication and assignment of training roles}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Source & Classes & Features & Head fit & Reserved & Test\\
+\midrule
+Food-101 \cite{food} &101&384&69,344&6,400&25,248\\
+EMNIST Balanced \cite{emnist}&47&441&106,398&6,400&18,800\\
+\bottomrule
+\end{tabular*}\par}
+Food-101 uses a frozen DINOv2-S \cite{dino} class token from a $224\times224$ center
+crop. EMNIST uses the stored orientation and $7\times7$ cells with eight unsigned
+gradient bins and mean intensity per cell. For each source we fit one affine ridge
+head to one-hot labels using standardized features, a free intercept and a penalty
+of 0.01 on the mean squared objective. Reserved labels play no part in this fit.
+
+\lead{Primary channel}For every class $i$, sample one other coordinate $j(i)$
+uniformly and $\alpha_i$ uniformly on $[0.1,0.45]$. Hold $b_i=e_i+\alpha_i e_{j(i)}$
+fixed within a run. Every image receives one event with a uniform peak index, a
+fair sign and magnitude uniform on $[1,9]$. Calibration and test draws are separate.
+Round received vectors to binary16, then widen to binary64. Each of five runs uses
+fresh wiring and one reserved block. All methods see the same received vectors.
+
+\lead{What the controls know}The coordinate-only rule uses the same moment criterion
+with an identity dictionary. The matched Gaussian uses the same learned directions
+and observed sum, minimizing Mahalanobis distance to the calibration mean with
+covariance shrinkage. Matched Cauchy minimizes $\sum_k\log(1+(u_{jk}/h)^2)$ over
+the same candidates with a validation-selected scale. Unlike the profile rule, it
+also scores small sums. Mixtures combine two control outputs before top-1.
+The Gaussian and Cauchy controls reuse the fitted dictionary. The mixture search
+excludes the two-moment profile prediction.
+\newpage
+
+\topic{4\quad Accuracy under a single event}
+\lead{Prespecified comparator}Within each family and then among eligible controls,
+maximize validation agreements with the clean head, breaking ties by smaller
+parameter payload and then insertion order. Require at most one MiB and exclude the
+candidate from control selection and mixtures. Eligibility is checked on the retained
+family member. The profile rule has no external tuning. It represented every peak
+and matched all 256 clean head predictions in each run.
+
+\tabname{2}{Mean true-label top-1 (\%) across five runs and profile advantage (pp)}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Food-101}&\multicolumn{2}{c}{EMNIST Balanced}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Method & Accuracy & Gain & Accuracy & Gain\\
+\midrule
+Uncorrected &68.69&12.77&52.45&20.97\\
+Mean offset &68.68&12.78&52.43&20.99\\
+Direct ridge &71.07&10.39&59.57&13.85\\
+Residual ridge &69.49&11.97&57.66&15.76\\
+Hard-label distillation &59.33&22.14&51.65&21.77\\
+Residual MLP &70.01&11.45&62.53&10.89\\
+Full Gaussian kernel ridge &72.32$^*$&9.14&63.99&9.43\\
+Nystr\"om ridge &71.07&10.40&62.22&11.21\\
+Full attention &68.71$^*$&12.75&59.16&14.26\\
+Clipping &68.15&13.31&56.74&16.68\\
+Coordinate-only inverse &77.12&4.34&68.22&5.20\\
+Matched Gaussian &76.53&4.93&71.32&2.11\\
+Matched Cauchy &\textbf{79.82}&1.64&70.35&3.07\\
+Two-way mixture &79.61&1.86&\textbf{71.69}&1.74\\
+\midrule
+Selected control &79.63&\gain{1.84}&71.63&\gain{1.79}\\
+\textbf{Two-moment profile rule} &\gain{81.46}&---&\gain{73.42}&---\\
+\bottomrule
+\end{tabular*}\par}
+\note{$^*$Above one MiB on Food-101. Gains use unrounded scores. Bold controls
+maximize family mean after seeing test outcomes. All ten retained MLP fits reported
+nonconvergence. Their results describe the implemented optimization budget.}
+
+The selected control was Cauchy in three Food runs and a mixture in two. EMNIST
+selected three mixtures, one Cauchy and one Gaussian. Validation agreement ranged
+from 249 to 254 of 256 for the selected Food controls and from 242 to 253 for EMNIST.
+The profile rule gained
+2,724 correct decisions and lost 405 on Food. The EMNIST counts were 2,257 and 572.
+These are event counts with the same images repeated. Against the strongest family
+mean, gains were 1.64 and 1.74 pp. Even choosing the highest test accuracy among
+retained families separately in each run gives control means of 79.87\% and 71.82\%.
+The resulting gains of 1.60 pp on each source are descriptive.
+
+\lead{Paired uncertainty}Sum the five correctness differences within each image.
+Resample images within true class at fixed counts, retaining ties. Divide each sum
+by five times the number of images. The 10,000-draw percentile 95\% intervals for
+the mean gains over the selected control are $[1.75,1.93]$ and $[1.68,1.91]$ pp.
+Both mean gains exceed the 1 pp target and both lower endpoints exceed zero. The
+protocol required success on both sources without pooling. The intervals condition
+on the fitted systems and realized events. They do not measure between-device variation.
+\newpage
+
+\topic{5\quad Failure modes and computational cost}
+The same fitted correctors and selected controls were retained in all secondary
+conditions. The clean condition transports through binary16 alone. Coarse rounding
+uses a grid of $1/8$ before transport. Two events have independently drawn peaks and
+amplitudes. Redrawing the wiring changes the secondary responses at evaluation.
+White noise has independent normal coordinates with standard deviation 0.5.
+
+\tabname{3}{Secondary top-1 (\%) with the original control selection held fixed}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{Food-101}&\multicolumn{4}{c}{EMNIST Balanced}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Condition & Raw & Ctrl & Profile & $\Delta$ & Raw & Ctrl & Profile & $\Delta$\\
+\midrule
+Clean &81.48&81.48&81.48&0.00&73.44&73.44&73.44&0.00\\
+Coarse rounding &68.65&79.43&80.64&\gain{+1.21}&52.44&71.59&72.62&\gain{+1.03}\\
+Two events &59.06&63.41&62.28&\loss{$-1.13$}&38.53&46.06&45.49&\loss{$-0.57$}\\
+New wiring &68.73&72.91&76.10&\gain{+3.19}&52.46&67.99&67.60&\loss{$-0.38$}\\
+White noise &80.00&70.03&68.43&\loss{$-1.60$}&70.66&63.25&62.02&\loss{$-1.24$}\\
+\bottomrule
+\end{tabular*}\par}
+\note{Raw is uncorrected. Ctrl is the prespecified validation-selected control.
+$\Delta$ is profile minus Ctrl in pp, computed before rounding.}
+
+The profile rule changed no clean top-1 decision, meeting the clean-loss limit of
+0.3 pp. Under two events a single direction may explain neither disturbance, and
+opposite sums can cancel. Under white noise even the raw classifier beats both
+correctors. The profile rule loses 11.57 pp on Food and 8.65 pp on EMNIST relative
+to raw scores. New wiring reverses the sign of the comparison between sources.
+
+\subtopic{One-thread receiver timing}
+The protocol limited the median ratio of profile to control p95 latency to 1.25 at
+each batch size. Each replicate used 20 warm-ups, then 101 randomly interleaved
+measurements on batches drawn with replacement. Times include top-1. BLAS used
+one thread and the process was pinned to logical CPU 12 on Windows 11.
+
+\tabname{4}{Median p95 batch latency in microseconds and median paired ratio}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Food-101}&\multicolumn{3}{c}{EMNIST Balanced}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Rows & Profile & Control & Ratio & Profile & Control & Ratio\\
+\midrule
+1 &1.7&1.8&0.941&1.5&11.2&0.127\\
+32 &8.2&10.8&0.792&4.7&24.9&0.186\\
+512 &117.6&232.5&0.734&53.9&185.8&0.298\\
+\bottomrule
+\end{tabular*}\par}
+\note{The ratio is the median of the five within-run p95 ratios. The two time columns
+are marginal medians. Control identity varies across runs.}
+
+The dense candidate stores 82,424 and 18,056 bytes. Its compiled sparse representation
+uses 4,056 and 1,896 bytes. Both pass the one-MiB limit. Compiled selected controls
+span 4,056--168,904 bytes on Food and 1,896--36,128 on EMNIST. Specialized kernels cover the
+profile, coordinate-only and Cauchy rules, including inside mixtures. Other controls
+use NumPy and SciPy. Full primary top-1 parity was checked before timing. Latency
+excludes compilation, source feature extraction and transmission. The storage budget
+excludes the source head, temporary buffers, compiled code and allocator overhead.
+Latency depends on hardware and control selection.
+\newpage
+
+\topic{6\quad Interpretation and reproducibility}
+\lead{Agreement with the clean classifier}Under a single event the corrected decision
+disagreed with the uncorrected clean binary16 decision on 38 of 126,240 Food events
+and 26 of 94,000 EMNIST events. Of these disagreements, three corrected clean errors
+and 29 introduced errors on Food. For EMNIST the corresponding counts were zero and
+18. The remaining disagreements changed one wrong class to another. The result is
+near-restoration of a fixed head. There is no evidence here of surpassing its clean
+accuracy or of improving the underlying image representation.
+
+\lead{Calibration overhead}Median fit and validation times for the profile step were
+1.64 and 0.65 ms. The subsequent group of channel-specific controls took 124 and
+14.7 ms, respectively, including its hyperparameter grid. Median linear search times
+were 24.4 and 6.8 ms, kernel searches took 886 and 677 ms, and MLP searches took 1.33
+and 1.67 s. The mixture search added 200 and 35 ms. These are grouped search costs.
+
+\lead{Prior work}Standardization across units \cite{ba} and of logits for
+distillation \cite{sun} is established. Directional reconstruction has a precedent
+in sensor monitoring \cite{dunia}. Neural error correction already uses additional
+checks \cite{jung}, and Strix \cite[p.~5]{strix} explicitly tests zero sum following
+non-affine normalization. The contribution examined here is narrower. We learn
+recurring multi-coordinate responses from pairs, eliminate signed amplitude with
+the row sum and select an inverse using the squared norm. We make no priority claim.
+
+\lead{Limits and provenance}Development on CIFAR-100 motivated the ridge head and
+error model after an unsuccessful image-corruption screen. A multinomial head had
+shown much smaller margins against a covariance control. CIFAR data contributed no
+confirmatory result. Exact deduplication leaves possible near duplicates, shared
+handwriting styles and overlap with visual pretraining. Physical frequency and
+response stability would require measurements from actual devices. If the interface
+can be redesigned, transmitting only a class index or adding redundancy merits
+comparison. No current result establishes a deployment advantage.
+
+\lead{Reproduction}The \protocol{} records the seeds, exact grids, input checks,
+extraction and commands. The \archive{} include predictions, validation choices and
+timing samples. The \href{\repourl/blob/v0.14.0/paired_study/verify_external.py}{audit}
+checks the retained runs. Repeating the fit requires the source data and software.
+The \href{\repourl/blob/v0.14.0/paired_study/THEORY.md}{mathematical supplement}
+extends the finite example and analyzes noisy calibration.
+
+\lead{AI disclosure}OpenAI Codex assisted with development, mathematical arguments,
+code, experiments, literature review, analysis, drafting and typesetting. This
+technical preprint is for review and carries no author attestation.
+
+\begingroup\footnotesize
+\renewcommand{\refname}{\sffamily\color{ink}\small References}
+\begin{thebibliography}{8}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{food} L. Bossard, M. Guillaumin and L. Van Gool.
+\href{https://data.vision.ee.ethz.ch/cvl/datasets_extra/food-101/}{Food-101: Mining discriminative components with random forests}. ECCV, 2014.
+\bibitem{emnist} G. Cohen et al. \href{https://arxiv.org/abs/1702.05373}{EMNIST: An extension of MNIST to handwritten letters}. 2017.
+\href{https://www.nist.gov/itl/products-and-services/emnist-dataset}{NIST data}.
+\bibitem{dino} M. Oquab et al. \href{https://arxiv.org/abs/2304.07193}{DINOv2: Learning robust visual features without supervision}. 2023.
+\bibitem{ba} J. L. Ba, J. R. Kiros and G. E. Hinton. \href{https://arxiv.org/abs/1607.06450}{Layer normalization}. 2016.
+\bibitem{sun} S. Sun et al. \href{https://openaccess.thecvf.com/content/CVPR2024/papers/Sun_Logit_Standardization_in_Knowledge_Distillation_CVPR_2024_paper.pdf}{Logit standardization in knowledge distillation}. CVPR, 2024.
+\bibitem{dunia} R. Dunia and S. J. Qin. \href{https://doi.org/10.1016/S0098-1354(97)00277-9}{A unified geometric approach to process and sensor fault identification and reconstruction: The unidimensional fault case}. Comput. Chem. Eng., 1998.
+\bibitem{jung} J. Jung et al. \href{https://mpslab-asu.github.io/publications/papers/Hwisoo2024DAC.pdf}{Maintaining Sanity: Algorithm-based comprehensive fault tolerance for CNNs}. DAC, 2024.
+\bibitem{strix} J. Guan et al. \href{https://arxiv.org/abs/2604.10484}{Strix: Re-thinking NPU reliability from a system perspective}. 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

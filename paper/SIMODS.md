@@ -41,6 +41,10 @@ for t in (0.08, 0.005):
 '@ | uv run --frozen python -B -
 ~~~
 
+## Editorial material
+
+The [draft cover letter](COVER_LETTER.md) describes the related technical report and the contribution relative to earlier work. Its signature and attestations are reserved for the human authors. The separate [score-recovery preprint](../output/pdf/profile_recovery.pdf) studies a simulated measurement channel and uses different algorithms and experiments. It is not part of this mathematical article. Rebuild that preprint from `paper/` with `tectonic --outdir ../output/pdf profile_recovery.tex`.
+
 ## Before journal submission
 
 1. Confirm authors, affiliations, contact details, acknowledgments, funding and conflicts with the human contributors. Supply the author list and running author header in the LaTeX source.
