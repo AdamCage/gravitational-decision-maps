@@ -1,0 +1,32 @@
+{
+  "stage": "v0.5.0",
+  "status": "Development charter. No held-out performance claims. Publish a second lock containing the executable algorithm, tasks, seeds, all comparison arms and evaluation before external scoring.",
+  "question": "Can a compact local correction trained on unlabeled paired observations outperform strong global and nonlinear predictors under identifiable measurement-channel shifts?",
+  "primary_target": "Top-1 against true labels on new identities. The clean teacher is only a calibration signal.",
+  "information": {
+    "source": "Class labels for the source head only. No target class labels for fitting or validation of a correction.",
+    "paired_training": "1024 matched clean and changed rows, plus 256 separate pairs for validation. A paired ID must never enter the evaluation set. Record deviations for grouped data.",
+    "validation": "Maximize agreement with clean teacher decisions on calibration-validation rows only. Freeze tie-breaking before external scoring.",
+    "tracks": ["features and original linear head", "scores only"],
+    "deployment": "Single input, frozen adaptation, no teacher, clean partner, ground truth, future batch statistics or hidden channel IDs."
+  },
+  "development": {
+    "data": ["CIFAR-100", "CIFAR-100-C", "Oxford-IIIT Pet", "PAMAP2"],
+    "initial_arms": ["identity", "mean residual", "direct ridge", "residual ridge", "kernel ridge", "static attention", "local residual memory at 0, 1 and 2 transport updates"],
+    "checks": ["memory cells 32, 128 and 512 where feasible", "low ranks 8 and 32 where feasible", "stability of proposed switches", "clean-input degradation", "negative and shifted-channel controls"],
+    "scope": "All choices made on these corpora remain exploratory even if evaluated on different corruption conditions. Retain null and adverse comparisons."
+  },
+  "external": {
+    "candidate_sources": ["Food-101 official split with controlled channels", "smallNORB held-out physical instances and lighting changes", "another sufficiently powered independent corpus if needed"],
+    "access": "Data download and integrity checks are permitted before lock. Do not select settings or inspect experimental test performance on these sources until the follow-up executable lock is public.",
+    "replicates": 5,
+    "resample": "Independent image IDs within class or whole independent objects. Average dependent seeds and views within the unit first. Report training variation separately.",
+    "accuracy_gate": "At least 1 pp mean top-1 improvement and a strictly positive lower endpoint of a paired 95% interval versus a strong validation-selected competitor on two independent sources in a declared regime. Report every competitor. Require clean degradation <=0.3 pp and p95 latency <=1.25 times that of the competitor under comparable access and resources.",
+    "dynamics_gate": "To attribute a gain to a trajectory, additionally beat the best static and single-update variants of the same memory with separately selected settings.",
+    "efficiency_gate": "Secondary only. Lower paired 95% accuracy endpoint above -0.3 pp and at least 2x smaller extra resident memory or 20% lower p95 latency than a tuned comparable-quality implementation. This cannot replace the accuracy gate.",
+    "memory_budget_bytes": 1048576,
+    "timing_batches": [1,32,512],
+    "timing_repetitions_minimum": 30,
+    "safeguards": "Keep unlimited KRR as a reference, include budget-matched kernel approximations, direct distillation, tuned mixtures, and relevant channel-specific controls. Charge all additional matrices, routing state and fallback storage. Record calibration time separately."
+  }
+}
