@@ -1,8 +1,41 @@
-# Research program after the first four releases
+# Research program and evidence
+
+## What the tests established
+
+The most useful empirical result is [paired recovery of standardized scores](paired_study/RESULTS.md). A single recurring measurement profile with nonzero sum can be estimated from calibration pairs. Two invariants constrain which inverse is admissible at prediction. This is a separate branch from the historical attractor dynamics. The measured gain concerns simulated errors on the scores of actual classifiers. Two errors, new wiring and white noise show different weaknesses.
+
+[Joint channel classification](segment_study/README.md) establishes a second, conditional result under a known one-to-one response model. Its exact posterior rule improves on independent assignment in expected accuracy under the stated law. The empirical comparison does not separate it by two points from all approximations. The [mathematical article](paper/SIMODS.md) addresses a third question, preservation of a fixed decision under transport.
+
+| Release | Record |
+|---|---|
+| [v0.5.0](https://github.com/AdamCage/gravitational-decision-maps/releases/tag/v0.5.0) | Prospective design and minimum effects |
+| [v0.6.0](https://github.com/AdamCage/gravitational-decision-maps/releases/tag/v0.6.0) | [800 worlds](tangent_study/README.md). Four projection steps never changed the global curve-minimizer decision. |
+| [v0.7.0](https://github.com/AdamCage/gravitational-decision-maps/releases/tag/v0.7.0) | [CIFAR-100-C screen](paired_study/README.md). Compact memory missed the accuracy and clean gates. |
+| [v0.8.0](https://github.com/AdamCage/gravitational-decision-maps/releases/tag/v0.8.0) | [Complete verification workload](crossing/VERIFIED-FULL.md), including slower performance at the longest horizon |
+| [v0.9.0](https://github.com/AdamCage/gravitational-decision-maps/releases/tag/v0.9.0) | Executable registration for channel assignments |
+| [v0.10.0](https://github.com/AdamCage/gravitational-decision-maps/releases/tag/v0.10.0) | Focused mathematical manuscript in the SIAM review class |
+| [v0.11.0](https://github.com/AdamCage/gravitational-decision-maps/releases/tag/v0.11.0) | [1,200 assignment worlds](segment_study/README.md), 35 controls and an expected-risk proof |
+| [v0.12.0](https://github.com/AdamCage/gravitational-decision-maps/releases/tag/v0.12.0) | Executable registration for the external paired study |
+| [v0.13.0](https://github.com/AdamCage/gravitational-decision-maps/releases/tag/v0.13.0) | [Revised SIAM draft](output/pdf/article.pdf) with prior results, hypotheses and grid sensitivity clarified |
+| [v0.14.0](https://github.com/AdamCage/gravitational-decision-maps/releases/tag/v0.14.0) | [Paired study](paired_study/RESULTS.md) on 44,048 held-out images across two tasks |
+| [v0.15.0](https://github.com/AdamCage/gravitational-decision-maps/releases/tag/v0.15.0) | [Installable CPU package](gdm_estimators/README.md) and tested examples |
+
+## Rechecking the evidence
+
+Run `uv sync --frozen` followed by `uv run --frozen python -B -m tools.research_audit`. The [offline auditor](tools/research_audit.py) checks paired source files against the public registration and archived outputs against the result release. It verifies the classifiers' archived decisions and statistical arithmetic, compares channel assignment probabilities with exhaustive enumeration, reconstructs the synthetic inputs, and checks the numerical table in the paper. These checks reproduce recorded calculations. Independent retraining, physical timing, full data provenance and mathematical peer review require additional work.
+
+## Limits on future claims
+
+- The next empirical question is whether a measured system exhibits the assumed error profiles. A suitable study would collect synchronized score pairs, separate physical devices and time periods, estimate single-event incidence, and include retransmission or direct label transfer where available. White-noise and multi-event failures make an independent test of fault detection important.
+- A stronger distributional baseline could couple clean class prototypes to the amplitude distribution instead of using independent Cauchy coordinates. Further exploratory comparisons on Food-101 and EMNIST cannot constitute new independent confirmation on these same images.
+- For the assignment model, a device study must establish a reason for distinct responses across classes. The exact posterior has exponential calibration cost. Approximations and channel collisions matter in deployment.
+- The mathematical article still needs human review, authorship, declarations and an editorial decision. The separate ML findings do not establish an accuracy benefit of iterating the Gaussian field.
+
+## Original charter as of v0.5.0
 
 The primary objective is better classification under explicit restrictions on available observations. A second objective is a focused mathematical article on decision invariance. Accuracy, reference agreement, feature distortion, coverage and inference cost are separate outcomes.
 
-## Stage 1 · Define the evidence needed
+### Stage 1 · Define the evidence needed
 
 - [Paired calibration](paired_study/design.json). Develop a compact estimator of local logit residuals for a frozen recognition system that encounters a changed measurement channel. Learn from paired measurements without their class labels. Compare with tuned regression, kernel and memory controls. CIFAR, Oxford-IIIT Pet and PAMAP2 are development data. External tests require a subsequent public executable specification.
 - [Continuation from training cores](tangent_study/protocol.json). Test whether reliable local tangent directions support extrapolation from disjoint observed fragments. This separate experiment has no access to calibration pairs. Its predeclared synthetic roster includes complementary worlds and controls for the contribution of iteration.

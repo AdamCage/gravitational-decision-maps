@@ -1,10 +1,24 @@
 # Gravitational Decision Maps
 
-**Attractor-based classification beyond observed training cores.**
+## Current results
+
+The project now has two tested static classifiers and a separate mathematical study of Gaussian transport. The original attractor hypothesis remains a research question.
+
+| Conditions | Result | Scope |
+|---|---|---|
+| One recurring additive error in standardized classifier scores | [Paired profile recovery](paired_study/RESULTS.md) gained **1.84 pp on Food-101** and **1.79 pp on EMNIST Balanced** over the per-replicate validation winner. | Real recognition tasks, simulated post-head faults. Two simultaneous errors favored the controls. White noise made correction harmful. |
+| A distinct dominant response channel per class at extrapolated loads | [Joint channel assignment](segment_study/README.md) gained **4.08 pp** over independent response assignments. | Synthetic model. The gain reversed under collisions. Some approximations nearly tied the exact rule. |
+| A fixed affine decision under Gaussian prototype flow | [Finite facet tests](paper/SIMODS.md) and [full verification benchmark](crossing/VERIFIED-FULL.md) resolve 4,622 of 4,633 queries at the shortest horizon. | Stability and computational cost. This experiment provides no evidence of improved classification accuracy. |
+
+[Python installation and examples](gdm_estimators/README.md) · [Research record](RESEARCH_PROGRAM.md) · [Paired registration](paired_study/EXTERNAL.md) · [Assignment registration](segment_study/protocol.json) · [Unsuccessful trajectory experiment](tangent_study/README.md) · [Unsuccessful compact memory experiment](paired_study/README.md)
+
+After installing the locked Python 3.13 environment, run `uv run --frozen python -B -m tools.research_audit` from the repository root to verify the new archives. The audit uses no external images, GPU, JIT compilation or model training. Reproduction from source measurements is documented separately in each report.
+
+## Original question and previous studies
 
 This project investigates whether a dynamical classifier can generalize from densely sampled class regions to previously unobserved regions of the same classes. An input is treated as an initial state; its predicted class is determined by the attractor reached by the resulting trajectory.
 
-The follow-up studies preservation of a fixed affine classifier under Gaussian prototype transport. Preservation at one positive horizon forces preservation at every horizon and can be tested by finite facet balances, including for component-specific Gaussian precisions. The short-time switch mass has a facet-flux formula with a quadratic remainder. A same-precision comparison measures when facet certificates accelerate validated integration. Strict margin checks also preserve a frozen activity prediction during transfer between paired PAMAP2 sensor channels. Supervised calibration lowers feature error on this source, while the Gaussian flow raises it. [Focused article](output/pdf/article.pdf) · [Technical manuscript](output/pdf/manuscript.pdf) · [LaTeX source](paper/manuscript.tex) · [Current independent audit](crossing/Q1-EXTERNAL-REVIEW.md) · [Prior review](crossing/Q1-REVISION-REVIEW.md)
+The follow-up studies preservation of a fixed affine classifier under Gaussian prototype transport. Preservation at one positive horizon forces preservation at every horizon and can be tested by finite facet balances, including for component-specific Gaussian precisions. The short-time switch mass has a facet-flux formula with a quadratic remainder. A same-precision comparison measures when facet certificates accelerate validated integration. Strict margin checks also preserve a frozen activity prediction during transfer between paired PAMAP2 sensor channels. Supervised calibration lowers feature error on this source, while the Gaussian flow raises it. [Focused article](output/pdf/article.pdf) · [Technical manuscript](output/pdf/manuscript.pdf) · [LaTeX source](paper/manuscript.tex) · [Earlier independent audit](crossing/Q1-EXTERNAL-REVIEW.md) · [Prior review](crossing/Q1-REVISION-REVIEW.md)
 
 The technical manuscript includes a matched comparison of static prediction, classical inertia, hard velocity clipping, and relativistic inertia. All four methods use the same scores and evaluation roster. The two capped methods share a ceiling, and the results also report how far their trajectories travel. [Inertia protocol](relativistic/study.json) · [Frozen inertia evidence](relativistic_results/frozen.json)
 

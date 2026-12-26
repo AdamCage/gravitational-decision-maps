@@ -56,13 +56,13 @@ $$
 
 This follows by bounding the Euclidean perturbation of the unnormalized row by $\sqrt{p_i}\delta$ and its sum perturbation by $p_i\delta$.
 
-For example, consider the final binary16 rounding of `single` alone, with an exactly standardized reference and exact subsequent arithmetic. Under round-to-nearest with gradual underflow and $d\le100$, $|z_k|\le\sqrt{d-1}$ by centering and Cauchy–Schwarz. With $1\le |t|\le9$ the componentwise rounding error is bounded by
+For example, consider the final binary16 rounding of `single` alone, with an exactly standardized reference and exact subsequent arithmetic. Under round-to-nearest with gradual underflow and $d\le101$, $|z_k|\le\sqrt{d-1}$ by centering and Cauchy–Schwarz. With $1\le |t|\le9$ the componentwise rounding error is bounded by
 
 $$
 \nu=2^{-11}(\sqrt{d-1}+9)+2^{-25}<0.0093.
 $$
 
-Thus $\delta<0.019$ for $t_0=1$, and the generated two-coordinate supports are recovered whenever observed. The error in the row sum is at most $2^{-11}(d+9\cdot1.45)+d\,2^{-25}<0.056$ because $\|z\|_1\le d$. This keeps a clean row below the gate and a single event above it. Correct support and gating alone give no guarantee of the correct profile choice. These bounds isolate binary16 rounding. They omit errors in the creation of the reference, training reductions and binary64 arithmetic.
+Thus $\delta<0.019$ for $t_0=1$, and the generated two-coordinate supports are recovered whenever observed. The error in the row sum is at most $2^{-11}(d+9\cdot1.45)+d\,2^{-25}<0.056$ because $\|z\|_1\le d$. This keeps a clean row below the gate and a single event above it. Correct support and gating alone give no guarantee of the correct profile choice. The original development note gave the example up to 100 classes. The same inequalities cover 101 classes since $19/2048+2^{-25}<0.0093$ and $114.05/2048+101\cdot 2^{-25}<0.056$. These bounds isolate binary16 rounding. They omit errors in the creation of the reference, training reductions and binary64 arithmetic.
 
 ## 3. Identifiability and the exceptional set
 
