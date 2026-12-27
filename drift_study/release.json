@@ -1,0 +1,853 @@
+{
+  "revisions": {
+    "v0.31.0": "9d9a50d95d7ffa525193129808cc817c935bbfe7",
+    "v0.32.0": "89e878e827b7e6ac532607d2a70561a5e0537bbc",
+    "v0.33.0": "f0bf43cb9f811b826be577d8595393fda6fde64a",
+    "v0.34.0": "c622c1f7d5547dc6f84a5c8ae739d412ca5c0616",
+    "v0.35.0": "4bd890e185571994aaf40006d14cf65ac425db88",
+    "v0.36.0": "2ca4bbfbed1f5891eca04fd2034b25d4f37918f0",
+    "v0.37.0": "6f3ecd8e423bdda34bf4e9278be7ac7e60ed77d1",
+    "v0.38.0": "9b50a86ebfb66a783dcfe3fbc4aac8a9ddcc8768",
+    "v0.39.0": "a051b61f5a031a2be1d10cea9ab56d0a931da682",
+    "v0.40.0": "49b7470ce4a2abde8ed9382b8a57fc4e6a199337",
+    "v0.41.0": "723d0304c748a8be6fbb7aaf94f14976ac5f94b2"
+  },
+  "archives": {
+    "meter": "e47df455efeb3d469ec8838efcb1e592ba1a8a36c753f1a7171fe17172366fe7",
+    "retest": "5f06cab212b4b77de0c323347c850ca112b7f61f10011e71ad25b9f586aaa288"
+  },
+  "files": {
+    "adaptive_study/decisions.json": {
+      "since": "v0.31.0",
+      "sha256": "bb15e6c1ece09f9e1165fad70ec7935c6374ca382f6fd6b2be447252e77e1a60"
+    },
+    "adaptive_study/release.json": {
+      "since": "v0.31.0",
+      "sha256": "c9a402c66d1790eedc9fbaa68ced711745f2e6f8ead52e1d9375f79fb4c4bc12"
+    },
+    "adaptive_study/verify.py": {
+      "since": "v0.31.0",
+      "sha256": "c4e3966f4706fe9c244c31444b2414f2242dcb1d55800272a26466c9c7ecf811"
+    },
+    "drift_study/ACQUISITION.md": {
+      "since": "v0.35.0",
+      "sha256": "87ab5e79e50fa3dc412eb0793a22cf1b66e99dabaf13a5e289188638bf3e58bc"
+    },
+    "drift_study/CONTROLS.md": {
+      "since": "v0.34.0",
+      "sha256": "e5599e9c65e12e0e0bc58b4c5f612a70382e48b709b29c591a72f25b152eac1e"
+    },
+    "drift_study/DECISIONS.md": {
+      "since": "v0.36.0",
+      "sha256": "bfbbaf9b47d4217890f7591812f6a5a3baa76b3c760b30192591b8faa3230c06"
+    },
+    "drift_study/DESIGN.md": {
+      "since": "v0.32.0",
+      "sha256": "882d90760a24c9915fd55c19a76ab55a56a294971e06e1c91b7e615840fafd79"
+    },
+    "drift_study/METER.md": {
+      "since": "v0.34.0",
+      "sha256": "3f11593aa0f2d303fea5b2b8826af6d44822839d62a73fcceff3755b4d030560"
+    },
+    "drift_study/METHOD.md": {
+      "since": "v0.33.0",
+      "sha256": "3dcfe9357ae00f6830f20987a9e69796952a29a680bd4376e8c3f48e0cd0ee68"
+    },
+    "drift_study/PROTOCOL.md": {
+      "since": "v0.34.0",
+      "sha256": "fb824b200ede890a9b0f5d210730de6408c179e4db6a818f11eb567af93641f4"
+    },
+    "drift_study/RESULTS.md": {
+      "since": "v0.37.0",
+      "sha256": "a22927ec8b1601c75f267949b9b2c4178f4222ecf8eb295751d036e66d286cd5"
+    },
+    "drift_study/RETEST.md": {
+      "since": "v0.38.0",
+      "sha256": "f1bccaacda612c914091e58dc604851dee4d980a9235cdb05c83ba6c9b2f886c"
+    },
+    "drift_study/RETEST_ACQUISITION.md": {
+      "since": "v0.39.0",
+      "sha256": "db0faecbcf42207d958904d9afd5c8f39375f49f5eec9e6fb0bb4e25dff48ebd"
+    },
+    "drift_study/RETEST_DECISIONS.md": {
+      "since": "v0.40.0",
+      "sha256": "cc576e107946d835ccba4545bd338845e3d7f35a3a6473d2ccc78cb5f72f3143"
+    },
+    "drift_study/RETEST_METER.md": {
+      "since": "v0.38.0",
+      "sha256": "866ad2087e44ce4dc6d5d0018d4c7e2f2761ea84e266e86a1c25f001da4032a2"
+    },
+    "drift_study/RETEST_RESULTS.md": {
+      "since": "v0.41.0",
+      "sha256": "81844b39184951e1ccbc038f856ce8dc969d62c0d14545195c777e4336e70478"
+    },
+    "drift_study/RETEST_SOURCES.md": {
+      "since": "v0.38.0",
+      "sha256": "6e1ae16e3f599a60816a11fc8cd3f1dfeef7296fb750fbf45caed37014b8f84c"
+    },
+    "drift_study/SOURCES.md": {
+      "since": "v0.34.0",
+      "sha256": "f7c6faf76c5b0622d7df7a7568741fe855b9936cae417c43c2d838ded9f90cb4"
+    },
+    "drift_study/__init__.py": {
+      "since": "v0.32.0",
+      "sha256": "a386bb52ad82f09df8ee8639622186a10e9e8b45043e4a098d4e06049a266284"
+    },
+    "drift_study/acquisition.json": {
+      "since": "v0.35.0",
+      "sha256": "12e5a95be007a85982b2b8adf33e54f8e46c0690f3eb3ed4743135213736db3e"
+    },
+    "drift_study/audit.py": {
+      "since": "v0.34.0",
+      "sha256": "7d7d27e616eb9c177f23fe171f00fcae834a27ff26813562c00abc29885038b3"
+    },
+    "drift_study/breakdown.json": {
+      "since": "v0.37.0",
+      "sha256": "a254c19a8fb08340771a819c32b980a7d0b4e8f49f790469cecf21a36cb52074"
+    },
+    "drift_study/breakdown.py": {
+      "since": "v0.37.0",
+      "sha256": "ebf02b6174389c51575e29a064e7915facc4c3c63f8be68494fb517d5ded1692"
+    },
+    "drift_study/controls.py": {
+      "since": "v0.34.0",
+      "sha256": "8c6886a39adfa7e5fab6cdf34b0144597bf537d90e2622acaf691020877e6ff2"
+    },
+    "drift_study/decision_hashes.json": {
+      "since": "v0.36.0",
+      "sha256": "c25a222c4aac23a28ddbf6e6870bb7d891d35881af1748403048f004a8aed6b3"
+    },
+    "drift_study/decisions/external_clean.json": {
+      "since": "v0.36.0",
+      "sha256": "b191f67468403cfe2a52904dc0b0b2a71209eea951173b39b78480c7481609fa"
+    },
+    "drift_study/decisions/external_clean.npz": {
+      "since": "v0.36.0",
+      "sha256": "c1984e5526d711209e32111dbef0b49e6cf9317fab784d0d8efb383415a977a4"
+    },
+    "drift_study/decisions/external_lag.json": {
+      "since": "v0.36.0",
+      "sha256": "765b83223d17c09ffdc7ff2451aa0c8cc0dffb00bf417a1da877444959ba4ff2"
+    },
+    "drift_study/decisions/external_lag.npz": {
+      "since": "v0.36.0",
+      "sha256": "415b4c0bd657e973b59d2eafef59a11f632ca0aeeda7b1e83e5673e8ec97ea37"
+    },
+    "drift_study/decisions/external_main.json": {
+      "since": "v0.36.0",
+      "sha256": "a58ad0d0a1f5c893b83c9441997f5d571bafe6623f39379a189c0e03ac2d0e58"
+    },
+    "drift_study/decisions/external_main.npz": {
+      "since": "v0.36.0",
+      "sha256": "2204441b8953e99ec66c30bd0b0765ca7ed770ff199541c6dc8f378f55c6693d"
+    },
+    "drift_study/decisions/external_null.json": {
+      "since": "v0.36.0",
+      "sha256": "14e36a3714dc762245736baf3d0f6a7b015f7372f2d818fa0fa9686981914faf"
+    },
+    "drift_study/decisions/external_null.npz": {
+      "since": "v0.36.0",
+      "sha256": "5d2b1c8113a9854065c4ebdbe86e3a48a9423e1be0d58632c72ff35bc61841a9"
+    },
+    "drift_study/decisions/external_partial.json": {
+      "since": "v0.36.0",
+      "sha256": "abdedee850d25434a148eb995fe5b3628bc3f1329f45a584e00237579733a779"
+    },
+    "drift_study/decisions/external_partial.npz": {
+      "since": "v0.36.0",
+      "sha256": "e630ac73cfc567c39c995dc3b902c04abcc349db046741ddb6627c340b364d29"
+    },
+    "drift_study/decisions/external_rate.json": {
+      "since": "v0.36.0",
+      "sha256": "debea433ea54126ff7f525a69b0b2b8084a464069245fe62b4550332ffe45eba"
+    },
+    "drift_study/decisions/external_rate.npz": {
+      "since": "v0.36.0",
+      "sha256": "b96ff57bbb89426dcdb6b2cb039bc8acb0b4de6aab761867762f5b08c3d1da44"
+    },
+    "drift_study/decisions/food_clean.json": {
+      "since": "v0.36.0",
+      "sha256": "c4c0c1ac4cc1bd2afe8815a760c17622f99e7384b75e1ee0cb4af974db5019a1"
+    },
+    "drift_study/decisions/food_clean.npz": {
+      "since": "v0.36.0",
+      "sha256": "f52b1535026fe382ae8ac230a8a6aa9900d260c3721a265bbeed9ba7b4a4156b"
+    },
+    "drift_study/decisions/food_lag.json": {
+      "since": "v0.36.0",
+      "sha256": "0cfa26bb8f0f1cd70352c51007c6d299b5ea38473eb08cece154ec19242a21cc"
+    },
+    "drift_study/decisions/food_lag.npz": {
+      "since": "v0.36.0",
+      "sha256": "6d7710cd1a04f348357b14bedfb378dd9fd2ff387cd1ad1d6e3a12a33e10af21"
+    },
+    "drift_study/decisions/food_main.json": {
+      "since": "v0.36.0",
+      "sha256": "2c110c6bc890c0d618c0cb4b0be70d2b54fa14789be22db9f5c62a0d7649fa18"
+    },
+    "drift_study/decisions/food_main.npz": {
+      "since": "v0.36.0",
+      "sha256": "a3f16830320040e414336962e716c3d179ee98c58cd5a74d0ddbcdf16932015b"
+    },
+    "drift_study/decisions/food_meter.json": {
+      "since": "v0.36.0",
+      "sha256": "a47acb6ab3bbe037d5479e79a4b89a8fae2934e39d7628f86f2544dd1ae52f60"
+    },
+    "drift_study/decisions/food_meter.npz": {
+      "since": "v0.36.0",
+      "sha256": "9e180a5e015d76a0f9337c413b4f91bb47731ccb3ff2eccfe94f58bb574f5911"
+    },
+    "drift_study/decisions/food_null.json": {
+      "since": "v0.36.0",
+      "sha256": "0ae9345b2f913d349d3bfde06040c7a30c52b08b3e20c47b3ca8965ede6b3d21"
+    },
+    "drift_study/decisions/food_null.npz": {
+      "since": "v0.36.0",
+      "sha256": "7d59ce2b30a59184d6ea28aa1743073fd87ec51d9dbd481a3224e061f97c2027"
+    },
+    "drift_study/decisions/food_partial.json": {
+      "since": "v0.36.0",
+      "sha256": "0a4df91ba40f5c3981dc206418f7da64325a12970bd6bdf3a03a4b761bb8930a"
+    },
+    "drift_study/decisions/food_partial.npz": {
+      "since": "v0.36.0",
+      "sha256": "8a478107bfd5932c3a3d4ae5d85f3a981435c841125c31468c895c9a0c4045a8"
+    },
+    "drift_study/decisions/food_rate.json": {
+      "since": "v0.36.0",
+      "sha256": "c6f9e1a3a718748f1f7f7448b9811f3ecea96c59a064354994120050d8020fb8"
+    },
+    "drift_study/decisions/food_rate.npz": {
+      "since": "v0.36.0",
+      "sha256": "838eb4dbe3ad68edf59a3ebeba616645df625638dc1eda39a564c5ebc43f9775"
+    },
+    "drift_study/decisions/letters_clean.json": {
+      "since": "v0.36.0",
+      "sha256": "30b92f5d5ee72d9e137e7748099cf4e7cb893184ecfe5dcca6d5ec439d3e149c"
+    },
+    "drift_study/decisions/letters_clean.npz": {
+      "since": "v0.36.0",
+      "sha256": "90f7b983f5e3a367877ba81129d6326005453d1f55cdfd50a950e61ff7429732"
+    },
+    "drift_study/decisions/letters_lag.json": {
+      "since": "v0.36.0",
+      "sha256": "df7479ccfa0fa7df6c1e6e156e010fdc777614e4b314f6ea3a37c6b536a517bb"
+    },
+    "drift_study/decisions/letters_lag.npz": {
+      "since": "v0.36.0",
+      "sha256": "60849652638e4e87b948fd89edae3276c83b85e521a6dd4dfa7e1db09a887aec"
+    },
+    "drift_study/decisions/letters_main.json": {
+      "since": "v0.36.0",
+      "sha256": "7191fb2e80fc81218752a7728f6c0434943ebf164ee757ce426b42cf0a69f975"
+    },
+    "drift_study/decisions/letters_main.npz": {
+      "since": "v0.36.0",
+      "sha256": "f70c79c13c1cfe056eff70c8425a7271919dbcfe1d5a93738a57731bd1e67252"
+    },
+    "drift_study/decisions/letters_meter.json": {
+      "since": "v0.36.0",
+      "sha256": "d1e569848f56f22049ff9e11306e063b03cd5f3bb2e45ae78fa3c68bdb02b689"
+    },
+    "drift_study/decisions/letters_meter.npz": {
+      "since": "v0.36.0",
+      "sha256": "69f1e112873e41c0734eb6f5b6675cdd70cadfdf332bf8fe7bf4d743eb45c7a5"
+    },
+    "drift_study/decisions/letters_null.json": {
+      "since": "v0.36.0",
+      "sha256": "e8b9642760edefe9a07c967699e7690b98e956d784f76f6ede32808ba017cb38"
+    },
+    "drift_study/decisions/letters_null.npz": {
+      "since": "v0.36.0",
+      "sha256": "48f80f2fb723497744195d30a8565efe645b8ad215433e6f1c75373120f0980b"
+    },
+    "drift_study/decisions/letters_partial.json": {
+      "since": "v0.36.0",
+      "sha256": "19f6d77c6a75c1d052c275171e47dcfe449c7b2d8c1b31c847ad7b5e8aeabd41"
+    },
+    "drift_study/decisions/letters_partial.npz": {
+      "since": "v0.36.0",
+      "sha256": "0b375a6b061bb3e837b75ecd817d96ec5ba2b689e25dc0301861ef1e56e460da"
+    },
+    "drift_study/decisions/letters_rate.json": {
+      "since": "v0.36.0",
+      "sha256": "e45fe62dd56d4f93e80a44c6307e6a1f83e7db8cdffc2631c6a8759fbe1c51f1"
+    },
+    "drift_study/decisions/letters_rate.npz": {
+      "since": "v0.36.0",
+      "sha256": "3bc9f9a7fab90fb2697f6b81e110d07b25a101c7b7d8ec34694d534e682af36d"
+    },
+    "drift_study/experiment.py": {
+      "since": "v0.34.0",
+      "sha256": "722d8a7c1b30612d28630aaa9c4775f4bb79e197ac3f660d7d4b9c12150c1d11"
+    },
+    "drift_study/external.npz": {
+      "since": "v0.34.0",
+      "sha256": "e089ca2768287815c4fa8fbc23d6219c7a5a1547a05d16076aae3296eab9d310"
+    },
+    "drift_study/latency.json": {
+      "since": "v0.37.0",
+      "sha256": "18678bbefc4dfb0a4b5123abe178f62e52646c624debec04af8aa5e2b1bd6edc"
+    },
+    "drift_study/latency.py": {
+      "since": "v0.36.0",
+      "sha256": "9ba0e223c13a5fd0be4bbee801987730c2cd9130c1b6569b9f4d6ca7a1275334"
+    },
+    "drift_study/lock.py": {
+      "since": "v0.36.0",
+      "sha256": "db7587ffd564c1130c68584eb65c0fb87c4791b3c3e4584bb8ec7de699e3d26d"
+    },
+    "drift_study/meter.py": {
+      "since": "v0.34.0",
+      "sha256": "3d5c6ee42bcc17e5cf5ed3d3d6c3626679291d1f0ecab4cb2e276031813bf6aa"
+    },
+    "drift_study/metrics.py": {
+      "since": "v0.34.0",
+      "sha256": "a49378971ae3b1870ba3face51170b4be62e270813f09841568a21fe481853f6"
+    },
+    "drift_study/outcomes.py": {
+      "since": "v0.36.0",
+      "sha256": "f9b90c8c29d575626f046b983fc282ac97ccbf18e00448ada86097c9c49827b8"
+    },
+    "drift_study/pilot.py": {
+      "since": "v0.33.0",
+      "sha256": "90d9d5960847682abef29ee9aa6bf95688f93f6b266aa18778bd7b76bcd7a87d"
+    },
+    "drift_study/results/external_clean.json": {
+      "since": "v0.37.0",
+      "sha256": "36d8b8c42485a8f85aa5dfaf9723de207f50f77a0993646303d0e40cc37ce0b5"
+    },
+    "drift_study/results/external_lag.json": {
+      "since": "v0.37.0",
+      "sha256": "e0702b1b06a05a7735a97ca0dfe1e809998da4decf179cb1ec518402d26606a5"
+    },
+    "drift_study/results/external_main.json": {
+      "since": "v0.37.0",
+      "sha256": "71286b2511aca20f66fffc803b0f4fe2351f733cedbbfa612cc4cf1713510f20"
+    },
+    "drift_study/results/external_null.json": {
+      "since": "v0.37.0",
+      "sha256": "01ea399774386bc2604a603654bb728b8e5d92deb0311585140077a5b69cbf2e"
+    },
+    "drift_study/results/external_partial.json": {
+      "since": "v0.37.0",
+      "sha256": "2340c5e8719958be65b541480c2a2c72ecee3d3f84ff50d6df05d03d23ac7a4f"
+    },
+    "drift_study/results/external_rate.json": {
+      "since": "v0.37.0",
+      "sha256": "15c568024c833f2db01f90a6b7ef8b78b8a60dfd936746d0ab144f63f3becf1f"
+    },
+    "drift_study/results/food_clean.json": {
+      "since": "v0.37.0",
+      "sha256": "604d3ff8487d194c3e62e4ef25c6dd7cbf5b89d9b9c1ed60608873f8e6634355"
+    },
+    "drift_study/results/food_lag.json": {
+      "since": "v0.37.0",
+      "sha256": "0a72abd606ae9be2c66aab5043535b0eb38698fb9c6c742be87fc64aa76528dd"
+    },
+    "drift_study/results/food_main.json": {
+      "since": "v0.37.0",
+      "sha256": "d6bbf89b59c659e506bf843714b62c8bc75bdec8b097b998f5fc05e6bac06b83"
+    },
+    "drift_study/results/food_meter.json": {
+      "since": "v0.37.0",
+      "sha256": "0ad114beba987c5ba86d155c47a212feedf28928b2f9d7f39103f6313af0ea93"
+    },
+    "drift_study/results/food_null.json": {
+      "since": "v0.37.0",
+      "sha256": "dfe686488c074ac694a90dcbbcb267b33595d6921e4b75b0b612328ca6b20743"
+    },
+    "drift_study/results/food_partial.json": {
+      "since": "v0.37.0",
+      "sha256": "4ea0676010f4aa1dd3975ac061e0bcb8baeab2a8f704d618d6b7c02b44b29e2b"
+    },
+    "drift_study/results/food_rate.json": {
+      "since": "v0.37.0",
+      "sha256": "1cb43ba677c480803db1a02ef70dd5217a465698878608153a187b703bf71615"
+    },
+    "drift_study/results/letters_clean.json": {
+      "since": "v0.37.0",
+      "sha256": "6a78f56c294afbcf5bbe975df087822fc65db0c709d0a5606c139bb8b5ad1215"
+    },
+    "drift_study/results/letters_lag.json": {
+      "since": "v0.37.0",
+      "sha256": "0bbab3402e959c7e593e649ca01fcdd6b40c57198c0b6b858efd8d0e12b964fd"
+    },
+    "drift_study/results/letters_main.json": {
+      "since": "v0.37.0",
+      "sha256": "483a071e569a256f3894c8e3a54a06090aaa15593f4654a621b674292ebad5bb"
+    },
+    "drift_study/results/letters_meter.json": {
+      "since": "v0.37.0",
+      "sha256": "3361b5a0251989ed1df70a9c36f20c183364a55286f31eb213ae1950f2ca2b05"
+    },
+    "drift_study/results/letters_null.json": {
+      "since": "v0.37.0",
+      "sha256": "7985a6053362ec57573885e3ebe066f73ff8aa14740092fbd09b72a4693f2dff"
+    },
+    "drift_study/results/letters_partial.json": {
+      "since": "v0.37.0",
+      "sha256": "f72705e8e12f252c0ad344136cb5f29209c6e790006beefe78670341025f6786"
+    },
+    "drift_study/results/letters_rate.json": {
+      "since": "v0.37.0",
+      "sha256": "37e91cf9760af2802ab2294e4996e0e0a71771bd5ca28e8a3b12bd853fcb5904"
+    },
+    "drift_study/results/summary.json": {
+      "since": "v0.37.0",
+      "sha256": "48609a5db6ead3bfb2d74efc6a2a58c6e182669d13361636534b1ef22ede7ad7"
+    },
+    "drift_study/results/targets.npz": {
+      "since": "v0.37.0",
+      "sha256": "8a8fdc4e058ac2cb829e4c59fab8e6cdae7c8ac696f4da067c9e199d66401a11"
+    },
+    "drift_study/retest.py": {
+      "since": "v0.38.0",
+      "sha256": "5ab477f10d74111340bce67a5fd642ed125c66d16e30d2bcf42327f2ea854bc0"
+    },
+    "drift_study/retest_acquisition.json": {
+      "since": "v0.39.0",
+      "sha256": "1660f5d5e92463841992a37a3f9151b5c03afb348ef058485ce316da96a2dd11"
+    },
+    "drift_study/retest_audit.py": {
+      "since": "v0.38.0",
+      "sha256": "3207bffcccd1e80ee7a8067ae737ebdf91f0983459a4b9280a09ee706128f83f"
+    },
+    "drift_study/retest_breakdown.json": {
+      "since": "v0.41.0",
+      "sha256": "929cbc3461b3f6616740e5e49f5e362ed615be1b1398c67d6408f5227a1d47dc"
+    },
+    "drift_study/retest_breakdown.py": {
+      "since": "v0.41.0",
+      "sha256": "c393db89a21d66964c79c388d19f44f97f961d5d2afd56c50997cf6583136018"
+    },
+    "drift_study/retest_decisions/external_clean.json": {
+      "since": "v0.40.0",
+      "sha256": "ad31a5999dde9495fc59e2acf865a7eec27219975ac4d2a756c383d6e9ed95e0"
+    },
+    "drift_study/retest_decisions/external_clean.npz": {
+      "since": "v0.40.0",
+      "sha256": "ae7cb9120ea3934a6a392b7e2c6e25cc993ad5640e0f44eace79c9c2dc7fe168"
+    },
+    "drift_study/retest_decisions/external_lag.json": {
+      "since": "v0.40.0",
+      "sha256": "ebf0870e7165bbb57ee260d138f12869c0cdd37552fc6c9fd9abbb02b53d8f48"
+    },
+    "drift_study/retest_decisions/external_lag.npz": {
+      "since": "v0.40.0",
+      "sha256": "9e8b947f0a7952f36d0f84919c67c959c8ac97051c5ddaeceb2b09737a811811"
+    },
+    "drift_study/retest_decisions/external_main.json": {
+      "since": "v0.40.0",
+      "sha256": "f2e265f990ab47f703d81346a6d6716cfd1612eca8f3bca14d88cbd9b91c908b"
+    },
+    "drift_study/retest_decisions/external_main.npz": {
+      "since": "v0.40.0",
+      "sha256": "0f5795f38768806c72f1cfcde5f33e58082d4793a42fabf36d561043f7474c61"
+    },
+    "drift_study/retest_decisions/external_null.json": {
+      "since": "v0.40.0",
+      "sha256": "5ae2dde24dbf20cdc3055c1b8663570e584f6fed2a23b24d23762cc8cd00dc14"
+    },
+    "drift_study/retest_decisions/external_null.npz": {
+      "since": "v0.40.0",
+      "sha256": "7ee9503040f9b6538f243adf4c347752edef59e3a31890ec93cb73516ca02153"
+    },
+    "drift_study/retest_decisions/external_partial.json": {
+      "since": "v0.40.0",
+      "sha256": "72f3129dac29a20214136a33840e9685b565c820c544766aeffb0d22faf57b58"
+    },
+    "drift_study/retest_decisions/external_partial.npz": {
+      "since": "v0.40.0",
+      "sha256": "44727aec9a06c77dd0a9055371f89c8aa5683dd273bcf3c4ae1218b3681aea4f"
+    },
+    "drift_study/retest_decisions/external_rate.json": {
+      "since": "v0.40.0",
+      "sha256": "5eed6e211a6efb4c5f0955a2931c241a45e4633b43865f4190dd28d385b7cb1f"
+    },
+    "drift_study/retest_decisions/external_rate.npz": {
+      "since": "v0.40.0",
+      "sha256": "d9b96ad6fdacfd62fc5730f253768ba99caa2f9205ac0429b5aa73beb4efb7a5"
+    },
+    "drift_study/retest_decisions/food_clean.json": {
+      "since": "v0.40.0",
+      "sha256": "7edb16dfa292fcd56fa8b1efb7f4a6b54c35a79ea065809919f2241fd06a02ab"
+    },
+    "drift_study/retest_decisions/food_clean.npz": {
+      "since": "v0.40.0",
+      "sha256": "5a6082b413e48741a2908a399056b3ec5713165014c62e42fa83170cadb923a7"
+    },
+    "drift_study/retest_decisions/food_lag.json": {
+      "since": "v0.40.0",
+      "sha256": "2ec1584b4c0216a4b6f4c0957330ef33b0f9f065e1ac8b6af0b0941ce5b20e77"
+    },
+    "drift_study/retest_decisions/food_lag.npz": {
+      "since": "v0.40.0",
+      "sha256": "ca9f2b4985c81141c28a31a5b3f37c4f71004cf72e5ba23d1d57b023cd81702f"
+    },
+    "drift_study/retest_decisions/food_main.json": {
+      "since": "v0.40.0",
+      "sha256": "d5e2f1d684087c0e860e6640de36bd85ea004510a9fbe53cb0fde6882768e790"
+    },
+    "drift_study/retest_decisions/food_main.npz": {
+      "since": "v0.40.0",
+      "sha256": "dc152b0a5b181c78c3816bf8ba104ed303736c52e78c363207229c67db92894b"
+    },
+    "drift_study/retest_decisions/food_meter.json": {
+      "since": "v0.40.0",
+      "sha256": "6310044ab2896b076d275dacf77ee52d55d860812e0e830d3cabd72197124299"
+    },
+    "drift_study/retest_decisions/food_meter.npz": {
+      "since": "v0.40.0",
+      "sha256": "a1acdc42067e12c0f33eaa82f39e5955083502299dff9b5744cdb53b82ae4b7a"
+    },
+    "drift_study/retest_decisions/food_null.json": {
+      "since": "v0.40.0",
+      "sha256": "cd86696677bdd0483f80465129c1f8068a0b542f44ca10233a7fc3621e47541f"
+    },
+    "drift_study/retest_decisions/food_null.npz": {
+      "since": "v0.40.0",
+      "sha256": "79339e1b9b89dfacd921f32540309f6811622a406f5b15a789c4c82491f53cd2"
+    },
+    "drift_study/retest_decisions/food_partial.json": {
+      "since": "v0.40.0",
+      "sha256": "3cd7e7cf82a1977ca0941ed0d81323df18ef9bdd3ba6822a480266f23a69a652"
+    },
+    "drift_study/retest_decisions/food_partial.npz": {
+      "since": "v0.40.0",
+      "sha256": "582a7f87167a9a7caab3cc4fcf34af00e57a30976ba7dbde5ef0ce1be4f54ee9"
+    },
+    "drift_study/retest_decisions/food_rate.json": {
+      "since": "v0.40.0",
+      "sha256": "e3389c8847a373c4218be81f47caddef889f407ac7a6773ff1c0a52c1aec9b0f"
+    },
+    "drift_study/retest_decisions/food_rate.npz": {
+      "since": "v0.40.0",
+      "sha256": "fbe219c2018908c995ead7cb7b85830b6c2241ade40afccfe0fb6de61dc85519"
+    },
+    "drift_study/retest_decisions/letters_clean.json": {
+      "since": "v0.40.0",
+      "sha256": "7945707bc530b2ca95ef5db687ab490345c1e1141c21218fbe7078237f863958"
+    },
+    "drift_study/retest_decisions/letters_clean.npz": {
+      "since": "v0.40.0",
+      "sha256": "be55f247b2f37d7ef07271ab4d50b3586e2f802c00e96074baee30d404f38aea"
+    },
+    "drift_study/retest_decisions/letters_lag.json": {
+      "since": "v0.40.0",
+      "sha256": "a5104a561ce7d2f217a6b467226045678dd5cdce72cdb458f18d25685477f7b5"
+    },
+    "drift_study/retest_decisions/letters_lag.npz": {
+      "since": "v0.40.0",
+      "sha256": "432308de3186e47b925dd64939ae9bac98198d42261fb78886e30cc4c1f25627"
+    },
+    "drift_study/retest_decisions/letters_main.json": {
+      "since": "v0.40.0",
+      "sha256": "3a29a094742a0bd9e6d5522583bd65c1fc8fad6030b1bc3f197e0855c510cc9b"
+    },
+    "drift_study/retest_decisions/letters_main.npz": {
+      "since": "v0.40.0",
+      "sha256": "f18bf456de69304d5583454c29a8f50a4d5b298bacf581438d5c4d223c4c64ea"
+    },
+    "drift_study/retest_decisions/letters_meter.json": {
+      "since": "v0.40.0",
+      "sha256": "976dd016cc1af3238c1843a8b1eab2578198a8b1c83cfe0f76a81f2fbf06ac9b"
+    },
+    "drift_study/retest_decisions/letters_meter.npz": {
+      "since": "v0.40.0",
+      "sha256": "7eedc150458e809ae4cfdfb371296771411440a9214eb727c031bc6bd4a5b198"
+    },
+    "drift_study/retest_decisions/letters_null.json": {
+      "since": "v0.40.0",
+      "sha256": "c62cfbbe2cbc0ad0d77fc99884e7248bb6ca88e8aee84b08fda3e5554392e03c"
+    },
+    "drift_study/retest_decisions/letters_null.npz": {
+      "since": "v0.40.0",
+      "sha256": "975fb69648b8fdbfb792c29c16cc52f81428d7f307363484632a638797f7ed54"
+    },
+    "drift_study/retest_decisions/letters_partial.json": {
+      "since": "v0.40.0",
+      "sha256": "72a6d4630bb7e97499d73e7a7b856e709cf85e87b8e4e44dd7bee3bdd5e1affa"
+    },
+    "drift_study/retest_decisions/letters_partial.npz": {
+      "since": "v0.40.0",
+      "sha256": "01cf86eac97fd32cfec43a4521196d2b2b1923da969df98e05473be8ec101ee0"
+    },
+    "drift_study/retest_decisions/letters_rate.json": {
+      "since": "v0.40.0",
+      "sha256": "3babee12110b8ea63fdfc1b2dad0cfa2637b75081c2ded546bd48cf517914e42"
+    },
+    "drift_study/retest_decisions/letters_rate.npz": {
+      "since": "v0.40.0",
+      "sha256": "29cf677b59988d83d98be5e9ce81c5644f60c02517dd8b34f44475e58fbd38e6"
+    },
+    "drift_study/retest_hashes.json": {
+      "since": "v0.40.0",
+      "sha256": "bfa3274645527812b3507fca1e43b7c26973a6407ae776917901b199cd5180b2"
+    },
+    "drift_study/retest_inputs/external.npz": {
+      "since": "v0.38.0",
+      "sha256": "023b32597b3822b91fa2cc8e59ec323846f603d12b5ea28b40920dfcecabff1a"
+    },
+    "drift_study/retest_inputs/food.npz": {
+      "since": "v0.38.0",
+      "sha256": "8938ad4a9f6aa69817a1e6ed034f108003cf5d0b0d2cc3dff045757500006a36"
+    },
+    "drift_study/retest_inputs/letters.npz": {
+      "since": "v0.38.0",
+      "sha256": "151025d23532a03b0dc4340bbbd37e96af6ff2a58e55a60d48aae340ffd05466"
+    },
+    "drift_study/retest_latency.json": {
+      "since": "v0.41.0",
+      "sha256": "9ce77a14671f431979f4ff0fc64a30776c882f95b5014a9759c402ce2a902cbc"
+    },
+    "drift_study/retest_latency.py": {
+      "since": "v0.41.0",
+      "sha256": "1e9c2aaa7075e794447ae5660e1d4f8a65e6fa252e9375820d1a7cb2dc80b5ef"
+    },
+    "drift_study/retest_meter.py": {
+      "since": "v0.38.0",
+      "sha256": "580a7e07bf576cd698ed49daacb9782eab7d492b5b91ba62fcceda9fdbd41b2d"
+    },
+    "drift_study/retest_outcomes.py": {
+      "since": "v0.40.0",
+      "sha256": "38940cba9a6857f697cccaabaa0294b33d842e6cf98eeb8bd61ff76c6ab2949f"
+    },
+    "drift_study/retest_results/external_clean.json": {
+      "since": "v0.41.0",
+      "sha256": "0e759b175668bde2f4d17f7db780939dd1dddea0c3521ccff9625aedb9b67a93"
+    },
+    "drift_study/retest_results/external_lag.json": {
+      "since": "v0.41.0",
+      "sha256": "371336f33a6f15ad614c9bc45d60180feb240ec7d2ab30c2474d5a117eff4f3d"
+    },
+    "drift_study/retest_results/external_main.json": {
+      "since": "v0.41.0",
+      "sha256": "b22ac55e6c770f103aa621c0300eea3a0eba16984e5519572e78ac68addadfc7"
+    },
+    "drift_study/retest_results/external_null.json": {
+      "since": "v0.41.0",
+      "sha256": "4e2068b37b36acb89c75aef03ecdecfc5235b76063b7a08aa5f6af9e687c3974"
+    },
+    "drift_study/retest_results/external_partial.json": {
+      "since": "v0.41.0",
+      "sha256": "06dd81ae8436d76019a2a2639319683d9e423b72be95e19cf9f7d084a8e69000"
+    },
+    "drift_study/retest_results/external_rate.json": {
+      "since": "v0.41.0",
+      "sha256": "2de6e91c3b2e65c00f5d844281e43764fd667b92bccf145fe60301f5bcae1af1"
+    },
+    "drift_study/retest_results/food_clean.json": {
+      "since": "v0.41.0",
+      "sha256": "81b7f92eb1dac0c44d82ef793381ce63d5060467d7f2ae38e9d7d8fa2c99ab96"
+    },
+    "drift_study/retest_results/food_lag.json": {
+      "since": "v0.41.0",
+      "sha256": "e9fd97fe471bd3e6ba69e37b80d217adea194faba339f4ca1366d87de3f4e98d"
+    },
+    "drift_study/retest_results/food_main.json": {
+      "since": "v0.41.0",
+      "sha256": "6c436c044c043e363f2ea798d04b0d5812a1191f8c72e1841ccb94e079a38d68"
+    },
+    "drift_study/retest_results/food_meter.json": {
+      "since": "v0.41.0",
+      "sha256": "9e086143128a56bdc0c600598027c730335da24558ef155814b4075bf2696834"
+    },
+    "drift_study/retest_results/food_null.json": {
+      "since": "v0.41.0",
+      "sha256": "54fff43dc21cedb258e119279e4df66732f1982af59b7504e995f1cf3806b68d"
+    },
+    "drift_study/retest_results/food_partial.json": {
+      "since": "v0.41.0",
+      "sha256": "73d791ce6b3eb94409bb1eecd6c2f3cbd19c94b01a27d106291bf3086553c4cd"
+    },
+    "drift_study/retest_results/food_rate.json": {
+      "since": "v0.41.0",
+      "sha256": "cbaf0691744845bdca06a68034753f11cdd0b0234d518a405e55dabe4239f9ec"
+    },
+    "drift_study/retest_results/letters_clean.json": {
+      "since": "v0.41.0",
+      "sha256": "b36f894b7526699ab0394e80c74ef140bd46fe1f73016ecf5f059323a347934d"
+    },
+    "drift_study/retest_results/letters_lag.json": {
+      "since": "v0.41.0",
+      "sha256": "1c8840d5e5c6d8095f121dd6a7bd5ff2a7252ae84e45d47316bf35b392e594c0"
+    },
+    "drift_study/retest_results/letters_main.json": {
+      "since": "v0.41.0",
+      "sha256": "4810b415b9836a45d42a688000852f8ffefbb0a36b61c4e4c1abdee6293ed54e"
+    },
+    "drift_study/retest_results/letters_meter.json": {
+      "since": "v0.41.0",
+      "sha256": "c219a8294437fc6124a0814aafd55eba58c38e7f7e4906cb88df795a8b2effc0"
+    },
+    "drift_study/retest_results/letters_null.json": {
+      "since": "v0.41.0",
+      "sha256": "e59e4f009997e4f83ea61886b4d05ce6a8e15cf1dffd9e2fc855e90d60ac23a2"
+    },
+    "drift_study/retest_results/letters_partial.json": {
+      "since": "v0.41.0",
+      "sha256": "84482f849b6d8f3f1efd8b48cbae6e4c32053753c841ac1b7f72ebbbb96a9bd8"
+    },
+    "drift_study/retest_results/letters_rate.json": {
+      "since": "v0.41.0",
+      "sha256": "49dfaf831415d4e6357192ee0643b73dfbd0131f278d5a983fd875a0be84c3b0"
+    },
+    "drift_study/retest_results/summary.json": {
+      "since": "v0.41.0",
+      "sha256": "9574a1b317880bdbff46fabdbb244ab6562be33ceb2e54825f896876f962734c"
+    },
+    "drift_study/retest_results/targets.npz": {
+      "since": "v0.41.0",
+      "sha256": "d49b3baf346dd14ffae2118ea1ccd719b9a4e81bd8cffb11b08adc38cff1e260"
+    },
+    "drift_study/retest_score.py": {
+      "since": "v0.38.0",
+      "sha256": "d26446a6fb02d003406ed3d9d1c95a7e06a2f6469dc14ce856228276fde49620"
+    },
+    "drift_study/retest_sources.py": {
+      "since": "v0.38.0",
+      "sha256": "b5fe0d027b2e21b36a96ecb7198d74df7b10e684a0ef1d445272c78fc6657069"
+    },
+    "drift_study/retest_summary.csv": {
+      "since": "v0.41.0",
+      "sha256": "bb3d6e9bb0ef4f27183692f4ade8215053ea23bb090c09575b053118e4090751"
+    },
+    "drift_study/retest_table.py": {
+      "since": "v0.41.0",
+      "sha256": "e974cfd70a94973412ef59b8ac6ba4ae2e2cadd0e3722c52f965b331affe1ab6"
+    },
+    "drift_study/retest_wheel.py": {
+      "since": "v0.38.0",
+      "sha256": "b20d5adf006765dc954ba70570958a53f3b0f0002b72f15ed5a835227d38ae4c"
+    },
+    "drift_study/scoring.py": {
+      "since": "v0.34.0",
+      "sha256": "b62853c9c6e812ba0296b0f3e7c7ed119523ad7fb04d8791f86e676a8b58797a"
+    },
+    "drift_study/sources.py": {
+      "since": "v0.34.0",
+      "sha256": "838b1b1c11c11440ac35843ea162a58cdf2397fdd66fc650ec72343ea4005e20"
+    },
+    "drift_study/streams.py": {
+      "since": "v0.32.0",
+      "sha256": "ee7839a6f37f256d3633c7caca0b088a7d05c3ea93819cc89bb00d11e8dcd52f"
+    },
+    "drift_study/summary.csv": {
+      "since": "v0.37.0",
+      "sha256": "e2241f5f156a7600ab441f0d2a84c57cff83010a676e6ef9241e3c5bf7085e12"
+    },
+    "drift_study/table.py": {
+      "since": "v0.37.0",
+      "sha256": "e0a965c5e081323c79d131e142285305ea8dcf72039f9135e8405ce1339fa3cd"
+    },
+    "drift_study/wheel.py": {
+      "since": "v0.33.0",
+      "sha256": "13049e584c86ffbca4518464e2f49e7e5876fe7b518f194122817728de67cb6d"
+    },
+    "gdm_estimators/adaptive.py": {
+      "since": "v0.31.0",
+      "sha256": "77a64396a249ae1dbb3c98ee84d887f5003118a6a3e9af6eeb05b1840b9b1a70"
+    },
+    "gdm_estimators/structural.py": {
+      "since": "v0.38.0",
+      "sha256": "929f829aba95fee7e570badee2c897b2bae6e2f73f3bde5a893f02b88949942d"
+    },
+    "gdm_estimators/switching.py": {
+      "since": "v0.33.0",
+      "sha256": "eb05cd1560fc4ee689fc4c9ed47507e1fe69e64edde26560777fd4ac9cdffe75"
+    },
+    "output/wheels/gdm_estimators-0.33.0-py3-none-any.whl": {
+      "since": "v0.33.0",
+      "sha256": "327123d7d607058e6cfc6878615b4ddf156d74b8c70ac5f5c9edeb5d6a434a9b"
+    },
+    "output/wheels/gdm_estimators-0.38.0-py3-none-any.whl": {
+      "since": "v0.38.0",
+      "sha256": "380103a365f44cf3c2c56ac649841b513873f66424587fa2b2fd91141dfbf97e"
+    },
+    "paired_study/results/release.json": {
+      "since": "v0.31.0",
+      "sha256": "68c704ecf905e6d7d80a42486571a0385c234cc0e0d4869b75d4fa0cf408bb22"
+    },
+    "physical_study/release.json": {
+      "since": "v0.31.0",
+      "sha256": "1f45b3cc6119aeb3143b0bf3d509b052ddac86993d53f7d1c76854fca02addfc"
+    },
+    "tests/test_drift_audit.py": {
+      "since": "v0.34.0",
+      "sha256": "357d57f8ebb4320d8779f076eea779948365811db17ea48200731f306999f68c"
+    },
+    "tests/test_drift_controls.py": {
+      "since": "v0.34.0",
+      "sha256": "16d40d7e536b79a37940d416ea90fadee273de11b9149e26a949eee6a26db7af"
+    },
+    "tests/test_drift_experiment.py": {
+      "since": "v0.34.0",
+      "sha256": "93e88cf0955299d95abb98ecd07830bdc601a836b67712b1bda54e70039dd708"
+    },
+    "tests/test_drift_latency.py": {
+      "since": "v0.36.0",
+      "sha256": "16352e90a4efc9eb4fc522a93ecdf76885af12be4bc20e382e327e4aa261ad72"
+    },
+    "tests/test_drift_lock.py": {
+      "since": "v0.36.0",
+      "sha256": "5391f802862cf68e041fe38b8a42da44275a0ceef7971d21f4c0f8aded09515f"
+    },
+    "tests/test_drift_meter.py": {
+      "since": "v0.34.0",
+      "sha256": "7707931503f02bf15d59f932c5ceb7744694d5e9327080b012d2dff5be703daf"
+    },
+    "tests/test_drift_metrics.py": {
+      "since": "v0.34.0",
+      "sha256": "ad41bd80a1e9bee40aa3452ed8982665f4e6f0a1146177cd82275f17c880064b"
+    },
+    "tests/test_drift_retest_audit.py": {
+      "since": "v0.38.0",
+      "sha256": "67bdcffdc0b1b225e5758473f97a5453b9a3770b71e3f3f964f27cdaf747d43f"
+    },
+    "tests/test_drift_retest_breakdown.py": {
+      "since": "v0.41.0",
+      "sha256": "7ef7cfd27fd009fdf001b2c8cdafb0d53486358c6cb401bebf1b250a348ae897"
+    },
+    "tests/test_drift_retest_meter.py": {
+      "since": "v0.38.0",
+      "sha256": "8be57b7f1d35a09a93812c3ec7073ae033c0255514db4ff1a5aaca4f37201054"
+    },
+    "tests/test_drift_retest_outcomes.py": {
+      "since": "v0.40.0",
+      "sha256": "4903dc03225fc3c4b63f750926e77a1fdc4286378e793606af5e1806a3b1886a"
+    },
+    "tests/test_drift_retest_score.py": {
+      "since": "v0.38.0",
+      "sha256": "fb54376c02cd536aeb284b5ce32b3239ee144cd0b4ddde2388966a3959ccfdd5"
+    },
+    "tests/test_drift_retest_sources.py": {
+      "since": "v0.38.0",
+      "sha256": "efe3e2d885bce64f478633b99079734a0e1ec740375a8899ec29716103375333"
+    },
+    "tests/test_drift_scoring.py": {
+      "since": "v0.34.0",
+      "sha256": "44b68af7e2b0992a75969328f9447b6f72dce630bffb7c41948594c7155876d6"
+    },
+    "tests/test_drift_sources.py": {
+      "since": "v0.34.0",
+      "sha256": "817199e86de5d042db2316a9434468cf1e8f56955fc30ff415d4ca43bca9f184"
+    },
+    "tests/test_drift_streams.py": {
+      "since": "v0.32.0",
+      "sha256": "cd04759cba1a9aff255957293e75ed012027af90ce51264ee730d7ffe520132e"
+    },
+    "tests/test_drift_structural.py": {
+      "since": "v0.38.0",
+      "sha256": "720b0f9a30c141ac1869625294d729209c9af1487425b6ff0b144eae50ea3a99"
+    },
+    "tests/test_drift_switch.py": {
+      "since": "v0.33.0",
+      "sha256": "71fb668fd7b03abbcf99fbdb56355cc77d33c55fe3c0545a28bee4f2980edf7e"
+    },
+    "tools/build_estimators.py": {
+      "since": "v0.31.0",
+      "sha256": "d196e4fed11e1503ed7cdcee268b339b85523043873b0a183aafc485812a0f42"
+    }
+  }
+}
