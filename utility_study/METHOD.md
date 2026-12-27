@@ -38,13 +38,13 @@ $$
 
 ## Применение в Python 3.13
 
-[Пакет v0.44.0](https://github.com/AdamCage/gravitational-decision-maps/releases/download/v0.44.0/gdm_estimators-0.44.0-py3-none-any.whl), SHA-256 `6787cadb3e57eb00a5ee713eb994365a621e4e4bb51f9936fe5365faccf7d894`. Содержит также предыдущие пять моделей. Установка в отдельном окружении
+[Пакет v0.45.0](https://github.com/AdamCage/gravitational-decision-maps/releases/download/v0.45.0/gdm_estimators-0.45.0-py3-none-any.whl), SHA-256 `b393b7f319cbe1f31333483131c46d47c610598bec4f5cd71c1a159326b36285`. Содержит также предыдущие пять моделей. Установка в отдельном окружении
 
 ~~~powershell
-python -m pip install https://github.com/AdamCage/gravitational-decision-maps/releases/download/v0.44.0/gdm_estimators-0.44.0-py3-none-any.whl
+python -m pip install https://github.com/AdamCage/gravitational-decision-maps/releases/download/v0.45.0/gdm_estimators-0.45.0-py3-none-any.whl
 ~~~
 
-Синтетическая демонстрация с восемью полезными кадрами на окно. При обучении используется полностью записанная история. В наборе реальных задач калибровки также разделены по группам. В живом потоке функция `request` должна запрашивать ровно оплаченные известные векторы и проверять синхронизацию с отправителем.
+Синтетическая демонстрация с восемью полезными кадрами на окно. При обучении используется полностью записанная история. В наборе реальных задач калибровки также разделены по группам. В живом потоке функция `request` должна запрашивать ровно оплаченные известные векторы и проверять синхронизацию с отправителем. Версия 0.45 проверяет тип и размер обеих матриц NumPy до чтения значений. Ответ неправильного размера вызывает ошибку.
 
 ~~~python
 import numpy as np

@@ -6,7 +6,7 @@ import zipfile
 
 from tools.build_estimators import CONFIG, VERSION, ROOT, OUT
 
-RELEASE = "0.44.0"
+RELEASE = "0.45.0"
 
 
 def build():

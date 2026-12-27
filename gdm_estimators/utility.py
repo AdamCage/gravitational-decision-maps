@@ -140,7 +140,7 @@ class CostAwareRecovery(BaseEstimator):
     """Learn a group-cross-fitted value of information from labelled past windows.
 
     Supply a StructuralChannelSwitch fitted on the current calibration to recover.
-    request(b) must return exactly b new (received, known) pairs as two matrices.
+    request(b) must return two NumPy matrices (received, known) of exactly b rows.
     No callbacks occur when the budget is zero. One action covers the entire block.
     """
     def __init__(self, *, random_state=1035301):
@@ -211,8 +211,11 @@ class CostAwareRecovery(BaseEstimator):
         extra = None
         if b:
             _check(callable(request), "A callback is needed for paid probes")
-            px,pz = _pair(*request(b),d=x.shape[1])
-            _check(len(px) == b,"Wrong number of returned probes")
+            answer = request(b)
+            _check(isinstance(answer,(tuple,list)) and len(answer)==2 and
+                   all(isinstance(a,np.ndarray) and a.shape==(b,x.shape[1]) for a in answer),
+                   "Expected two NumPy matrices with exactly the purchased shape")
+            px,pz = answer
             extra = probe_features(channel,px,pz)
         predicted = self.forecast_actions(f,b,extra)
         mode = MODES[int(predicted.argmax())]

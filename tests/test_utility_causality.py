@@ -8,7 +8,7 @@ from sklearn.exceptions import NotFittedError
 
 from gdm_estimators.structural import StructuralChannelSwitch
 from gdm_estimators.utility import (
-    BUDGETS, CostAwareRecovery, describe, paired_gains, probe_features, select_budget,
+    BUDGETS, CostAwareRecovery, describe, history, paired_gains, probe_features, select_budget,
 )
 
 
@@ -181,9 +181,30 @@ class CausalityTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             model.forecast_actions(describe(c, x), 1)
 
+    def test_archived_features_are_prefix_specific_and_local_to_the_window(self):
+        c, x, px, pz = channel_fixture()
+        c.full_.predict.side_effect = lambda a: a.argmax(1)
+        c.context_.predict.side_effect = lambda a: a.argmin(1)
+        blocks = np.stack((x, -x))
+        observed, known = np.stack((px, -px)), np.stack((pz, -pz))
+        base, paid, pred = history(c, blocks, observed, known)
+        for n_kept, budget in enumerate((1, 2, 4), start=1):
+            modified = observed.copy()
+            modified[0, budget:] += 100.
+            f, p, a = history(c, blocks, modified, known)
+            np.testing.assert_array_equal(f, base)
+            np.testing.assert_array_equal(a, pred)
+            np.testing.assert_array_equal(p[0, :n_kept], paid[0, :n_kept])
+            np.testing.assert_array_equal(p[1], paid[1])
+            self.assertFalse(np.array_equal(p[0, -1], paid[0, -1]))
+
     def test_reject_wrong_probe_prefix_or_invalid_purchase(self):
         c, x, px, pz = channel_fixture()
         model = fixed_forecasts(2)
+        for result in (None, (), (px,pz,px), (px,pz)):
+            with patch("gdm_estimators.utility._pair",side_effect=AssertionError("Unpaid rows")):
+                with self.assertRaises(ValueError):
+                    model.recover(c, x, lambda _:result, price=0.)
         for size in (0, 1, 3, 8):
             callback = Mock(return_value=(px[:size], pz[:size]))
             with self.assertRaises(ValueError):
