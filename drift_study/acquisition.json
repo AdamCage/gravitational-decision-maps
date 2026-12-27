@@ -1,0 +1,1180 @@
+{
+  "registration": "c622c1f7d5547dc6f84a5c8ae739d412ca5c0616",
+  "zip_sha256": "e47df455efeb3d469ec8838efcb1e592ba1a8a36c753f1a7171fe17172366fe7",
+  "bytes": 14227133,
+  "manifest_sha256": "92c4f746afcb17e88dc8a57ffbf5edec46c02cb58d0ee9a7accd78571f79f885",
+  "manifest": {
+    "letters_h2d_0.json": "b4a7a2470f7120fc6d332dc6c2d3d63cc85c65d458fd4a3946a5df7e98475a6a",
+    "food_h2d_0.json": "20e14b29aef4555845b72aa0030ae0d8d8665a0ee9db989aaf25939c3763fdc5",
+    "food_h2d_1.json": "4ee00ea334f58d7b85e634f3deaf1baee2f1d6aadccfa8cfeea25f5295ebba98",
+    "letters_h2d_1.json": "6e65e140043e8e9b6edc878009ba18f23a4ae57111d59d7ee4f86601985eb146",
+    "letters_h2d_2.json": "198628976517d8660d82bc15fcfb0df5338415baa87e460a9d87ca9eb435dcc6",
+    "food_h2d_2.json": "71a78001c02401ecef200d4dff5d850d0c6075026f28a0167e532d718d777b09",
+    "food_h2d_3.json": "643204556e093e3fad2e78c14be81d219abbc53008c75bbc29269bdf4d6f2e3d",
+    "letters_h2d_3.json": "24c994e359d21a2cd06dde0534ba48c53e6f9efba0212c04abd4a9425fa01f7d",
+    "letters_h2d_4.json": "b751b43fba9dffcd06780a35ba0bbdee492bc1b5abad66dc5ce3bc1a4b387b47",
+    "food_h2d_4.json": "b8c80b6024694b8baa279712d4dcb34bf06c4983958eebb90d32f6dc5249d628"
+  },
+  "records": {
+    "food_h2d_0.json": {
+      "source": "food",
+      "rep": 0,
+      "seed": 965111,
+      "direction": "h2d",
+      "cache": "39b787933a4cbec63e2dc7d71bca34c0105674091c4e2ab174eea0199431ac8c",
+      "start_utc": "2026-12-27T16:37:16.575497+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 4080 SUPER",
+        "driver_version": "610.88",
+        "pcie.link.gen.current": "4",
+        "pcie.link.width.current": "16",
+        "clocks.current.sm": "2760",
+        "temperature.gpu": "47",
+        "utilization.gpu": "83",
+        "os": "Windows",
+        "python": "3.13.1"
+      },
+      "cuda_runtime": 13030,
+      "end_utc": "2026-12-27T16:37:31.449385+00:00",
+      "after": {
+        "name": "NVIDIA GeForce RTX 4080 SUPER",
+        "driver_version": "610.88",
+        "pcie.link.gen.current": "4",
+        "pcie.link.width.current": "16",
+        "clocks.current.sm": "2760",
+        "temperature.gpu": "50",
+        "utilization.gpu": "50",
+        "os": "Windows",
+        "python": "3.13.1"
+      },
+      "round_trip": true,
+      "sha256": "81b87d214217151365553c1f1cadbb98b8ba566fa8905d089b98fe5e4c7c48fd",
+      "scales": [
+        {
+          "slope": 5.45848289898872,
+          "offset": 64.45049989270046,
+          "end_slope": 5.44040344076083,
+          "end_offset": 64.0974997659214,
+          "pre_reference_mae": 0.14933432994779036,
+          "post_reference_mae": 0.11777190863140462
+        },
+        {
+          "slope": 0.6652272612138238,
+          "offset": 12.396999962220436,
+          "end_slope": 0.652965925010821,
+          "end_offset": 12.09700004255865,
+          "pre_reference_mae": 8.665371855888882,
+          "post_reference_mae": 7.803779428935137
+        }
+      ],
+      "preamble_order": [
+        1,
+        0
+      ],
+      "scale_kib": [
+        128,
+        16
+      ],
+      "cost": {
+        "calibration": {
+          "frames": 1280,
+          "transfers": 129280,
+          "bytes": 186394869695
+        },
+        "probes": {
+          "frames": 128,
+          "transfers": 12928,
+          "bytes": 10484711373
+        },
+        "payload": {
+          "frames": 512,
+          "transfers": 51712,
+          "bytes": 41938845702
+        },
+        "warmup": {
+          "frames": 0,
+          "transfers": 2048,
+          "bytes": 1678626418
+        },
+        "preamble": {
+          "frames": 0,
+          "transfers": 8192,
+          "bytes": 6643777536
+        },
+        "postamble": {
+          "frames": 0,
+          "transfers": 8192,
+          "bytes": 6643777536
+        },
+        "diagnostic_h2d": {
+          "frames": 0,
+          "transfers": 4,
+          "bytes": 12582912
+        },
+        "all_h2d": {
+          "frames": 1920,
+          "transfers": 212356,
+          "bytes": 253797191172
+        },
+        "diagnostic_d2h": {
+          "frames": 0,
+          "transfers": 4,
+          "bytes": 12582912
+        },
+        "total": {
+          "frames": 1920,
+          "transfers": 212360,
+          "bytes": 253809774084
+        }
+      },
+      "outgoing_sha256": "6b32dde1de58155dc37e3772759b79e4c25c203b2fe5f816bd6007e3bb0dfda5",
+      "received_sha256": "5cf89f9572fcbf3f560464033c4cc6781b3df893371acc7213c81ec01e8519ab",
+      "probe_outgoing_sha256": "b04095d3e305b916eb877089fe9c95d108d594c3a8b079a43e30683458cc4fe1",
+      "probe_received_sha256": "9712a544838d23b940678ecb7972e306cb288b0f9734d05869b44988071ddae6"
+    },
+    "food_h2d_1.json": {
+      "source": "food",
+      "rep": 1,
+      "seed": 965173,
+      "direction": "h2d",
+      "cache": "39b787933a4cbec63e2dc7d71bca34c0105674091c4e2ab174eea0199431ac8c",
+      "start_utc": "2026-12-27T16:37:31.583870+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 4080 SUPER",
+        "driver_version": "610.88",
+        "pcie.link.gen.current": "4",
+        "pcie.link.width.current": "16",
+        "clocks.current.sm": "2760",
+        "temperature.gpu": "50",
+        "utilization.gpu": "50",
+        "os": "Windows",
+        "python": "3.13.1"
+      },
+      "cuda_runtime": 13030,
+      "end_utc": "2026-12-27T16:37:46.529683+00:00",
+      "after": {
+        "name": "NVIDIA GeForce RTX 4080 SUPER",
+        "driver_version": "610.88",
+        "pcie.link.gen.current": "4",
+        "pcie.link.width.current": "16",
+        "clocks.current.sm": "2760",
+        "temperature.gpu": "52",
+        "utilization.gpu": "83",
+        "os": "Windows",
+        "python": "3.13.1"
+      },
+      "round_trip": true,
+      "sha256": "c2d3f058ca3972c7b615b020a5409b702a8d8685956098a2cad2db82b0841d12",
+      "scales": [
+        {
+          "slope": 5.4356875433851135,
+          "offset": 63.991500122938305,
+          "end_slope": 5.459607893003109,
+          "end_offset": 64.52550011454152,
+          "pre_reference_mae": 0.0943172049643482,
+          "post_reference_mae": 0.3195582047584901
+        },
+        {
+          "slope": 0.530744298719748,
+          "offset": 16.590499886660844,
+          "end_slope": 0.6952840914726206,
+          "end_offset": 12.083000015991278,
+          "pre_reference_mae": 12.45352570019173,
+          "post_reference_mae": 12.836769977826814
+        }
+      ],
+      "preamble_order": [
+        0,
+        1
+      ],
+      "scale_kib": [
+        128,
+        16
+      ],
+      "cost": {
+        "calibration": {
+          "frames": 1280,
+          "transfers": 129280,
+          "bytes": 186394869680
+        },
+        "probes": {
+          "frames": 128,
+          "transfers": 12928,
+          "bytes": 10484711409
+        },
+        "payload": {
+          "frames": 512,
+          "transfers": 51712,
+          "bytes": 41938845774
+        },
+        "warmup": {
+          "frames": 0,
+          "transfers": 2048,
+          "bytes": 1656098961
+        },
+        "preamble": {
+          "frames": 0,
+          "transfers": 8192,
+          "bytes": 6643777536
+        },
+        "postamble": {
+          "frames": 0,
+          "transfers": 8192,
+          "bytes": 6643777536
+        },
+        "diagnostic_h2d": {
+          "frames": 0,
+          "transfers": 4,
+          "bytes": 12582912
+        },
+        "all_h2d": {
+          "frames": 1920,
+          "transfers": 212356,
+          "bytes": 253774663808
+        },
+        "diagnostic_d2h": {
+          "frames": 0,
+          "transfers": 4,
+          "bytes": 12582912
+        },
+        "total": {
+          "frames": 1920,
+          "transfers": 212360,
+          "bytes": 253787246720
+        }
+      },
+      "outgoing_sha256": "fd38dfc176148db2385b990461ca66fcb3c861fdd0db039e73b268e777b6e29b",
+      "received_sha256": "d5659509652ba934c3565aa158302dcf8876e82a4b24c6186309fcbfa62587ca",
+      "probe_outgoing_sha256": "d279ddd5fd69ad2e83c9cdf5dcb7fd9a452f132dbc6e5f25447b8d69f47f5b73",
+      "probe_received_sha256": "35fc04d32843988eef0903e72e4fe818e2493c5e008ddb23c8416b3f1870303c"
+    },
+    "food_h2d_2.json": {
+      "source": "food",
+      "rep": 2,
+      "seed": 965239,
+      "direction": "h2d",
+      "cache": "39b787933a4cbec63e2dc7d71bca34c0105674091c4e2ab174eea0199431ac8c",
+      "start_utc": "2026-12-27T16:38:02.114252+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 4080 SUPER",
+        "driver_version": "610.88",
+        "pcie.link.gen.current": "4",
+        "pcie.link.width.current": "16",
+        "clocks.current.sm": "2745",
+        "temperature.gpu": "53",
+        "utilization.gpu": "81",
+        "os": "Windows",
+        "python": "3.13.1"
+      },
+      "cuda_runtime": 13030,
+      "end_utc": "2026-12-27T16:38:20.091489+00:00",
+      "after": {
+        "name": "NVIDIA GeForce RTX 4080 SUPER",
+        "driver_version": "610.88",
+        "pcie.link.gen.current": "4",
+        "pcie.link.width.current": "16",
+        "clocks.current.sm": "2745",
+        "temperature.gpu": "55",
+        "utilization.gpu": "82",
+        "os": "Windows",
+        "python": "3.13.1"
+      },
+      "round_trip": true,
+      "sha256": "ecac66f7f011b746a9f810119257351938026ca3d72895950988ffae5e7790c0",
+      "scales": [
+        {
+          "slope": 5.467585262522336,
+          "offset": 64.7184999252204,
+          "end_slope": 5.439750010158275,
+          "end_offset": 64.01200010441245,
+          "pre_reference_mae": 0.3794992880955268,
+          "post_reference_mae": 0.1973579768881816
+        },
+        {
+          "slope": 0.675982955478751,
+          "offset": 12.582500050484672,
+          "end_slope": 0.6820908990696561,
+          "end_offset": 11.461999965831641,
+          "pre_reference_mae": 8.02629396444459,
+          "post_reference_mae": 5.226972409487787
+        }
+      ],
+      "preamble_order": [
+        1,
+        0
+      ],
+      "scale_kib": [
+        128,
+        16
+      ],
+      "cost": {
+        "calibration": {
+          "frames": 1280,
+          "transfers": 129280,
+          "bytes": 186394869937
+        },
+        "probes": {
+          "frames": 128,
+          "transfers": 12928,
+          "bytes": 10484711432
+        },
+        "payload": {
+          "frames": 512,
+          "transfers": 51712,
+          "bytes": 41938845671
+        },
+        "warmup": {
+          "frames": 0,
+          "transfers": 2048,
+          "bytes": 1671345576
+        },
+        "preamble": {
+          "frames": 0,
+          "transfers": 8192,
+          "bytes": 6643777536
+        },
+        "postamble": {
+          "frames": 0,
+          "transfers": 8192,
+          "bytes": 6643777536
+        },
+        "diagnostic_h2d": {
+          "frames": 0,
+          "transfers": 4,
+          "bytes": 12582912
+        },
+        "all_h2d": {
+          "frames": 1920,
+          "transfers": 212356,
+          "bytes": 253789910600
+        },
+        "diagnostic_d2h": {
+          "frames": 0,
+          "transfers": 4,
+          "bytes": 12582912
+        },
+        "total": {
+          "frames": 1920,
+          "transfers": 212360,
+          "bytes": 253802493512
+        }
+      },
+      "outgoing_sha256": "d598e7971539285259f36b4f1d6fc581f83739a856bad9c2f9be17bddd97ed15",
+      "received_sha256": "7f0a032d23143b704cf22f84659b92ced8088a4168897f89043f0bb48c7fa6e0",
+      "probe_outgoing_sha256": "87cf4d795710b969d05f653cb9e6b76f65e45f379d44aeeda99f01010e0fe2fd",
+      "probe_received_sha256": "774be2b5ee471ca512e84a7bb09fccbe9ca0626c30c64815b5353fadbd525252"
+    },
+    "food_h2d_3.json": {
+      "source": "food",
+      "rep": 3,
+      "seed": 965303,
+      "direction": "h2d",
+      "cache": "39b787933a4cbec63e2dc7d71bca34c0105674091c4e2ab174eea0199431ac8c",
+      "start_utc": "2026-12-27T16:38:20.215861+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 4080 SUPER",
+        "driver_version": "610.88",
+        "pcie.link.gen.current": "4",
+        "pcie.link.width.current": "16",
+        "clocks.current.sm": "2745",
+        "temperature.gpu": "55",
+        "utilization.gpu": "82",
+        "os": "Windows",
+        "python": "3.13.1"
+      },
+      "cuda_runtime": 13030,
+      "end_utc": "2026-12-27T16:38:34.890690+00:00",
+      "after": {
+        "name": "NVIDIA GeForce RTX 4080 SUPER",
+        "driver_version": "610.88",
+        "pcie.link.gen.current": "4",
+        "pcie.link.width.current": "16",
+        "clocks.current.sm": "2745",
+        "temperature.gpu": "55",
+        "utilization.gpu": "43",
+        "os": "Windows",
+        "python": "3.13.1"
+      },
+      "round_trip": true,
+      "sha256": "3488cad2a0b6bc45e6c79224960632dadbb59be2000a4a5ac12fdf16353ba557",
+      "scales": [
+        {
+          "slope": 5.445352284864798,
+          "offset": 64.13899999461137,
+          "end_slope": 5.43903414257908,
+          "end_offset": 64.09100006567314,
+          "pre_reference_mae": 0.10555345488485868,
+          "post_reference_mae": 0.0942733844272011
+        },
+        {
+          "slope": 0.6841022786829855,
+          "offset": 11.717000059434215,
+          "end_slope": 0.6829147772474573,
+          "end_offset": 11.620499994023705,
+          "pre_reference_mae": 5.444186355153298,
+          "post_reference_mae": 5.252899276713201
+        }
+      ],
+      "preamble_order": [
+        0,
+        1
+      ],
+      "scale_kib": [
+        128,
+        16
+      ],
+      "cost": {
+        "calibration": {
+          "frames": 1280,
+          "transfers": 129280,
+          "bytes": 186394869684
+        },
+        "probes": {
+          "frames": 128,
+          "transfers": 12928,
+          "bytes": 10484711458
+        },
+        "payload": {
+          "frames": 512,
+          "transfers": 51712,
+          "bytes": 41938845657
+        },
+        "warmup": {
+          "frames": 0,
+          "transfers": 2048,
+          "bytes": 1646129034
+        },
+        "preamble": {
+          "frames": 0,
+          "transfers": 8192,
+          "bytes": 6643777536
+        },
+        "postamble": {
+          "frames": 0,
+          "transfers": 8192,
+          "bytes": 6643777536
+        },
+        "diagnostic_h2d": {
+          "frames": 0,
+          "transfers": 4,
+          "bytes": 12582912
+        },
+        "all_h2d": {
+          "frames": 1920,
+          "transfers": 212356,
+          "bytes": 253764693817
+        },
+        "diagnostic_d2h": {
+          "frames": 0,
+          "transfers": 4,
+          "bytes": 12582912
+        },
+        "total": {
+          "frames": 1920,
+          "transfers": 212360,
+          "bytes": 253777276729
+        }
+      },
+      "outgoing_sha256": "9cbc2cc3430901af80b91730adfb19faffff43d7adc37a00631f11e2a155e5ee",
+      "received_sha256": "e2148877abac1c2aa884b198d91927c7a7505645711b16313c826b06b32bfe66",
+      "probe_outgoing_sha256": "4ba93a4abb232a8fb4152f38c4e46d81b0c0fcba8bfe1c10d656fbedf6e480cb",
+      "probe_received_sha256": "5255cbd73f3aecb57f96197c1bd63c0937ada16efa9ed67511c19f5565c02721"
+    },
+    "food_h2d_4.json": {
+      "source": "food",
+      "rep": 4,
+      "seed": 965381,
+      "direction": "h2d",
+      "cache": "39b787933a4cbec63e2dc7d71bca34c0105674091c4e2ab174eea0199431ac8c",
+      "start_utc": "2026-12-27T16:38:49.978173+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 4080 SUPER",
+        "driver_version": "610.88",
+        "pcie.link.gen.current": "4",
+        "pcie.link.width.current": "16",
+        "clocks.current.sm": "2745",
+        "temperature.gpu": "53",
+        "utilization.gpu": "82",
+        "os": "Windows",
+        "python": "3.13.1"
+      },
+      "cuda_runtime": 13030,
+      "end_utc": "2026-12-27T16:39:04.646412+00:00",
+      "after": {
+        "name": "NVIDIA GeForce RTX 4080 SUPER",
+        "driver_version": "610.88",
+        "pcie.link.gen.current": "4",
+        "pcie.link.width.current": "16",
+        "clocks.current.sm": "2745",
+        "temperature.gpu": "52",
+        "utilization.gpu": "82",
+        "os": "Windows",
+        "python": "3.13.1"
+      },
+      "round_trip": true,
+      "sha256": "6643c57eed6ccc5aad70fe488c6a44e72ddb66ab9e16a2664aed74def65bb70b",
+      "scales": [
+        {
+          "slope": 5.448784105035224,
+          "offset": 64.29600005503744,
+          "end_slope": 5.4402670813777325,
+          "end_offset": 64.07250004122035,
+          "pre_reference_mae": 0.10410019468139005,
+          "post_reference_mae": 0.10136815466874194
+        },
+        {
+          "slope": 0.6822897982022949,
+          "offset": 11.904500053788075,
+          "end_slope": 0.6836590981203534,
+          "end_offset": 11.822000014944935,
+          "pre_reference_mae": 4.363139368616194,
+          "post_reference_mae": 9.663355157356957
+        }
+      ],
+      "preamble_order": [
+        1,
+        0
+      ],
+      "scale_kib": [
+        128,
+        16
+      ],
+      "cost": {
+        "calibration": {
+          "frames": 1280,
+          "transfers": 129280,
+          "bytes": 186394869942
+        },
+        "probes": {
+          "frames": 128,
+          "transfers": 12928,
+          "bytes": 10484711481
+        },
+        "payload": {
+          "frames": 512,
+          "transfers": 51712,
+          "bytes": 41938845708
+        },
+        "warmup": {
+          "frames": 0,
+          "transfers": 2048,
+          "bytes": 1668419737
+        },
+        "preamble": {
+          "frames": 0,
+          "transfers": 8192,
+          "bytes": 6643777536
+        },
+        "postamble": {
+          "frames": 0,
+          "transfers": 8192,
+          "bytes": 6643777536
+        },
+        "diagnostic_h2d": {
+          "frames": 0,
+          "transfers": 4,
+          "bytes": 12582912
+        },
+        "all_h2d": {
+          "frames": 1920,
+          "transfers": 212356,
+          "bytes": 253786984852
+        },
+        "diagnostic_d2h": {
+          "frames": 0,
+          "transfers": 4,
+          "bytes": 12582912
+        },
+        "total": {
+          "frames": 1920,
+          "transfers": 212360,
+          "bytes": 253799567764
+        }
+      },
+      "outgoing_sha256": "b836f54066bb56a0d295d4b881c3541f30b606ad61f0756829a51458fa4fcdad",
+      "received_sha256": "e4180e0adc68a37fb7598581fa5fd928e4b44cd171ad47e899e98dd4d5e44bdb",
+      "probe_outgoing_sha256": "b8df8747d1ee158c985bb1f533a955eaa860790b49a4bbf36e069ac08624333d",
+      "probe_received_sha256": "39bb7e11b71e1d01155a10b2ccd2f54875d67bd06a009f3006ad83218270af26"
+    },
+    "letters_h2d_0.json": {
+      "source": "letters",
+      "rep": 0,
+      "seed": 965111,
+      "direction": "h2d",
+      "cache": "e8358a4af64ba398c2eff0918364dd845e353d52bdf96638ce657252c7b38dba",
+      "start_utc": "2026-12-27T16:37:08.878909+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 4080 SUPER",
+        "driver_version": "610.88",
+        "pcie.link.gen.current": "4",
+        "pcie.link.width.current": "16",
+        "clocks.current.sm": "210",
+        "temperature.gpu": "43",
+        "utilization.gpu": "11",
+        "os": "Windows",
+        "python": "3.13.1"
+      },
+      "cuda_runtime": 13030,
+      "end_utc": "2026-12-27T16:37:16.477879+00:00",
+      "after": {
+        "name": "NVIDIA GeForce RTX 4080 SUPER",
+        "driver_version": "610.88",
+        "pcie.link.gen.current": "4",
+        "pcie.link.width.current": "16",
+        "clocks.current.sm": "2760",
+        "temperature.gpu": "47",
+        "utilization.gpu": "83",
+        "os": "Windows",
+        "python": "3.13.1"
+      },
+      "round_trip": true,
+      "sha256": "926f24d874571435e19339cd495f5b9712c13fbcfeb7639520b9b73f35e4c3c6",
+      "scales": [
+        {
+          "slope": 5.4506249223116106,
+          "offset": 64.32699982542546,
+          "end_slope": 5.447323920221111,
+          "end_offset": 64.2364998930134,
+          "pre_reference_mae": 0.17645811212096235,
+          "post_reference_mae": 0.11914130184497138
+        },
+        {
+          "slope": 0.6832045516024333,
+          "offset": 11.8389999770443,
+          "end_slope": 0.4757840878565646,
+          "end_offset": 17.255000027944337,
+          "pre_reference_mae": 7.500313074997944,
+          "post_reference_mae": 11.028963946738507
+        }
+      ],
+      "preamble_order": [
+        0,
+        1
+      ],
+      "scale_kib": [
+        128,
+        16
+      ],
+      "cost": {
+        "calibration": {
+          "frames": 1280,
+          "transfers": 60160,
+          "bytes": 86738206727
+        },
+        "probes": {
+          "frames": 128,
+          "transfers": 6016,
+          "bytes": 4879024115
+        },
+        "payload": {
+          "frames": 512,
+          "transfers": 24064,
+          "bytes": 19516096461
+        },
+        "warmup": {
+          "frames": 0,
+          "transfers": 2048,
+          "bytes": 1678626418
+        },
+        "preamble": {
+          "frames": 0,
+          "transfers": 8192,
+          "bytes": 6643777536
+        },
+        "postamble": {
+          "frames": 0,
+          "transfers": 8192,
+          "bytes": 6643777536
+        },
+        "diagnostic_h2d": {
+          "frames": 0,
+          "transfers": 4,
+          "bytes": 12582912
+        },
+        "all_h2d": {
+          "frames": 1920,
+          "transfers": 108676,
+          "bytes": 126112091705
+        },
+        "diagnostic_d2h": {
+          "frames": 0,
+          "transfers": 4,
+          "bytes": 12582912
+        },
+        "total": {
+          "frames": 1920,
+          "transfers": 108680,
+          "bytes": 126124674617
+        }
+      },
+      "outgoing_sha256": "a1625f9672e20e33e85e32a1d59a8f692be5d72ecee59b94afa06d2d0d2fce6a",
+      "received_sha256": "6ece1f884bf2ce2627fc62d626fb685ad8eff847507c28e32a420ecb326ef806",
+      "probe_outgoing_sha256": "2d83831c539a73ea0a59d44ce06dbaf8be2b14f4a4cc1a8a61e30c44c767bcf8",
+      "probe_received_sha256": "4b2adad942eacaa19ac254de24a31e859c76c9f9d2f598095d9c271caff9df58"
+    },
+    "letters_h2d_1.json": {
+      "source": "letters",
+      "rep": 1,
+      "seed": 965173,
+      "direction": "h2d",
+      "cache": "e8358a4af64ba398c2eff0918364dd845e353d52bdf96638ce657252c7b38dba",
+      "start_utc": "2026-12-27T16:37:46.674946+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 4080 SUPER",
+        "driver_version": "610.88",
+        "pcie.link.gen.current": "4",
+        "pcie.link.width.current": "16",
+        "clocks.current.sm": "2760",
+        "temperature.gpu": "52",
+        "utilization.gpu": "83",
+        "os": "Windows",
+        "python": "3.13.1"
+      },
+      "cuda_runtime": 13030,
+      "end_utc": "2026-12-27T16:37:54.309732+00:00",
+      "after": {
+        "name": "NVIDIA GeForce RTX 4080 SUPER",
+        "driver_version": "610.88",
+        "pcie.link.gen.current": "4",
+        "pcie.link.width.current": "16",
+        "clocks.current.sm": "2745",
+        "temperature.gpu": "53",
+        "utilization.gpu": "64",
+        "os": "Windows",
+        "python": "3.13.1"
+      },
+      "round_trip": true,
+      "sha256": "0c2f8f22043ab47dae363f2403527a5d73397457cc82cdbdd94d105b78402f23",
+      "scales": [
+        {
+          "slope": 5.4866760454553365,
+          "offset": 64.96149970917031,
+          "end_slope": 5.4516989164932825,
+          "end_offset": 64.34450036613272,
+          "pre_reference_mae": 0.30905047359819293,
+          "post_reference_mae": 0.2540087057107388
+        },
+        {
+          "slope": 0.5817500036342111,
+          "offset": 15.759000059915708,
+          "end_slope": 0.5531249976642854,
+          "end_offset": 14.52800002880395,
+          "pre_reference_mae": 13.726780821049427,
+          "post_reference_mae": 10.725038339781255
+        }
+      ],
+      "preamble_order": [
+        1,
+        0
+      ],
+      "scale_kib": [
+        128,
+        16
+      ],
+      "cost": {
+        "calibration": {
+          "frames": 1280,
+          "transfers": 60160,
+          "bytes": 86738206718
+        },
+        "probes": {
+          "frames": 128,
+          "transfers": 6016,
+          "bytes": 4879024139
+        },
+        "payload": {
+          "frames": 512,
+          "transfers": 24064,
+          "bytes": 19516096477
+        },
+        "warmup": {
+          "frames": 0,
+          "transfers": 2048,
+          "bytes": 1656098961
+        },
+        "preamble": {
+          "frames": 0,
+          "transfers": 8192,
+          "bytes": 6643777536
+        },
+        "postamble": {
+          "frames": 0,
+          "transfers": 8192,
+          "bytes": 6643777536
+        },
+        "diagnostic_h2d": {
+          "frames": 0,
+          "transfers": 4,
+          "bytes": 12582912
+        },
+        "all_h2d": {
+          "frames": 1920,
+          "transfers": 108676,
+          "bytes": 126089564279
+        },
+        "diagnostic_d2h": {
+          "frames": 0,
+          "transfers": 4,
+          "bytes": 12582912
+        },
+        "total": {
+          "frames": 1920,
+          "transfers": 108680,
+          "bytes": 126102147191
+        }
+      },
+      "outgoing_sha256": "4d7fa1379a2f1d6fc3760833e0c56a9b95c15aab91a59f19497c17d6d5100571",
+      "received_sha256": "ae15de8824e2ee9f39b069f5c25f9ef5cfc9721a69d7d5b4e7d14c1c91556dbf",
+      "probe_outgoing_sha256": "f946fecaed5e8a9ff133ad8e1d5795b5930099052ac639be63eec3886dc50649",
+      "probe_received_sha256": "fc0cd7c66c79e570787dd62f8f545259c227abdbc0f88ea1daa037e66d069b3f"
+    },
+    "letters_h2d_2.json": {
+      "source": "letters",
+      "rep": 2,
+      "seed": 965239,
+      "direction": "h2d",
+      "cache": "e8358a4af64ba398c2eff0918364dd845e353d52bdf96638ce657252c7b38dba",
+      "start_utc": "2026-12-27T16:37:54.397659+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 4080 SUPER",
+        "driver_version": "610.88",
+        "pcie.link.gen.current": "4",
+        "pcie.link.width.current": "16",
+        "clocks.current.sm": "2745",
+        "temperature.gpu": "53",
+        "utilization.gpu": "64",
+        "os": "Windows",
+        "python": "3.13.1"
+      },
+      "cuda_runtime": 13030,
+      "end_utc": "2026-12-27T16:38:02.008383+00:00",
+      "after": {
+        "name": "NVIDIA GeForce RTX 4080 SUPER",
+        "driver_version": "610.88",
+        "pcie.link.gen.current": "4",
+        "pcie.link.width.current": "16",
+        "clocks.current.sm": "2745",
+        "temperature.gpu": "53",
+        "utilization.gpu": "81",
+        "os": "Windows",
+        "python": "3.13.1"
+      },
+      "round_trip": true,
+      "sha256": "ed09c9e459245ae3efef278280696c13a940d197aa88902150ce2530ce69b0f3",
+      "scales": [
+        {
+          "slope": 5.442806856907821,
+          "offset": 64.13400010205807,
+          "end_slope": 5.445585217041134,
+          "end_offset": 64.24449966289104,
+          "pre_reference_mae": 0.12418424251436205,
+          "post_reference_mae": 0.1209375399315041
+        },
+        {
+          "slope": 0.5817500003269579,
+          "offset": 14.93499998468906,
+          "end_slope": 0.4672329602974722,
+          "end_offset": 16.681500041158873,
+          "pre_reference_mae": 12.346958734729391,
+          "post_reference_mae": 10.094320258978172
+        }
+      ],
+      "preamble_order": [
+        0,
+        1
+      ],
+      "scale_kib": [
+        128,
+        16
+      ],
+      "cost": {
+        "calibration": {
+          "frames": 1280,
+          "transfers": 60160,
+          "bytes": 86738206663
+        },
+        "probes": {
+          "frames": 128,
+          "transfers": 6016,
+          "bytes": 4879024135
+        },
+        "payload": {
+          "frames": 512,
+          "transfers": 24064,
+          "bytes": 19516096463
+        },
+        "warmup": {
+          "frames": 0,
+          "transfers": 2048,
+          "bytes": 1671345576
+        },
+        "preamble": {
+          "frames": 0,
+          "transfers": 8192,
+          "bytes": 6643777536
+        },
+        "postamble": {
+          "frames": 0,
+          "transfers": 8192,
+          "bytes": 6643777536
+        },
+        "diagnostic_h2d": {
+          "frames": 0,
+          "transfers": 4,
+          "bytes": 12582912
+        },
+        "all_h2d": {
+          "frames": 1920,
+          "transfers": 108676,
+          "bytes": 126104810821
+        },
+        "diagnostic_d2h": {
+          "frames": 0,
+          "transfers": 4,
+          "bytes": 12582912
+        },
+        "total": {
+          "frames": 1920,
+          "transfers": 108680,
+          "bytes": 126117393733
+        }
+      },
+      "outgoing_sha256": "54d1b59d519811d1ca70adfe39ec6e20d03206a43c5ef6f9717bcce7cd5889d7",
+      "received_sha256": "fd48a08b07dc03f674a927bfa878c284fa70c830e5ffc943328779b0948df943",
+      "probe_outgoing_sha256": "75c34fd1fd25081c795a4c3fa3d5e3e2ae8d1d3ffb1a5bea39dffefb71d7ebf7",
+      "probe_received_sha256": "a4ad8b265a0fa963e71fb993b7c0903126f2b2313ef5095d245e4a1318eafdff"
+    },
+    "letters_h2d_3.json": {
+      "source": "letters",
+      "rep": 3,
+      "seed": 965303,
+      "direction": "h2d",
+      "cache": "e8358a4af64ba398c2eff0918364dd845e353d52bdf96638ce657252c7b38dba",
+      "start_utc": "2026-12-27T16:38:35.023213+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 4080 SUPER",
+        "driver_version": "610.88",
+        "pcie.link.gen.current": "4",
+        "pcie.link.width.current": "16",
+        "clocks.current.sm": "2745",
+        "temperature.gpu": "55",
+        "utilization.gpu": "84",
+        "os": "Windows",
+        "python": "3.13.1"
+      },
+      "cuda_runtime": 13030,
+      "end_utc": "2026-12-27T16:38:42.361849+00:00",
+      "after": {
+        "name": "NVIDIA GeForce RTX 4080 SUPER",
+        "driver_version": "610.88",
+        "pcie.link.gen.current": "4",
+        "pcie.link.width.current": "16",
+        "clocks.current.sm": "2745",
+        "temperature.gpu": "54",
+        "utilization.gpu": "78",
+        "os": "Windows",
+        "python": "3.13.1"
+      },
+      "round_trip": true,
+      "sha256": "89285c7feb32418be04320f3f8a5cd5d067462136966ca3ef874093c95ce5da8",
+      "scales": [
+        {
+          "slope": 5.439204597761008,
+          "offset": 63.96699999459089,
+          "end_slope": 5.43803977085521,
+          "end_offset": 64.07349990331569,
+          "pre_reference_mae": 0.10636976497809866,
+          "post_reference_mae": 0.09621015555960645
+        },
+        {
+          "slope": 0.6820056972752685,
+          "offset": 11.50150001922157,
+          "end_slope": 0.6830340821993147,
+          "end_offset": 11.580999904253991,
+          "pre_reference_mae": 4.208066646054251,
+          "post_reference_mae": 5.101729694853743
+        }
+      ],
+      "preamble_order": [
+        1,
+        0
+      ],
+      "scale_kib": [
+        128,
+        16
+      ],
+      "cost": {
+        "calibration": {
+          "frames": 1280,
+          "transfers": 60160,
+          "bytes": 86738206767
+        },
+        "probes": {
+          "frames": 128,
+          "transfers": 6016,
+          "bytes": 4879024091
+        },
+        "payload": {
+          "frames": 512,
+          "transfers": 24064,
+          "bytes": 19516096528
+        },
+        "warmup": {
+          "frames": 0,
+          "transfers": 2048,
+          "bytes": 1646129034
+        },
+        "preamble": {
+          "frames": 0,
+          "transfers": 8192,
+          "bytes": 6643777536
+        },
+        "postamble": {
+          "frames": 0,
+          "transfers": 8192,
+          "bytes": 6643777536
+        },
+        "diagnostic_h2d": {
+          "frames": 0,
+          "transfers": 4,
+          "bytes": 12582912
+        },
+        "all_h2d": {
+          "frames": 1920,
+          "transfers": 108676,
+          "bytes": 126079594404
+        },
+        "diagnostic_d2h": {
+          "frames": 0,
+          "transfers": 4,
+          "bytes": 12582912
+        },
+        "total": {
+          "frames": 1920,
+          "transfers": 108680,
+          "bytes": 126092177316
+        }
+      },
+      "outgoing_sha256": "fddbe7e4c7eaaa6cbd7fd510a58172e2710a402120c0db43b0ed8dd13d3207aa",
+      "received_sha256": "f5ab7731051ce743ae70e32d550e8ce814f8103835c2e49f401798f46f2e97d4",
+      "probe_outgoing_sha256": "d27dac8cef99ef82e2a72c372d96d901a3cbb8ccd2a5d140f2d079c3ea4d5941",
+      "probe_received_sha256": "a516044cf52e5beb5872b3db438737ce0626b0a0cf530e8237f58a9d3529121d"
+    },
+    "letters_h2d_4.json": {
+      "source": "letters",
+      "rep": 4,
+      "seed": 965381,
+      "direction": "h2d",
+      "cache": "e8358a4af64ba398c2eff0918364dd845e353d52bdf96638ce657252c7b38dba",
+      "start_utc": "2026-12-27T16:38:42.442621+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 4080 SUPER",
+        "driver_version": "610.88",
+        "pcie.link.gen.current": "4",
+        "pcie.link.width.current": "16",
+        "clocks.current.sm": "2745",
+        "temperature.gpu": "54",
+        "utilization.gpu": "36",
+        "os": "Windows",
+        "python": "3.13.1"
+      },
+      "cuda_runtime": 13030,
+      "end_utc": "2026-12-27T16:38:49.889651+00:00",
+      "after": {
+        "name": "NVIDIA GeForce RTX 4080 SUPER",
+        "driver_version": "610.88",
+        "pcie.link.gen.current": "4",
+        "pcie.link.width.current": "16",
+        "clocks.current.sm": "2745",
+        "temperature.gpu": "53",
+        "utilization.gpu": "57",
+        "os": "Windows",
+        "python": "3.13.1"
+      },
+      "round_trip": true,
+      "sha256": "83c71f9530bf4032114204333630fd4c4a7a9fe9a13699c895301b6d46584a7d",
+      "scales": [
+        {
+          "slope": 5.441159080047246,
+          "offset": 64.05699998140337,
+          "end_slope": 5.454880678206049,
+          "end_offset": 64.41949988948183,
+          "pre_reference_mae": 0.09874190554234352,
+          "post_reference_mae": 0.15970059390013439
+        },
+        {
+          "slope": 0.6822500137621487,
+          "offset": 11.449000048742166,
+          "end_slope": 0.6849488809993173,
+          "end_offset": 11.99650009220932,
+          "pre_reference_mae": 3.96098919821834,
+          "post_reference_mae": 6.831396041186778
+        }
+      ],
+      "preamble_order": [
+        0,
+        1
+      ],
+      "scale_kib": [
+        128,
+        16
+      ],
+      "cost": {
+        "calibration": {
+          "frames": 1280,
+          "transfers": 60160,
+          "bytes": 86738206632
+        },
+        "probes": {
+          "frames": 128,
+          "transfers": 6016,
+          "bytes": 4879024114
+        },
+        "payload": {
+          "frames": 512,
+          "transfers": 24064,
+          "bytes": 19516096541
+        },
+        "warmup": {
+          "frames": 0,
+          "transfers": 2048,
+          "bytes": 1668419737
+        },
+        "preamble": {
+          "frames": 0,
+          "transfers": 8192,
+          "bytes": 6643777536
+        },
+        "postamble": {
+          "frames": 0,
+          "transfers": 8192,
+          "bytes": 6643777536
+        },
+        "diagnostic_h2d": {
+          "frames": 0,
+          "transfers": 4,
+          "bytes": 12582912
+        },
+        "all_h2d": {
+          "frames": 1920,
+          "transfers": 108676,
+          "bytes": 126101885008
+        },
+        "diagnostic_d2h": {
+          "frames": 0,
+          "transfers": 4,
+          "bytes": 12582912
+        },
+        "total": {
+          "frames": 1920,
+          "transfers": 108680,
+          "bytes": 126114467920
+        }
+      },
+      "outgoing_sha256": "c208009553df830959a2662becfb446464ab0da6af63691161ec14e2d33779b2",
+      "received_sha256": "0dd4f32890d1075df5edbdc69349763d88aaa73bc90c86f98c0d4ee98524a33b",
+      "probe_outgoing_sha256": "4298a14c8f4172c7602f3039655204ffd2c07015fd14185eb0bed80b619fbc4b",
+      "probe_received_sha256": "d6dce1ea0e4f9c6ec11d654831b8f93b004aa9d88a3b7e4f666fd4338dcb13d8"
+    }
+  }
+}
