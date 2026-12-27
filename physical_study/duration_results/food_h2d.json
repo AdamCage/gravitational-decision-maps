@@ -1,0 +1,2484 @@
+{
+  "accuracy": {
+    "offset": 0.530859375,
+    "direct": 0.526953125,
+    "residual": 0.502734375,
+    "distill": 0.4416015625,
+    "mlp": 0.561328125,
+    "krr": 0.6388671875,
+    "nystrom": 0.62265625,
+    "attention": 0.4841796875,
+    "profile": 0.6658203125,
+    "one_axis": 0.628125,
+    "mahalanobis": 0.6330078125,
+    "clip": 0.6,
+    "student": 0.527734375,
+    "mix": 0.69765625,
+    "range_reject": 0.5775390625,
+    "clean": 0.8142578125,
+    "raw": 0.5306640625,
+    "selected": 0.69765625,
+    "quant": 0.8142578125,
+    "clean_profile": 0.8142578125
+  },
+  "contrasts": {
+    "offset": {
+      "delta_pp": 13.49609375,
+      "ci95_pp": [
+        12.1875,
+        14.824707031249993
+      ],
+      "paired2_ci95_pp": [
+        12.03125,
+        14.98046875
+      ],
+      "by_replicate_pp": [
+        15.91796875,
+        13.76953125,
+        18.45703125,
+        10.546875,
+        8.7890625
+      ],
+      "wins": 1181,
+      "losses": 490,
+      "changed": 2126,
+      "wrong_to_wrong": 455
+    },
+    "direct": {
+      "delta_pp": 13.88671875,
+      "ci95_pp": [
+        12.40234375,
+        15.352050781249993
+      ],
+      "paired2_ci95_pp": [
+        12.2265625,
+        15.5078125
+      ],
+      "by_replicate_pp": [
+        18.9453125,
+        12.5,
+        23.14453125,
+        4.6875,
+        10.15625
+      ],
+      "wins": 1285,
+      "losses": 574,
+      "changed": 2450,
+      "wrong_to_wrong": 591
+    },
+    "residual": {
+      "delta_pp": 16.30859375,
+      "ci95_pp": [
+        14.76513671875,
+        17.890625
+      ],
+      "paired2_ci95_pp": [
+        14.66796875,
+        17.930175781249993
+      ],
+      "by_replicate_pp": [
+        22.265625,
+        13.18359375,
+        23.828125,
+        6.34765625,
+        15.91796875
+      ],
+      "wins": 1385,
+      "losses": 550,
+      "changed": 2465,
+      "wrong_to_wrong": 530
+    },
+    "distill": {
+      "delta_pp": 22.421875,
+      "ci95_pp": [
+        20.78125,
+        24.04296875
+      ],
+      "paired2_ci95_pp": [
+        20.68359375,
+        24.1796875
+      ],
+      "by_replicate_pp": [
+        31.4453125,
+        19.23828125,
+        27.63671875,
+        15.13671875,
+        18.65234375
+      ],
+      "wins": 1609,
+      "losses": 461,
+      "changed": 2806,
+      "wrong_to_wrong": 736
+    },
+    "mlp": {
+      "delta_pp": 10.44921875,
+      "ci95_pp": [
+        8.90625,
+        12.03125
+      ],
+      "paired2_ci95_pp": [
+        8.75,
+        12.16796875
+      ],
+      "by_replicate_pp": [
+        15.13671875,
+        10.05859375,
+        19.140625,
+        5.76171875,
+        2.1484375
+      ],
+      "wins": 1103,
+      "losses": 568,
+      "changed": 2139,
+      "wrong_to_wrong": 468
+    },
+    "krr": {
+      "delta_pp": 2.6953125,
+      "ci95_pp": [
+        1.30859375,
+        4.1015625
+      ],
+      "paired2_ci95_pp": [
+        1.0546875,
+        4.35546875
+      ],
+      "by_replicate_pp": [
+        7.51953125,
+        4.8828125,
+        6.54296875,
+        -1.07421875,
+        -4.39453125
+      ],
+      "wins": 740,
+      "losses": 602,
+      "changed": 1837,
+      "wrong_to_wrong": 495
+    },
+    "nystrom": {
+      "delta_pp": 4.31640625,
+      "ci95_pp": [
+        2.87109375,
+        5.8203125
+      ],
+      "paired2_ci95_pp": [
+        2.63671875,
+        5.99609375
+      ],
+      "by_replicate_pp": [
+        8.0078125,
+        5.17578125,
+        8.984375,
+        0.87890625,
+        -1.46484375
+      ],
+      "wins": 810,
+      "losses": 589,
+      "changed": 1895,
+      "wrong_to_wrong": 496
+    },
+    "attention": {
+      "delta_pp": 18.1640625,
+      "ci95_pp": [
+        16.58203125,
+        19.78515625
+      ],
+      "paired2_ci95_pp": [
+        16.40625,
+        19.921875
+      ],
+      "by_replicate_pp": [
+        23.14453125,
+        15.91796875,
+        22.94921875,
+        10.9375,
+        17.87109375
+      ],
+      "wins": 1415,
+      "losses": 485,
+      "changed": 2355,
+      "wrong_to_wrong": 455
+    },
+    "one_axis": {
+      "delta_pp": 3.76953125,
+      "ci95_pp": [
+        2.65625,
+        4.921875
+      ],
+      "paired2_ci95_pp": [
+        2.578125,
+        5.078125
+      ],
+      "by_replicate_pp": [
+        1.171875,
+        5.37109375,
+        -0.09765625,
+        2.9296875,
+        9.47265625
+      ],
+      "wins": 493,
+      "losses": 300,
+      "changed": 1023,
+      "wrong_to_wrong": 230
+    },
+    "mahalanobis": {
+      "delta_pp": 3.28125,
+      "ci95_pp": [
+        2.109375,
+        4.4921875
+      ],
+      "paired2_ci95_pp": [
+        2.08984375,
+        4.4921875
+      ],
+      "by_replicate_pp": [
+        2.63671875,
+        4.78515625,
+        1.85546875,
+        2.34375,
+        4.78515625
+      ],
+      "wins": 591,
+      "losses": 423,
+      "changed": 1123,
+      "wrong_to_wrong": 109
+    },
+    "clip": {
+      "delta_pp": 6.58203125,
+      "ci95_pp": [
+        5.25390625,
+        7.91015625
+      ],
+      "paired2_ci95_pp": [
+        5.1171875,
+        8.0859375
+      ],
+      "by_replicate_pp": [
+        9.1796875,
+        8.984375,
+        8.984375,
+        5.078125,
+        0.68359375
+      ],
+      "wins": 854,
+      "losses": 517,
+      "changed": 1764,
+      "wrong_to_wrong": 393
+    },
+    "student": {
+      "delta_pp": 13.80859375,
+      "ci95_pp": [
+        12.36328125,
+        15.3125
+      ],
+      "paired2_ci95_pp": [
+        12.28515625,
+        15.390625
+      ],
+      "by_replicate_pp": [
+        14.16015625,
+        12.98828125,
+        11.62109375,
+        12.20703125,
+        18.06640625
+      ],
+      "wins": 991,
+      "losses": 284,
+      "changed": 1490,
+      "wrong_to_wrong": 215
+    },
+    "mix": {
+      "delta_pp": -3.18359375,
+      "ci95_pp": [
+        -4.3359375,
+        -2.01171875
+      ],
+      "paired2_ci95_pp": [
+        -4.25830078125,
+        -2.109375
+      ],
+      "by_replicate_pp": [
+        -1.953125,
+        -1.953125,
+        -0.48828125,
+        -3.22265625,
+        -8.30078125
+      ],
+      "wins": 355,
+      "losses": 518,
+      "changed": 1107,
+      "wrong_to_wrong": 234
+    },
+    "range_reject": {
+      "delta_pp": 8.828125,
+      "ci95_pp": [
+        7.48046875,
+        10.1953125
+      ],
+      "paired2_ci95_pp": [
+        7.36328125,
+        10.3125
+      ],
+      "by_replicate_pp": [
+        12.40234375,
+        10.15625,
+        10.83984375,
+        7.03125,
+        3.7109375
+      ],
+      "wins": 960,
+      "losses": 508,
+      "changed": 1860,
+      "wrong_to_wrong": 392
+    },
+    "clean": {
+      "delta_pp": -14.84375,
+      "ci95_pp": [
+        -15.859375,
+        -13.828125
+      ],
+      "paired2_ci95_pp": [
+        -15.9765625,
+        -13.75
+      ],
+      "by_replicate_pp": [
+        -12.40234375,
+        -13.28125,
+        -11.328125,
+        -16.11328125,
+        -21.09375
+      ],
+      "wins": 48,
+      "losses": 808,
+      "changed": 1042,
+      "wrong_to_wrong": 186
+    },
+    "raw": {
+      "delta_pp": 13.515625,
+      "ci95_pp": [
+        12.2265625,
+        14.824707031249993
+      ],
+      "paired2_ci95_pp": [
+        12.05078125,
+        14.9609375
+      ],
+      "by_replicate_pp": [
+        15.91796875,
+        14.2578125,
+        18.26171875,
+        10.44921875,
+        8.69140625
+      ],
+      "wins": 1161,
+      "losses": 469,
+      "changed": 2061,
+      "wrong_to_wrong": 431
+    },
+    "selected": {
+      "delta_pp": -3.18359375,
+      "ci95_pp": [
+        -4.3359375,
+        -2.01171875
+      ],
+      "paired2_ci95_pp": [
+        -4.25830078125,
+        -2.109375
+      ],
+      "by_replicate_pp": [
+        -1.953125,
+        -1.953125,
+        -0.48828125,
+        -3.22265625,
+        -8.30078125
+      ],
+      "wins": 355,
+      "losses": 518,
+      "changed": 1107,
+      "wrong_to_wrong": 234
+    },
+    "quant": {
+      "delta_pp": -14.84375,
+      "ci95_pp": [
+        -15.859375,
+        -13.828125
+      ],
+      "paired2_ci95_pp": [
+        -15.9765625,
+        -13.75
+      ],
+      "by_replicate_pp": [
+        -12.40234375,
+        -13.28125,
+        -11.328125,
+        -16.11328125,
+        -21.09375
+      ],
+      "wins": 48,
+      "losses": 808,
+      "changed": 1042,
+      "wrong_to_wrong": 186
+    },
+    "clean_profile": {
+      "delta_pp": -14.84375,
+      "ci95_pp": [
+        -15.859375,
+        -13.828125
+      ],
+      "paired2_ci95_pp": [
+        -15.9765625,
+        -13.75
+      ],
+      "by_replicate_pp": [
+        -12.40234375,
+        -13.28125,
+        -11.328125,
+        -16.11328125,
+        -21.09375
+      ],
+      "wins": 48,
+      "losses": 808,
+      "changed": 1042,
+      "wrong_to_wrong": 186
+    }
+  },
+  "design": {
+    "rows": 5120,
+    "replicates": 5,
+    "replicate_ids": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "blocks_per_replicate": 32,
+    "rows_per_block": 32,
+    "resamples": 10000,
+    "seed": 622111
+  },
+  "runs": [
+    {
+      "outgoing_sha256": "3f56873c65af62bc956d407504890110cfe6ff9dedbf924d8e889b0d99964c8f",
+      "received_sha256": "85bbfaf49ee12c95d3363a58ac217db234d3e96f209e00ff93f6e159478aabb7",
+      "selected": "mix",
+      "profiles": 101,
+      "methods": {
+        "identity": {
+          "bytes": 0,
+          "config": {},
+          "hits": 157
+        },
+        "offset": {
+          "bytes": 808,
+          "config": {},
+          "hits": 153
+        },
+        "direct": {
+          "bytes": 82416,
+          "config": {
+            "penalty": 10.0
+          },
+          "hits": 121
+        },
+        "residual": {
+          "bytes": 82416,
+          "config": {
+            "penalty": 10.0
+          },
+          "hits": 124
+        },
+        "distill": {
+          "bytes": 82416,
+          "config": {
+            "penalty": 0.1
+          },
+          "hits": 88
+        },
+        "mlp": {
+          "bytes": 156712,
+          "config": {
+            "penalty": 1.0,
+            "iterations": 150,
+            "converged": false
+          },
+          "hits": 152
+        },
+        "krr": {
+          "bytes": 1654792,
+          "config": {
+            "gamma": 0.25,
+            "decay": 1.0,
+            "residual": false
+          },
+          "hits": 180
+        },
+        "nystrom": {
+          "bytes": 827400,
+          "config": {
+            "count": 512,
+            "gamma": 0.25,
+            "decay": 1.0,
+            "residual": false
+          },
+          "hits": 175
+        },
+        "attention": {
+          "bytes": 1654792,
+          "config": {
+            "gamma": 15.0
+          },
+          "hits": 126
+        },
+        "profile": {
+          "bytes": 82424,
+          "config": {
+            "profiles": 101,
+            "cutoff": 0.025
+          },
+          "hits": 205
+        },
+        "one_axis": {
+          "bytes": 82424,
+          "config": {},
+          "hits": 194
+        },
+        "mahalanobis": {
+          "bytes": 164840,
+          "config": {
+            "shrink": 0.001
+          },
+          "hits": 187
+        },
+        "clip": {
+          "bytes": 8,
+          "config": {
+            "radius": 4.0
+          },
+          "hits": 177
+        },
+        "student": {
+          "bytes": 81616,
+          "config": {
+            "scale": 1.0
+          },
+          "hits": 170
+        },
+        "mix": {
+          "bytes": 992248,
+          "config": {
+            "left": "nystrom",
+            "right": "mahalanobis",
+            "weight": 0.75
+          },
+          "hits": 197
+        },
+        "range_reject": {
+          "bytes": 8,
+          "config": {
+            "bound": 10.0
+          },
+          "hits": 171
+        }
+      },
+      "diagnostics": {
+        "rows": 1024,
+        "classes": 101,
+        "received": {
+          "mae": 0.13869843196039058,
+          "rmse": 3.090787121143521,
+          "sum_gate_rate": 0.984375,
+          "peak_rows": 776,
+          "peak_rate": 0.7578125,
+          "peaks_total": 3436,
+          "peak_count_histogram": [
+            248,
+            194,
+            108,
+            80,
+            92,
+            92,
+            47,
+            48,
+            24,
+            18,
+            17,
+            11,
+            5,
+            12,
+            8,
+            6,
+            4,
+            3,
+            1,
+            0,
+            0,
+            2,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_error_rows": 0,
+          "mean_abs_common_cosine": 0.24039662821620078,
+          "mean_peak_energy_fraction": 0.5499453395183868,
+          "clean_agreement": 0.6357421875
+        },
+        "corrected": {
+          "mae": 0.14325754528980736,
+          "rmse": 0.9934502860297363,
+          "sum_gate_rate": 0.0,
+          "peak_rows": 963,
+          "peak_rate": 0.9404296875,
+          "peaks_total": 7357,
+          "peak_count_histogram": [
+            61,
+            219,
+            101,
+            86,
+            62,
+            55,
+            46,
+            37,
+            38,
+            35,
+            26,
+            21,
+            23,
+            25,
+            23,
+            27,
+            17,
+            14,
+            10,
+            8,
+            12,
+            8,
+            11,
+            7,
+            5,
+            6,
+            8,
+            4,
+            3,
+            3,
+            5,
+            6,
+            4,
+            0,
+            0,
+            3,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_error_rows": 0,
+          "mean_abs_common_cosine": 0.00022642898393107158,
+          "mean_peak_energy_fraction": 0.6503299590625358,
+          "clean_agreement": 0.83203125
+        }
+      },
+      "scale": {
+        "slope": 5.453369291816755,
+        "offset": 64.31150028947742,
+        "end_slope": 5.452210230445914,
+        "end_offset": 64.29650005884469,
+        "post_reference_mae": 0.30419673603648145,
+        "pre_reference_mae": 0.11523254673320812,
+        "ideal_max_error": 3.8146932156424285e-06,
+        "payload_bytes": 335510765447,
+        "batch_wall_seconds": 15.5588762
+      },
+      "record": {
+        "source": "food",
+        "seed": 625241,
+        "direction": "h2d",
+        "start_utc": "2026-12-27T11:28:57.397617+00:00",
+        "before": {
+          "name": "NVIDIA GeForce RTX 4080 SUPER",
+          "driver_version": "610.88",
+          "pcie.link.gen.current": "4",
+          "pcie.link.width.current": "16",
+          "clocks.current.sm": "2745",
+          "temperature.gpu": "52",
+          "utilization.gpu": "2",
+          "os": "Windows",
+          "python": "3.13.1"
+        },
+        "cuda_runtime": 13030,
+        "cache": "39b787933a4cbec63e2dc7d71bca34c0105674091c4e2ab174eea0199431ac8c",
+        "end_utc": "2026-12-27T11:29:18.819082+00:00",
+        "after": {
+          "name": "NVIDIA GeForce RTX 4080 SUPER",
+          "driver_version": "610.88",
+          "pcie.link.gen.current": "4",
+          "pcie.link.width.current": "16",
+          "clocks.current.sm": "2745",
+          "temperature.gpu": "51",
+          "utilization.gpu": "66",
+          "os": "Windows",
+          "python": "3.13.1"
+        },
+        "round_trip": true,
+        "sha256": "c49bafa44f509e14945b8393cf04d78c8df4d44e1926e182b9e299a7633c61a0"
+      }
+    },
+    {
+      "outgoing_sha256": "7840a37d856b6a57ea036fd424f3f2c3191e78450cb4c77dd65147b4f24cb3a3",
+      "received_sha256": "dc7d85f19c003af5d78edcf47e255f50b93b55809718a012099157ea275723b3",
+      "selected": "mix",
+      "profiles": 101,
+      "methods": {
+        "identity": {
+          "bytes": 0,
+          "config": {},
+          "hits": 155
+        },
+        "offset": {
+          "bytes": 808,
+          "config": {},
+          "hits": 154
+        },
+        "direct": {
+          "bytes": 82416,
+          "config": {
+            "penalty": 1.0
+          },
+          "hits": 149
+        },
+        "residual": {
+          "bytes": 82416,
+          "config": {
+            "penalty": 0.1
+          },
+          "hits": 148
+        },
+        "distill": {
+          "bytes": 82416,
+          "config": {
+            "penalty": 0.01
+          },
+          "hits": 124
+        },
+        "mlp": {
+          "bytes": 156712,
+          "config": {
+            "penalty": 0.01,
+            "iterations": 150,
+            "converged": false
+          },
+          "hits": 158
+        },
+        "krr": {
+          "bytes": 1654792,
+          "config": {
+            "gamma": 1.0,
+            "decay": 0.001,
+            "residual": false
+          },
+          "hits": 176
+        },
+        "nystrom": {
+          "bytes": 827400,
+          "config": {
+            "count": 512,
+            "gamma": 1.0,
+            "decay": 0.001,
+            "residual": false
+          },
+          "hits": 173
+        },
+        "attention": {
+          "bytes": 1654792,
+          "config": {
+            "gamma": 5.0
+          },
+          "hits": 144
+        },
+        "profile": {
+          "bytes": 82424,
+          "config": {
+            "profiles": 101,
+            "cutoff": 0.025
+          },
+          "hits": 206
+        },
+        "one_axis": {
+          "bytes": 82424,
+          "config": {},
+          "hits": 191
+        },
+        "mahalanobis": {
+          "bytes": 164840,
+          "config": {
+            "shrink": 0.01
+          },
+          "hits": 182
+        },
+        "clip": {
+          "bytes": 8,
+          "config": {
+            "radius": 4.0
+          },
+          "hits": 183
+        },
+        "student": {
+          "bytes": 81616,
+          "config": {
+            "scale": 1.0
+          },
+          "hits": 161
+        },
+        "mix": {
+          "bytes": 992248,
+          "config": {
+            "left": "nystrom",
+            "right": "mahalanobis",
+            "weight": 0.75
+          },
+          "hits": 194
+        },
+        "range_reject": {
+          "bytes": 8,
+          "config": {
+            "bound": 10.0
+          },
+          "hits": 171
+        }
+      },
+      "diagnostics": {
+        "rows": 1024,
+        "classes": 101,
+        "received": {
+          "mae": 0.23104253904695327,
+          "rmse": 8.088169228382698,
+          "sum_gate_rate": 0.9990234375,
+          "peak_rows": 766,
+          "peak_rate": 0.748046875,
+          "peaks_total": 3322,
+          "peak_count_histogram": [
+            258,
+            226,
+            93,
+            80,
+            87,
+            82,
+            48,
+            29,
+            31,
+            15,
+            16,
+            15,
+            11,
+            10,
+            1,
+            3,
+            3,
+            3,
+            2,
+            1,
+            4,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_error_rows": 0,
+          "mean_abs_common_cosine": 0.3113749096081835,
+          "mean_peak_energy_fraction": 0.5483469254151814,
+          "clean_agreement": 0.6328125
+        },
+        "corrected": {
+          "mae": 0.20321431150518862,
+          "rmse": 2.699909341273317,
+          "sum_gate_rate": 0.0,
+          "peak_rows": 1013,
+          "peak_rate": 0.9892578125,
+          "peaks_total": 8910,
+          "peak_count_histogram": [
+            11,
+            236,
+            98,
+            58,
+            50,
+            31,
+            45,
+            41,
+            44,
+            44,
+            45,
+            33,
+            34,
+            21,
+            29,
+            28,
+            22,
+            15,
+            15,
+            14,
+            13,
+            1,
+            10,
+            3,
+            6,
+            9,
+            7,
+            9,
+            3,
+            6,
+            1,
+            4,
+            6,
+            5,
+            2,
+            7,
+            4,
+            2,
+            2,
+            0,
+            1,
+            2,
+            3,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_error_rows": 0,
+          "mean_abs_common_cosine": 1.2474302455025356e-05,
+          "mean_peak_energy_fraction": 0.6766946654587145,
+          "clean_agreement": 0.802734375
+        }
+      },
+      "scale": {
+        "slope": 5.453358014082452,
+        "offset": 64.25650021992624,
+        "end_slope": 5.456488627797544,
+        "end_offset": 64.36999997822568,
+        "post_reference_mae": 0.7071470555334602,
+        "pre_reference_mae": 0.1906605526601634,
+        "ideal_max_error": 3.8146783775117044e-06,
+        "payload_bytes": 335510765369,
+        "batch_wall_seconds": 15.6171173
+      },
+      "record": {
+        "source": "food",
+        "seed": 625277,
+        "direction": "h2d",
+        "start_utc": "2026-12-27T11:29:18.887750+00:00",
+        "before": {
+          "name": "NVIDIA GeForce RTX 4080 SUPER",
+          "driver_version": "610.88",
+          "pcie.link.gen.current": "4",
+          "pcie.link.width.current": "16",
+          "clocks.current.sm": "2745",
+          "temperature.gpu": "50",
+          "utilization.gpu": "2",
+          "os": "Windows",
+          "python": "3.13.1"
+        },
+        "cuda_runtime": 13030,
+        "cache": "39b787933a4cbec63e2dc7d71bca34c0105674091c4e2ab174eea0199431ac8c",
+        "end_utc": "2026-12-27T11:29:40.729593+00:00",
+        "after": {
+          "name": "NVIDIA GeForce RTX 4080 SUPER",
+          "driver_version": "610.88",
+          "pcie.link.gen.current": "4",
+          "pcie.link.width.current": "16",
+          "clocks.current.sm": "2745",
+          "temperature.gpu": "49",
+          "utilization.gpu": "60",
+          "os": "Windows",
+          "python": "3.13.1"
+        },
+        "round_trip": true,
+        "sha256": "08b52bc3d928986841ec01fdbb0f52feba479ba83884102f0662ded2ce240618"
+      }
+    },
+    {
+      "outgoing_sha256": "8d4130d018e618250198ad1eec1da795670efd973147e68015f43362c8a781dc",
+      "received_sha256": "5341e3e186a50d121d45b2d779b200353a4f6c7692eab2b558ae919dc10d55a9",
+      "selected": "mix",
+      "profiles": 101,
+      "methods": {
+        "identity": {
+          "bytes": 0,
+          "config": {},
+          "hits": 160
+        },
+        "offset": {
+          "bytes": 808,
+          "config": {},
+          "hits": 154
+        },
+        "direct": {
+          "bytes": 82416,
+          "config": {
+            "penalty": 10.0
+          },
+          "hits": 127
+        },
+        "residual": {
+          "bytes": 82416,
+          "config": {
+            "penalty": 0.1
+          },
+          "hits": 124
+        },
+        "distill": {
+          "bytes": 82416,
+          "config": {
+            "penalty": 1.0
+          },
+          "hits": 112
+        },
+        "mlp": {
+          "bytes": 156712,
+          "config": {
+            "penalty": 0.01,
+            "iterations": 150,
+            "converged": false
+          },
+          "hits": 146
+        },
+        "krr": {
+          "bytes": 1654792,
+          "config": {
+            "gamma": 0.25,
+            "decay": 0.03,
+            "residual": false
+          },
+          "hits": 185
+        },
+        "nystrom": {
+          "bytes": 827400,
+          "config": {
+            "count": 512,
+            "gamma": 0.25,
+            "decay": 0.001,
+            "residual": false
+          },
+          "hits": 183
+        },
+        "attention": {
+          "bytes": 1654792,
+          "config": {
+            "gamma": 15.0
+          },
+          "hits": 137
+        },
+        "profile": {
+          "bytes": 82424,
+          "config": {
+            "profiles": 101,
+            "cutoff": 0.025
+          },
+          "hits": 193
+        },
+        "one_axis": {
+          "bytes": 82424,
+          "config": {},
+          "hits": 197
+        },
+        "mahalanobis": {
+          "bytes": 164840,
+          "config": {
+            "shrink": 0.01
+          },
+          "hits": 200
+        },
+        "clip": {
+          "bytes": 8,
+          "config": {
+            "radius": 4.0
+          },
+          "hits": 182
+        },
+        "student": {
+          "bytes": 81616,
+          "config": {
+            "scale": 1.0
+          },
+          "hits": 162
+        },
+        "mix": {
+          "bytes": 992248,
+          "config": {
+            "left": "nystrom",
+            "right": "mahalanobis",
+            "weight": 0.5
+          },
+          "hits": 207
+        },
+        "range_reject": {
+          "bytes": 8,
+          "config": {
+            "bound": 10.0
+          },
+          "hits": 166
+        }
+      },
+      "diagnostics": {
+        "rows": 1024,
+        "classes": 101,
+        "received": {
+          "mae": 0.20030688430636465,
+          "rmse": 5.625793900283001,
+          "sum_gate_rate": 0.984375,
+          "peak_rows": 761,
+          "peak_rate": 0.7431640625,
+          "peaks_total": 3049,
+          "peak_count_histogram": [
+            263,
+            209,
+            115,
+            96,
+            111,
+            65,
+            47,
+            30,
+            23,
+            12,
+            11,
+            7,
+            8,
+            1,
+            6,
+            4,
+            2,
+            1,
+            1,
+            2,
+            2,
+            4,
+            1,
+            0,
+            1,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_error_rows": 0,
+          "mean_abs_common_cosine": 0.20137444790379003,
+          "mean_peak_energy_fraction": 0.5592355196845826,
+          "clean_agreement": 0.6044921875
+        },
+        "corrected": {
+          "mae": 0.1584170882912249,
+          "rmse": 1.7202625195778594,
+          "sum_gate_rate": 0.0,
+          "peak_rows": 982,
+          "peak_rate": 0.958984375,
+          "peaks_total": 6602,
+          "peak_count_histogram": [
+            42,
+            252,
+            99,
+            78,
+            62,
+            60,
+            58,
+            53,
+            47,
+            42,
+            35,
+            15,
+            23,
+            23,
+            24,
+            15,
+            13,
+            14,
+            4,
+            7,
+            6,
+            5,
+            7,
+            7,
+            3,
+            4,
+            2,
+            2,
+            2,
+            0,
+            2,
+            2,
+            1,
+            2,
+            3,
+            0,
+            1,
+            1,
+            1,
+            1,
+            2,
+            1,
+            2,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_error_rows": 0,
+          "mean_abs_common_cosine": 0.00016352148824460617,
+          "mean_peak_energy_fraction": 0.6379236096917439,
+          "clean_agreement": 0.8369140625
+        }
+      },
+      "scale": {
+        "slope": 5.458017035958951,
+        "offset": 64.4005002686754,
+        "end_slope": 5.46588063298259,
+        "end_offset": 64.43549995310606,
+        "post_reference_mae": 0.2286164827475149,
+        "pre_reference_mae": 0.7686523117365857,
+        "ideal_max_error": 3.8146952436868276e-06,
+        "payload_bytes": 335510765746,
+        "batch_wall_seconds": 15.7225137
+      },
+      "record": {
+        "source": "food",
+        "seed": 625301,
+        "direction": "h2d",
+        "start_utc": "2026-12-27T11:31:03.857551+00:00",
+        "before": {
+          "name": "NVIDIA GeForce RTX 4080 SUPER",
+          "driver_version": "610.88",
+          "pcie.link.gen.current": "4",
+          "pcie.link.width.current": "16",
+          "clocks.current.sm": "2745",
+          "temperature.gpu": "46",
+          "utilization.gpu": "2",
+          "os": "Windows",
+          "python": "3.13.1"
+        },
+        "cuda_runtime": 13030,
+        "cache": "39b787933a4cbec63e2dc7d71bca34c0105674091c4e2ab174eea0199431ac8c",
+        "end_utc": "2026-12-27T11:31:26.023211+00:00",
+        "after": {
+          "name": "NVIDIA GeForce RTX 4080 SUPER",
+          "driver_version": "610.88",
+          "pcie.link.gen.current": "4",
+          "pcie.link.width.current": "16",
+          "clocks.current.sm": "2745",
+          "temperature.gpu": "47",
+          "utilization.gpu": "78",
+          "os": "Windows",
+          "python": "3.13.1"
+        },
+        "round_trip": true,
+        "sha256": "13afa66c7a375323954c264af94f2fed41eb6240e084c9a8808ac5ecf1c8f299"
+      }
+    },
+    {
+      "outgoing_sha256": "3257b8b500d2e45d006b456f8862eb3264325e2024ca166562fe87cde9f3e873",
+      "received_sha256": "b444a91d0e19962ca33391a34cfec2fbf92956520209e7d2675111a4b0e208d8",
+      "selected": "mix",
+      "profiles": 101,
+      "methods": {
+        "identity": {
+          "bytes": 0,
+          "config": {},
+          "hits": 157
+        },
+        "offset": {
+          "bytes": 808,
+          "config": {},
+          "hits": 157
+        },
+        "direct": {
+          "bytes": 82416,
+          "config": {
+            "penalty": 1.0
+          },
+          "hits": 165
+        },
+        "residual": {
+          "bytes": 82416,
+          "config": {
+            "penalty": 0.01
+          },
+          "hits": 156
+        },
+        "distill": {
+          "bytes": 82416,
+          "config": {
+            "penalty": 0.0001
+          },
+          "hits": 133
+        },
+        "mlp": {
+          "bytes": 156712,
+          "config": {
+            "penalty": 1.0,
+            "iterations": 150,
+            "converged": false
+          },
+          "hits": 167
+        },
+        "krr": {
+          "bytes": 1654792,
+          "config": {
+            "gamma": 0.25,
+            "decay": 0.03,
+            "residual": false
+          },
+          "hits": 190
+        },
+        "nystrom": {
+          "bytes": 827400,
+          "config": {
+            "count": 512,
+            "gamma": 0.25,
+            "decay": 0.001,
+            "residual": false
+          },
+          "hits": 180
+        },
+        "attention": {
+          "bytes": 1654792,
+          "config": {
+            "gamma": 1.0
+          },
+          "hits": 149
+        },
+        "profile": {
+          "bytes": 82424,
+          "config": {
+            "profiles": 101,
+            "cutoff": 0.025
+          },
+          "hits": 197
+        },
+        "one_axis": {
+          "bytes": 82424,
+          "config": {},
+          "hits": 182
+        },
+        "mahalanobis": {
+          "bytes": 164840,
+          "config": {
+            "shrink": 0.001
+          },
+          "hits": 171
+        },
+        "clip": {
+          "bytes": 8,
+          "config": {
+            "radius": 5.0
+          },
+          "hits": 180
+        },
+        "student": {
+          "bytes": 81616,
+          "config": {
+            "scale": 0.3
+          },
+          "hits": 165
+        },
+        "mix": {
+          "bytes": 992248,
+          "config": {
+            "left": "nystrom",
+            "right": "mahalanobis",
+            "weight": 0.5
+          },
+          "hits": 190
+        },
+        "range_reject": {
+          "bytes": 8,
+          "config": {
+            "bound": 10.0
+          },
+          "hits": 167
+        }
+      },
+      "diagnostics": {
+        "rows": 1024,
+        "classes": 101,
+        "received": {
+          "mae": 0.1575006486630355,
+          "rmse": 4.408453261957147,
+          "sum_gate_rate": 0.9892578125,
+          "peak_rows": 784,
+          "peak_rate": 0.765625,
+          "peaks_total": 3677,
+          "peak_count_histogram": [
+            240,
+            194,
+            99,
+            68,
+            104,
+            88,
+            68,
+            36,
+            25,
+            17,
+            16,
+            8,
+            12,
+            12,
+            6,
+            7,
+            8,
+            0,
+            2,
+            4,
+            3,
+            1,
+            0,
+            2,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_error_rows": 0,
+          "mean_abs_common_cosine": 0.25347563233694304,
+          "mean_peak_energy_fraction": 0.5435722080287337,
+          "clean_agreement": 0.6611328125
+        },
+        "corrected": {
+          "mae": 0.15692093257813897,
+          "rmse": 1.189293203216872,
+          "sum_gate_rate": 0.0,
+          "peak_rows": 992,
+          "peak_rate": 0.96875,
+          "peaks_total": 8147,
+          "peak_count_histogram": [
+            32,
+            212,
+            84,
+            75,
+            62,
+            46,
+            48,
+            53,
+            41,
+            52,
+            47,
+            40,
+            34,
+            17,
+            21,
+            18,
+            17,
+            12,
+            17,
+            10,
+            11,
+            4,
+            5,
+            1,
+            4,
+            3,
+            8,
+            6,
+            4,
+            3,
+            4,
+            0,
+            3,
+            5,
+            2,
+            2,
+            8,
+            3,
+            0,
+            1,
+            2,
+            2,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_error_rows": 0,
+          "mean_abs_common_cosine": 0.00013302811488561978,
+          "mean_peak_energy_fraction": 0.6594350520519179,
+          "clean_agreement": 0.8056640625
+        }
+      },
+      "scale": {
+        "slope": 5.450806858293205,
+        "offset": 64.2410001019016,
+        "end_slope": 5.448573885422031,
+        "end_offset": 64.10450011026116,
+        "post_reference_mae": 0.17062920811393523,
+        "pre_reference_mae": 0.09350374499089528,
+        "ideal_max_error": 3.8146852625597916e-06,
+        "payload_bytes": 335510765587,
+        "batch_wall_seconds": 15.331456600000001
+      },
+      "record": {
+        "source": "food",
+        "seed": 625319,
+        "direction": "h2d",
+        "start_utc": "2026-12-27T11:31:26.080501+00:00",
+        "before": {
+          "name": "NVIDIA GeForce RTX 4080 SUPER",
+          "driver_version": "610.88",
+          "pcie.link.gen.current": "4",
+          "pcie.link.width.current": "16",
+          "clocks.current.sm": "2745",
+          "temperature.gpu": "47",
+          "utilization.gpu": "78",
+          "os": "Windows",
+          "python": "3.13.1"
+        },
+        "cuda_runtime": 13030,
+        "cache": "39b787933a4cbec63e2dc7d71bca34c0105674091c4e2ab174eea0199431ac8c",
+        "end_utc": "2026-12-27T11:31:46.685608+00:00",
+        "after": {
+          "name": "NVIDIA GeForce RTX 4080 SUPER",
+          "driver_version": "610.88",
+          "pcie.link.gen.current": "4",
+          "pcie.link.width.current": "16",
+          "clocks.current.sm": "2745",
+          "temperature.gpu": "47",
+          "utilization.gpu": "79",
+          "os": "Windows",
+          "python": "3.13.1"
+        },
+        "round_trip": true,
+        "sha256": "0a92ceee216fdcdbb448d6676f4c0832a617f1480d482d05108ebc52f26adfc7"
+      }
+    },
+    {
+      "outgoing_sha256": "bb97dc9c1b9f2e275bca4269ba913061a77854c0578c446a5e3c39efa6df124f",
+      "received_sha256": "2f9e534cb79bd207d50bafd0eb85621be72dfa7673aad77be52ddf05e63a719c",
+      "selected": "mix",
+      "profiles": 101,
+      "methods": {
+        "identity": {
+          "bytes": 0,
+          "config": {},
+          "hits": 158
+        },
+        "offset": {
+          "bytes": 808,
+          "config": {},
+          "hits": 156
+        },
+        "direct": {
+          "bytes": 82416,
+          "config": {
+            "penalty": 10.0
+          },
+          "hits": 136
+        },
+        "residual": {
+          "bytes": 82416,
+          "config": {
+            "penalty": 10.0
+          },
+          "hits": 137
+        },
+        "distill": {
+          "bytes": 82416,
+          "config": {
+            "penalty": 1.0
+          },
+          "hits": 101
+        },
+        "mlp": {
+          "bytes": 156712,
+          "config": {
+            "penalty": 0.01,
+            "iterations": 150,
+            "converged": false
+          },
+          "hits": 161
+        },
+        "krr": {
+          "bytes": 1654792,
+          "config": {
+            "gamma": 0.05,
+            "decay": 0.001,
+            "residual": false
+          },
+          "hits": 187
+        },
+        "nystrom": {
+          "bytes": 827400,
+          "config": {
+            "count": 512,
+            "gamma": 0.05,
+            "decay": 0.001,
+            "residual": false
+          },
+          "hits": 179
+        },
+        "attention": {
+          "bytes": 1654792,
+          "config": {
+            "gamma": 5.0
+          },
+          "hits": 141
+        },
+        "profile": {
+          "bytes": 82424,
+          "config": {
+            "profiles": 101,
+            "cutoff": 0.025
+          },
+          "hits": 218
+        },
+        "one_axis": {
+          "bytes": 82424,
+          "config": {},
+          "hits": 204
+        },
+        "mahalanobis": {
+          "bytes": 164840,
+          "config": {
+            "shrink": 0.01
+          },
+          "hits": 189
+        },
+        "clip": {
+          "bytes": 8,
+          "config": {
+            "radius": 5.0
+          },
+          "hits": 169
+        },
+        "student": {
+          "bytes": 81616,
+          "config": {
+            "scale": 0.6
+          },
+          "hits": 166
+        },
+        "mix": {
+          "bytes": 992248,
+          "config": {
+            "left": "nystrom",
+            "right": "mahalanobis",
+            "weight": 0.75
+          },
+          "hits": 209
+        },
+        "range_reject": {
+          "bytes": 8,
+          "config": {
+            "bound": 10.0
+          },
+          "hits": 169
+        }
+      },
+      "diagnostics": {
+        "rows": 1024,
+        "classes": 101,
+        "received": {
+          "mae": 0.19772050623959264,
+          "rmse": 3.4835493792608703,
+          "sum_gate_rate": 0.9970703125,
+          "peak_rows": 945,
+          "peak_rate": 0.9228515625,
+          "peaks_total": 8687,
+          "peak_count_histogram": [
+            79,
+            78,
+            68,
+            61,
+            74,
+            76,
+            70,
+            65,
+            52,
+            51,
+            36,
+            35,
+            32,
+            33,
+            32,
+            21,
+            20,
+            22,
+            17,
+            12,
+            12,
+            14,
+            7,
+            6,
+            9,
+            6,
+            9,
+            3,
+            2,
+            4,
+            3,
+            3,
+            3,
+            2,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_error_rows": 0,
+          "mean_abs_common_cosine": 0.33873893189854903,
+          "mean_peak_energy_fraction": 0.5223260978573112,
+          "clean_agreement": 0.603515625
+        },
+        "corrected": {
+          "mae": 0.2488829496461104,
+          "rmse": 1.0402067218195914,
+          "sum_gate_rate": 0.0,
+          "peak_rows": 1014,
+          "peak_rate": 0.990234375,
+          "peaks_total": 15135,
+          "peak_count_histogram": [
+            10,
+            72,
+            50,
+            51,
+            44,
+            40,
+            43,
+            43,
+            42,
+            42,
+            33,
+            43,
+            33,
+            31,
+            29,
+            35,
+            24,
+            21,
+            26,
+            18,
+            21,
+            19,
+            14,
+            20,
+            13,
+            5,
+            21,
+            16,
+            7,
+            17,
+            10,
+            13,
+            13,
+            11,
+            4,
+            8,
+            7,
+            8,
+            6,
+            4,
+            12,
+            6,
+            5,
+            4,
+            6,
+            5,
+            0,
+            5,
+            2,
+            2,
+            4,
+            2,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_error_rows": 0,
+          "mean_abs_common_cosine": 4.1143727957131094e-05,
+          "mean_peak_energy_fraction": 0.7196551713961875,
+          "clean_agreement": 0.705078125
+        }
+      },
+      "scale": {
+        "slope": 5.463312462697187,
+        "offset": 64.43750025937335,
+        "end_slope": 5.467687501963653,
+        "end_offset": 64.50650026090445,
+        "post_reference_mae": 0.4950704157069661,
+        "pre_reference_mae": 0.37205420540082235,
+        "ideal_max_error": 3.8146433500862997e-06,
+        "payload_bytes": 335510765827,
+        "batch_wall_seconds": 15.538009500000001
+      },
+      "record": {
+        "source": "food",
+        "seed": 625351,
+        "direction": "h2d",
+        "start_utc": "2026-12-27T11:33:07.882099+00:00",
+        "before": {
+          "name": "NVIDIA GeForce RTX 4080 SUPER",
+          "driver_version": "610.88",
+          "pcie.link.gen.current": "4",
+          "pcie.link.width.current": "16",
+          "clocks.current.sm": "2745",
+          "temperature.gpu": "46",
+          "utilization.gpu": "2",
+          "os": "Windows",
+          "python": "3.13.1"
+        },
+        "cuda_runtime": 13030,
+        "cache": "39b787933a4cbec63e2dc7d71bca34c0105674091c4e2ab174eea0199431ac8c",
+        "end_utc": "2026-12-27T11:33:29.169751+00:00",
+        "after": {
+          "name": "NVIDIA GeForce RTX 4080 SUPER",
+          "driver_version": "610.88",
+          "pcie.link.gen.current": "4",
+          "pcie.link.width.current": "16",
+          "clocks.current.sm": "2745",
+          "temperature.gpu": "46",
+          "utilization.gpu": "59",
+          "os": "Windows",
+          "python": "3.13.1"
+        },
+        "round_trip": true,
+        "sha256": "102af7e273238493246c0fa6a951ab99f389f4ddfab9fc8d166eb510d9a071d7"
+      }
+    }
+  ],
+  "source": "food",
+  "channel": "h2d",
+  "decisions_sha256": "043cf708d61aa909ecd8108a269129ee6b0f1a04aa9988313aa2040f90e01337"
+}

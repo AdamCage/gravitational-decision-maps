@@ -1,0 +1,1944 @@
+{
+  "accuracy": {
+    "offset": 0.5361328125,
+    "direct": 0.43515625,
+    "residual": 0.424609375,
+    "distill": 0.3919921875,
+    "mlp": 0.5376953125,
+    "krr": 0.649609375,
+    "nystrom": 0.637890625,
+    "attention": 0.4462890625,
+    "profile": 0.621875,
+    "one_axis": 0.613671875,
+    "mahalanobis": 0.6103515625,
+    "clip": 0.594921875,
+    "student": 0.57265625,
+    "mix": 0.65078125,
+    "range_reject": 0.6876953125,
+    "clean": 0.736328125,
+    "raw": 0.54765625,
+    "selected": 0.6876953125,
+    "quant": 0.736328125,
+    "clean_profile": 0.736328125
+  },
+  "contrasts": {
+    "offset": {
+      "delta_pp": 8.57421875,
+      "ci95_pp": [
+        7.32421875,
+        9.82421875
+      ],
+      "paired2_ci95_pp": [
+        7.36328125,
+        9.82421875
+      ],
+      "by_replicate_pp": [
+        11.81640625,
+        9.9609375,
+        10.05859375,
+        7.421875,
+        3.61328125
+      ],
+      "wins": 807,
+      "losses": 368,
+      "changed": 1751,
+      "wrong_to_wrong": 576
+    },
+    "direct": {
+      "delta_pp": 18.671875,
+      "ci95_pp": [
+        17.05078125,
+        20.29296875
+      ],
+      "paired2_ci95_pp": [
+        17.0703125,
+        20.2734375
+      ],
+      "by_replicate_pp": [
+        34.375,
+        30.56640625,
+        13.28125,
+        9.66796875,
+        5.46875
+      ],
+      "wins": 1384,
+      "losses": 428,
+      "changed": 2561,
+      "wrong_to_wrong": 749
+    },
+    "residual": {
+      "delta_pp": 19.7265625,
+      "ci95_pp": [
+        18.10546875,
+        21.38671875
+      ],
+      "paired2_ci95_pp": [
+        18.18359375,
+        21.26953125
+      ],
+      "by_replicate_pp": [
+        34.47265625,
+        29.58984375,
+        13.28125,
+        13.18359375,
+        8.10546875
+      ],
+      "wins": 1407,
+      "losses": 397,
+      "changed": 2518,
+      "wrong_to_wrong": 714
+    },
+    "distill": {
+      "delta_pp": 22.98828125,
+      "ci95_pp": [
+        21.2890625,
+        24.7265625
+      ],
+      "paired2_ci95_pp": [
+        21.2109375,
+        24.74609375
+      ],
+      "by_replicate_pp": [
+        35.9375,
+        32.12890625,
+        19.23828125,
+        15.13671875,
+        12.5
+      ],
+      "wins": 1584,
+      "losses": 407,
+      "changed": 2849,
+      "wrong_to_wrong": 858
+    },
+    "mlp": {
+      "delta_pp": 8.41796875,
+      "ci95_pp": [
+        6.9921875,
+        9.84375
+      ],
+      "paired2_ci95_pp": [
+        6.89453125,
+        9.8828125
+      ],
+      "by_replicate_pp": [
+        8.59375,
+        20.5078125,
+        6.34765625,
+        12.59765625,
+        -5.95703125
+      ],
+      "wins": 905,
+      "losses": 474,
+      "changed": 1972,
+      "wrong_to_wrong": 593
+    },
+    "krr": {
+      "delta_pp": -2.7734375,
+      "ci95_pp": [
+        -4.12109375,
+        -1.42578125
+      ],
+      "paired2_ci95_pp": [
+        -4.16015625,
+        -1.38671875
+      ],
+      "by_replicate_pp": [
+        0.68359375,
+        -2.9296875,
+        2.44140625,
+        -4.98046875,
+        -9.08203125
+      ],
+      "wins": 385,
+      "losses": 527,
+      "changed": 1455,
+      "wrong_to_wrong": 543
+    },
+    "nystrom": {
+      "delta_pp": -1.6015625,
+      "ci95_pp": [
+        -2.9301757812499996,
+        -0.2734375
+      ],
+      "paired2_ci95_pp": [
+        -2.98828125,
+        -0.2734375
+      ],
+      "by_replicate_pp": [
+        1.171875,
+        -0.87890625,
+        3.3203125,
+        -3.90625,
+        -7.71484375
+      ],
+      "wins": 432,
+      "losses": 514,
+      "changed": 1571,
+      "wrong_to_wrong": 625
+    },
+    "attention": {
+      "delta_pp": 17.55859375,
+      "ci95_pp": [
+        15.9375,
+        19.1796875
+      ],
+      "paired2_ci95_pp": [
+        15.9375,
+        19.1796875
+      ],
+      "by_replicate_pp": [
+        24.8046875,
+        21.6796875,
+        16.6015625,
+        13.4765625,
+        11.23046875
+      ],
+      "wins": 1281,
+      "losses": 382,
+      "changed": 2184,
+      "wrong_to_wrong": 521
+    },
+    "one_axis": {
+      "delta_pp": 0.8203125,
+      "ci95_pp": [
+        0.05859375,
+        1.5625
+      ],
+      "paired2_ci95_pp": [
+        0.15625,
+        1.5234375
+      ],
+      "by_replicate_pp": [
+        0.1953125,
+        0.78125,
+        0.1953125,
+        0.29296875,
+        2.63671875
+      ],
+      "wins": 206,
+      "losses": 164,
+      "changed": 596,
+      "wrong_to_wrong": 226
+    },
+    "mahalanobis": {
+      "delta_pp": 1.15234375,
+      "ci95_pp": [
+        0.15625,
+        2.1484375
+      ],
+      "paired2_ci95_pp": [
+        0.15625,
+        2.16796875
+      ],
+      "by_replicate_pp": [
+        1.953125,
+        1.5625,
+        1.953125,
+        0.390625,
+        -0.09765625
+      ],
+      "wins": 306,
+      "losses": 247,
+      "changed": 714,
+      "wrong_to_wrong": 161
+    },
+    "clip": {
+      "delta_pp": 2.6953125,
+      "ci95_pp": [
+        1.484375,
+        3.8671875
+      ],
+      "paired2_ci95_pp": [
+        1.46484375,
+        3.90625
+      ],
+      "by_replicate_pp": [
+        1.7578125,
+        4.19921875,
+        5.95703125,
+        2.83203125,
+        -1.26953125
+      ],
+      "wins": 541,
+      "losses": 403,
+      "changed": 1375,
+      "wrong_to_wrong": 431
+    },
+    "student": {
+      "delta_pp": 4.921875,
+      "ci95_pp": [
+        3.92578125,
+        5.95703125
+      ],
+      "paired2_ci95_pp": [
+        3.88671875,
+        6.03515625
+      ],
+      "by_replicate_pp": [
+        4.8828125,
+        3.80859375,
+        5.76171875,
+        4.19921875,
+        5.95703125
+      ],
+      "wins": 417,
+      "losses": 165,
+      "changed": 777,
+      "wrong_to_wrong": 195
+    },
+    "mix": {
+      "delta_pp": -2.890625,
+      "ci95_pp": [
+        -3.9453125,
+        -1.8359375
+      ],
+      "paired2_ci95_pp": [
+        -3.8671875,
+        -1.875
+      ],
+      "by_replicate_pp": [
+        -0.390625,
+        -2.34375,
+        -1.26953125,
+        -1.7578125,
+        -8.69140625
+      ],
+      "wins": 212,
+      "losses": 360,
+      "changed": 884,
+      "wrong_to_wrong": 312
+    },
+    "range_reject": {
+      "delta_pp": -6.58203125,
+      "ci95_pp": [
+        -7.71484375,
+        -5.48828125
+      ],
+      "paired2_ci95_pp": [
+        -7.71484375,
+        -5.5078125
+      ],
+      "by_replicate_pp": [
+        -8.203125,
+        -5.6640625,
+        -5.078125,
+        -5.859375,
+        -8.10546875
+      ],
+      "wins": 147,
+      "losses": 484,
+      "changed": 895,
+      "wrong_to_wrong": 264
+    },
+    "clean": {
+      "delta_pp": -11.4453125,
+      "ci95_pp": [
+        -12.67578125,
+        -10.234375
+      ],
+      "paired2_ci95_pp": [
+        -12.71484375,
+        -10.1953125
+      ],
+      "by_replicate_pp": [
+        -13.8671875,
+        -9.86328125,
+        -7.6171875,
+        -9.9609375,
+        -15.91796875
+      ],
+      "wins": 50,
+      "losses": 636,
+      "changed": 927,
+      "wrong_to_wrong": 241
+    },
+    "raw": {
+      "delta_pp": 7.421875,
+      "ci95_pp": [
+        6.2890625,
+        8.515625
+      ],
+      "paired2_ci95_pp": [
+        6.30859375,
+        8.535644531249993
+      ],
+      "by_replicate_pp": [
+        9.375,
+        7.71484375,
+        10.05859375,
+        6.25,
+        3.7109375
+      ],
+      "wins": 711,
+      "losses": 331,
+      "changed": 1546,
+      "wrong_to_wrong": 504
+    },
+    "selected": {
+      "delta_pp": -6.58203125,
+      "ci95_pp": [
+        -7.71484375,
+        -5.48828125
+      ],
+      "paired2_ci95_pp": [
+        -7.71484375,
+        -5.5078125
+      ],
+      "by_replicate_pp": [
+        -8.203125,
+        -5.6640625,
+        -5.078125,
+        -5.859375,
+        -8.10546875
+      ],
+      "wins": 147,
+      "losses": 484,
+      "changed": 895,
+      "wrong_to_wrong": 264
+    },
+    "quant": {
+      "delta_pp": -11.4453125,
+      "ci95_pp": [
+        -12.67578125,
+        -10.234375
+      ],
+      "paired2_ci95_pp": [
+        -12.71484375,
+        -10.1953125
+      ],
+      "by_replicate_pp": [
+        -13.8671875,
+        -9.86328125,
+        -7.6171875,
+        -9.9609375,
+        -15.91796875
+      ],
+      "wins": 50,
+      "losses": 636,
+      "changed": 927,
+      "wrong_to_wrong": 241
+    },
+    "clean_profile": {
+      "delta_pp": -11.4453125,
+      "ci95_pp": [
+        -12.67578125,
+        -10.234375
+      ],
+      "paired2_ci95_pp": [
+        -12.71484375,
+        -10.1953125
+      ],
+      "by_replicate_pp": [
+        -13.8671875,
+        -9.86328125,
+        -7.6171875,
+        -9.9609375,
+        -15.91796875
+      ],
+      "wins": 50,
+      "losses": 636,
+      "changed": 927,
+      "wrong_to_wrong": 241
+    }
+  },
+  "design": {
+    "rows": 5120,
+    "replicates": 5,
+    "replicate_ids": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "blocks_per_replicate": 32,
+    "rows_per_block": 32,
+    "resamples": 10000,
+    "seed": 622111
+  },
+  "runs": [
+    {
+      "outgoing_sha256": "b2a55a83d1c8a85e6ae07d26124d5f27db8765368005b49e53a153980e850772",
+      "received_sha256": "7b0046cd43bd47312954d3eb436fa1b92d0de30734e9a2dc123a19c54e79f3fa",
+      "selected": "range_reject",
+      "profiles": 47,
+      "methods": {
+        "identity": {
+          "bytes": 0,
+          "config": {},
+          "hits": 160
+        },
+        "offset": {
+          "bytes": 376,
+          "config": {},
+          "hits": 148
+        },
+        "direct": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 10.0
+          },
+          "hits": 74
+        },
+        "residual": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 10.0
+          },
+          "hits": 76
+        },
+        "distill": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 1.0
+          },
+          "hits": 68
+        },
+        "mlp": {
+          "bytes": 73336,
+          "config": {
+            "penalty": 1.0,
+            "iterations": 150,
+            "converged": false
+          },
+          "hits": 143
+        },
+        "krr": {
+          "bytes": 770056,
+          "config": {
+            "gamma": 0.05,
+            "decay": 0.001,
+            "residual": false
+          },
+          "hits": 178
+        },
+        "nystrom": {
+          "bytes": 385032,
+          "config": {
+            "count": 512,
+            "gamma": 0.05,
+            "decay": 0.001,
+            "residual": false
+          },
+          "hits": 175
+        },
+        "attention": {
+          "bytes": 770056,
+          "config": {
+            "gamma": 15.0
+          },
+          "hits": 106
+        },
+        "profile": {
+          "bytes": 18056,
+          "config": {
+            "profiles": 47,
+            "cutoff": 0.025
+          },
+          "hits": 191
+        },
+        "one_axis": {
+          "bytes": 18056,
+          "config": {},
+          "hits": 191
+        },
+        "mahalanobis": {
+          "bytes": 36104,
+          "config": {
+            "shrink": 0.001
+          },
+          "hits": 180
+        },
+        "clip": {
+          "bytes": 8,
+          "config": {
+            "radius": 3.0
+          },
+          "hits": 188
+        },
+        "student": {
+          "bytes": 17680,
+          "config": {
+            "scale": 0.3
+          },
+          "hits": 171
+        },
+        "mix": {
+          "bytes": 403096,
+          "config": {
+            "left": "nystrom",
+            "right": "one_axis",
+            "weight": 0.25
+          },
+          "hits": 190
+        },
+        "range_reject": {
+          "bytes": 8,
+          "config": {
+            "bound": 6.782329983125268
+          },
+          "hits": 213
+        }
+      },
+      "diagnostics": {
+        "rows": 1024,
+        "classes": 47,
+        "received": {
+          "mae": 2.149574178297006,
+          "rmse": 44.34642881744393,
+          "sum_gate_rate": 0.9404296875,
+          "peak_rows": 590,
+          "peak_rate": 0.576171875,
+          "peaks_total": 1800,
+          "peak_count_histogram": [
+            434,
+            190,
+            141,
+            83,
+            56,
+            40,
+            25,
+            17,
+            10,
+            11,
+            6,
+            4,
+            1,
+            2,
+            0,
+            2,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_error_rows": 0,
+          "mean_abs_common_cosine": 0.2270519363246261,
+          "mean_peak_energy_fraction": 0.5332242472780451,
+          "clean_agreement": 0.654296875
+        },
+        "corrected": {
+          "mae": 0.4801523462297471,
+          "rmse": 7.648731648670396,
+          "sum_gate_rate": 0.0,
+          "peak_rows": 825,
+          "peak_rate": 0.8056640625,
+          "peaks_total": 2965,
+          "peak_count_histogram": [
+            199,
+            333,
+            143,
+            74,
+            51,
+            58,
+            36,
+            28,
+            24,
+            14,
+            18,
+            8,
+            3,
+            4,
+            5,
+            2,
+            5,
+            6,
+            5,
+            2,
+            1,
+            1,
+            2,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_error_rows": 0,
+          "mean_abs_common_cosine": 0.0017945841472374936,
+          "mean_peak_energy_fraction": 0.6249005771941465,
+          "clean_agreement": 0.7763671875
+        }
+      },
+      "scale": {
+        "slope": 4.9959715893650865,
+        "offset": 58.13149997266011,
+        "end_slope": 4.9967613611608455,
+        "end_offset": 58.12400000286289,
+        "post_reference_mae": 0.9704355834863396,
+        "pre_reference_mae": 1.7002524469658966,
+        "ideal_max_error": 3.8146730760857395e-06,
+        "payload_bytes": 156128772140,
+        "batch_wall_seconds": 7.7361643
+      },
+      "record": {
+        "source": "letters",
+        "seed": 625241,
+        "direction": "d2h",
+        "start_utc": "2026-12-27T11:28:20.878570+00:00",
+        "before": {
+          "name": "NVIDIA GeForce RTX 4080 SUPER",
+          "driver_version": "610.88",
+          "pcie.link.gen.current": "4",
+          "pcie.link.width.current": "16",
+          "clocks.current.sm": "2745",
+          "temperature.gpu": "54",
+          "utilization.gpu": "2",
+          "os": "Windows",
+          "python": "3.13.1"
+        },
+        "cuda_runtime": 13030,
+        "cache": "e8358a4af64ba398c2eff0918364dd845e353d52bdf96638ce657252c7b38dba",
+        "end_utc": "2026-12-27T11:28:33.872575+00:00",
+        "after": {
+          "name": "NVIDIA GeForce RTX 4080 SUPER",
+          "driver_version": "610.88",
+          "pcie.link.gen.current": "4",
+          "pcie.link.width.current": "16",
+          "clocks.current.sm": "2745",
+          "temperature.gpu": "55",
+          "utilization.gpu": "1",
+          "os": "Windows",
+          "python": "3.13.1"
+        },
+        "round_trip": true,
+        "sha256": "4f78c9eccb35d44411a23abb1f5a713dc23ec5afb58cc58f21502fdf5866e346"
+      }
+    },
+    {
+      "outgoing_sha256": "757900c2ef13e641801eaa1dd9932654d6cbfcb58b394d9c120e15a8456ebafe",
+      "received_sha256": "bfae351892d43747960fc60dc03109429bf922c4b1fda6593726fd6d3588700d",
+      "selected": "range_reject",
+      "profiles": 47,
+      "methods": {
+        "identity": {
+          "bytes": 0,
+          "config": {},
+          "hits": 196
+        },
+        "offset": {
+          "bytes": 376,
+          "config": {},
+          "hits": 177
+        },
+        "direct": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 0.1
+          },
+          "hits": 109
+        },
+        "residual": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 10.0
+          },
+          "hits": 109
+        },
+        "distill": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 1.0
+          },
+          "hits": 91
+        },
+        "mlp": {
+          "bytes": 73336,
+          "config": {
+            "penalty": 0.01,
+            "iterations": 150,
+            "converged": false
+          },
+          "hits": 132
+        },
+        "krr": {
+          "bytes": 770056,
+          "config": {
+            "gamma": 0.05,
+            "decay": 0.001,
+            "residual": true
+          },
+          "hits": 210
+        },
+        "nystrom": {
+          "bytes": 385032,
+          "config": {
+            "count": 512,
+            "gamma": 0.05,
+            "decay": 0.001,
+            "residual": false
+          },
+          "hits": 203
+        },
+        "attention": {
+          "bytes": 770056,
+          "config": {
+            "gamma": 15.0
+          },
+          "hits": 147
+        },
+        "profile": {
+          "bytes": 18056,
+          "config": {
+            "profiles": 47,
+            "cutoff": 0.025
+          },
+          "hits": 219
+        },
+        "one_axis": {
+          "bytes": 18056,
+          "config": {},
+          "hits": 213
+        },
+        "mahalanobis": {
+          "bytes": 36104,
+          "config": {
+            "shrink": 0.01
+          },
+          "hits": 210
+        },
+        "clip": {
+          "bytes": 8,
+          "config": {
+            "radius": 4.0
+          },
+          "hits": 209
+        },
+        "student": {
+          "bytes": 17680,
+          "config": {
+            "scale": 0.3
+          },
+          "hits": 198
+        },
+        "mix": {
+          "bytes": 421144,
+          "config": {
+            "left": "nystrom",
+            "right": "mahalanobis",
+            "weight": 0.5
+          },
+          "hits": 218
+        },
+        "range_reject": {
+          "bytes": 8,
+          "config": {
+            "bound": 6.782329983125268
+          },
+          "hits": 240
+        }
+      },
+      "diagnostics": {
+        "rows": 1024,
+        "classes": 47,
+        "received": {
+          "mae": 0.3440692783948405,
+          "rmse": 9.503573166150092,
+          "sum_gate_rate": 0.9150390625,
+          "peak_rows": 565,
+          "peak_rate": 0.5517578125,
+          "peaks_total": 1927,
+          "peak_count_histogram": [
+            459,
+            183,
+            113,
+            64,
+            64,
+            45,
+            32,
+            8,
+            19,
+            7,
+            5,
+            12,
+            4,
+            3,
+            2,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_error_rows": 0,
+          "mean_abs_common_cosine": 0.2358357495139548,
+          "mean_peak_energy_fraction": 0.4791302016709978,
+          "clean_agreement": 0.7294921875
+        },
+        "corrected": {
+          "mae": 0.18314209895521233,
+          "rmse": 2.310143678082523,
+          "sum_gate_rate": 0.0,
+          "peak_rows": 790,
+          "peak_rate": 0.771484375,
+          "peaks_total": 3322,
+          "peak_count_histogram": [
+            234,
+            310,
+            106,
+            72,
+            51,
+            47,
+            48,
+            30,
+            15,
+            23,
+            13,
+            19,
+            12,
+            8,
+            3,
+            3,
+            4,
+            2,
+            2,
+            2,
+            4,
+            3,
+            1,
+            4,
+            1,
+            0,
+            3,
+            0,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_error_rows": 0,
+          "mean_abs_common_cosine": 0.002622859989880313,
+          "mean_peak_energy_fraction": 0.5928301152116651,
+          "clean_agreement": 0.8408203125
+        }
+      },
+      "scale": {
+        "slope": 4.9999886634230455,
+        "offset": 58.135999948717654,
+        "end_slope": 5.011795459722636,
+        "end_offset": 58.28399996971712,
+        "post_reference_mae": 0.19016609334421458,
+        "pre_reference_mae": 0.18529930077523193,
+        "ideal_max_error": 3.814654509604054e-06,
+        "payload_bytes": 156128772034,
+        "batch_wall_seconds": 6.8765514
+      },
+      "record": {
+        "source": "letters",
+        "seed": 625277,
+        "direction": "d2h",
+        "start_utc": "2026-12-27T11:30:01.367974+00:00",
+        "before": {
+          "name": "NVIDIA GeForce RTX 4080 SUPER",
+          "driver_version": "610.88",
+          "pcie.link.gen.current": "4",
+          "pcie.link.width.current": "16",
+          "clocks.current.sm": "2745",
+          "temperature.gpu": "48",
+          "utilization.gpu": "2",
+          "os": "Windows",
+          "python": "3.13.1"
+        },
+        "cuda_runtime": 13030,
+        "cache": "e8358a4af64ba398c2eff0918364dd845e353d52bdf96638ce657252c7b38dba",
+        "end_utc": "2026-12-27T11:30:12.093746+00:00",
+        "after": {
+          "name": "NVIDIA GeForce RTX 4080 SUPER",
+          "driver_version": "610.88",
+          "pcie.link.gen.current": "4",
+          "pcie.link.width.current": "16",
+          "clocks.current.sm": "2745",
+          "temperature.gpu": "48",
+          "utilization.gpu": "71",
+          "os": "Windows",
+          "python": "3.13.1"
+        },
+        "round_trip": true,
+        "sha256": "027aca45b5e2bbde6cbeb9e704fe77ef11c9244b755d77bb4cd76509005ee559"
+      }
+    },
+    {
+      "outgoing_sha256": "13111f8c05459fa79cd86d1a41f16f5e4728c3d74b0d28f21f39038f2525db23",
+      "received_sha256": "6299be314fcacc599d5ff95cf8b7e83ffd25d5e0f6bc78aeb28b7dbfc7ad8b8b",
+      "selected": "range_reject",
+      "profiles": 47,
+      "methods": {
+        "identity": {
+          "bytes": 0,
+          "config": {},
+          "hits": 185
+        },
+        "offset": {
+          "bytes": 376,
+          "config": {},
+          "hits": 187
+        },
+        "direct": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 0.01
+          },
+          "hits": 187
+        },
+        "residual": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 0.01
+          },
+          "hits": 187
+        },
+        "distill": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 1.0
+          },
+          "hits": 155
+        },
+        "mlp": {
+          "bytes": 73336,
+          "config": {
+            "penalty": 1.0,
+            "iterations": 150,
+            "converged": false
+          },
+          "hits": 188
+        },
+        "krr": {
+          "bytes": 770056,
+          "config": {
+            "gamma": 0.25,
+            "decay": 0.001,
+            "residual": false
+          },
+          "hits": 205
+        },
+        "nystrom": {
+          "bytes": 385032,
+          "config": {
+            "count": 512,
+            "gamma": 0.25,
+            "decay": 0.001,
+            "residual": false
+          },
+          "hits": 198
+        },
+        "attention": {
+          "bytes": 770056,
+          "config": {
+            "gamma": 1.0
+          },
+          "hits": 172
+        },
+        "profile": {
+          "bytes": 18056,
+          "config": {
+            "profiles": 47,
+            "cutoff": 0.025
+          },
+          "hits": 204
+        },
+        "one_axis": {
+          "bytes": 18056,
+          "config": {},
+          "hits": 196
+        },
+        "mahalanobis": {
+          "bytes": 36104,
+          "config": {
+            "shrink": 1e-06
+          },
+          "hits": 200
+        },
+        "clip": {
+          "bytes": 8,
+          "config": {
+            "radius": 4.0
+          },
+          "hits": 194
+        },
+        "student": {
+          "bytes": 17680,
+          "config": {
+            "scale": 0.3
+          },
+          "hits": 191
+        },
+        "mix": {
+          "bytes": 421144,
+          "config": {
+            "left": "nystrom",
+            "right": "mahalanobis",
+            "weight": 0.5
+          },
+          "hits": 201
+        },
+        "range_reject": {
+          "bytes": 8,
+          "config": {
+            "bound": 6.782329983125268
+          },
+          "hits": 221
+        }
+      },
+      "diagnostics": {
+        "rows": 1024,
+        "classes": 47,
+        "received": {
+          "mae": 0.4659924740497314,
+          "rmse": 14.795380251508407,
+          "sum_gate_rate": 0.943359375,
+          "peak_rows": 510,
+          "peak_rate": 0.498046875,
+          "peaks_total": 1326,
+          "peak_count_histogram": [
+            514,
+            214,
+            100,
+            63,
+            58,
+            37,
+            16,
+            3,
+            6,
+            3,
+            3,
+            4,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_error_rows": 0,
+          "mean_abs_common_cosine": 0.2554141282339366,
+          "mean_peak_energy_fraction": 0.4680701007451612,
+          "clean_agreement": 0.7470703125
+        },
+        "corrected": {
+          "mae": 0.2103099116438033,
+          "rmse": 4.378317481255167,
+          "sum_gate_rate": 0.0,
+          "peak_rows": 831,
+          "peak_rate": 0.8115234375,
+          "peaks_total": 2679,
+          "peak_count_histogram": [
+            193,
+            379,
+            113,
+            77,
+            59,
+            51,
+            38,
+            26,
+            29,
+            14,
+            11,
+            7,
+            8,
+            3,
+            3,
+            4,
+            3,
+            3,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_error_rows": 0,
+          "mean_abs_common_cosine": 0.0017178878671119894,
+          "mean_peak_energy_fraction": 0.6266549067492926,
+          "clean_agreement": 0.87890625
+        }
+      },
+      "scale": {
+        "slope": 5.000318193527744,
+        "offset": 58.15300013637171,
+        "end_slope": 4.997454645821232,
+        "end_offset": 58.13400039914996,
+        "post_reference_mae": 0.10569394507293817,
+        "pre_reference_mae": 0.13909366107203425,
+        "ideal_max_error": 3.8146429175434093e-06,
+        "payload_bytes": 156128772107,
+        "batch_wall_seconds": 6.6402957
+      },
+      "record": {
+        "source": "letters",
+        "seed": 625301,
+        "direction": "d2h",
+        "start_utc": "2026-12-27T11:30:33.551200+00:00",
+        "before": {
+          "name": "NVIDIA GeForce RTX 4080 SUPER",
+          "driver_version": "610.88",
+          "pcie.link.gen.current": "4",
+          "pcie.link.width.current": "16",
+          "clocks.current.sm": "2745",
+          "temperature.gpu": "47",
+          "utilization.gpu": "82",
+          "os": "Windows",
+          "python": "3.13.1"
+        },
+        "cuda_runtime": 13030,
+        "cache": "e8358a4af64ba398c2eff0918364dd845e353d52bdf96638ce657252c7b38dba",
+        "end_utc": "2026-12-27T11:30:43.500375+00:00",
+        "after": {
+          "name": "NVIDIA GeForce RTX 4080 SUPER",
+          "driver_version": "610.88",
+          "pcie.link.gen.current": "4",
+          "pcie.link.width.current": "16",
+          "clocks.current.sm": "2745",
+          "temperature.gpu": "47",
+          "utilization.gpu": "75",
+          "os": "Windows",
+          "python": "3.13.1"
+        },
+        "round_trip": true,
+        "sha256": "4b191ca5b0dc273d6718d32c3159772e42d6ce8f3dc402bc306e9ca6db1d92b4"
+      }
+    },
+    {
+      "outgoing_sha256": "522a29a63c5bad9acdadfcc3d2bb704ce733b65600900dff2cb850f5bcdea597",
+      "received_sha256": "f012efd3c6b21530fc88fb5ce88d6efdc7c40a23a9b756cc5881eab6a8878dd3",
+      "selected": "range_reject",
+      "profiles": 47,
+      "methods": {
+        "identity": {
+          "bytes": 0,
+          "config": {},
+          "hits": 198
+        },
+        "offset": {
+          "bytes": 376,
+          "config": {},
+          "hits": 194
+        },
+        "direct": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 1.0
+          },
+          "hits": 166
+        },
+        "residual": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 10.0
+          },
+          "hits": 168
+        },
+        "distill": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 0.1
+          },
+          "hits": 148
+        },
+        "mlp": {
+          "bytes": 73336,
+          "config": {
+            "penalty": 0.01,
+            "iterations": 150,
+            "converged": false
+          },
+          "hits": 171
+        },
+        "krr": {
+          "bytes": 770056,
+          "config": {
+            "gamma": 0.05,
+            "decay": 0.001,
+            "residual": true
+          },
+          "hits": 218
+        },
+        "nystrom": {
+          "bytes": 385032,
+          "config": {
+            "count": 512,
+            "gamma": 0.05,
+            "decay": 0.001,
+            "residual": false
+          },
+          "hits": 210
+        },
+        "attention": {
+          "bytes": 770056,
+          "config": {
+            "gamma": 1.0
+          },
+          "hits": 175
+        },
+        "profile": {
+          "bytes": 18056,
+          "config": {
+            "profiles": 47,
+            "cutoff": 0.025
+          },
+          "hits": 223
+        },
+        "one_axis": {
+          "bytes": 18056,
+          "config": {},
+          "hits": 220
+        },
+        "mahalanobis": {
+          "bytes": 36104,
+          "config": {
+            "shrink": 0.01
+          },
+          "hits": 225
+        },
+        "clip": {
+          "bytes": 8,
+          "config": {
+            "radius": 4.0
+          },
+          "hits": 204
+        },
+        "student": {
+          "bytes": 17680,
+          "config": {
+            "scale": 0.3
+          },
+          "hits": 210
+        },
+        "mix": {
+          "bytes": 421144,
+          "config": {
+            "left": "nystrom",
+            "right": "mahalanobis",
+            "weight": 0.25
+          },
+          "hits": 223
+        },
+        "range_reject": {
+          "bytes": 8,
+          "config": {
+            "bound": 6.782329983125268
+          },
+          "hits": 241
+        }
+      },
+      "diagnostics": {
+        "rows": 1024,
+        "classes": 47,
+        "received": {
+          "mae": 0.13440815493434752,
+          "rmse": 1.3249721652190343,
+          "sum_gate_rate": 0.9423828125,
+          "peak_rows": 542,
+          "peak_rate": 0.529296875,
+          "peaks_total": 2021,
+          "peak_count_histogram": [
+            482,
+            178,
+            93,
+            58,
+            62,
+            39,
+            26,
+            14,
+            17,
+            14,
+            15,
+            4,
+            4,
+            3,
+            6,
+            1,
+            4,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_error_rows": 0,
+          "mean_abs_common_cosine": 0.2699956797335294,
+          "mean_peak_energy_fraction": 0.43424573085066676,
+          "clean_agreement": 0.7470703125
+        },
+        "corrected": {
+          "mae": 0.1425068837406352,
+          "rmse": 0.6368575493205397,
+          "sum_gate_rate": 0.0,
+          "peak_rows": 856,
+          "peak_rate": 0.8359375,
+          "peaks_total": 3872,
+          "peak_count_histogram": [
+            168,
+            374,
+            83,
+            63,
+            41,
+            53,
+            34,
+            33,
+            32,
+            21,
+            17,
+            19,
+            11,
+            9,
+            10,
+            7,
+            11,
+            3,
+            9,
+            6,
+            3,
+            4,
+            4,
+            4,
+            2,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_error_rows": 0,
+          "mean_abs_common_cosine": 0.0016600410281254192,
+          "mean_peak_energy_fraction": 0.6458833247394654,
+          "clean_agreement": 0.837890625
+        }
+      },
+      "scale": {
+        "slope": 5.000244386213706,
+        "offset": 58.19350009551273,
+        "end_slope": 4.99778414483775,
+        "end_offset": 58.180999942123904,
+        "post_reference_mae": 0.11427177180882557,
+        "pre_reference_mae": 0.3568347198103674,
+        "ideal_max_error": 3.8146616561096636e-06,
+        "payload_bytes": 156128772162,
+        "batch_wall_seconds": 6.490273200000001
+      },
+      "record": {
+        "source": "letters",
+        "seed": 625319,
+        "direction": "d2h",
+        "start_utc": "2026-12-27T11:32:06.885955+00:00",
+        "before": {
+          "name": "NVIDIA GeForce RTX 4080 SUPER",
+          "driver_version": "610.88",
+          "pcie.link.gen.current": "4",
+          "pcie.link.width.current": "16",
+          "clocks.current.sm": "2745",
+          "temperature.gpu": "46",
+          "utilization.gpu": "2",
+          "os": "Windows",
+          "python": "3.13.1"
+        },
+        "cuda_runtime": 13030,
+        "cache": "e8358a4af64ba398c2eff0918364dd845e353d52bdf96638ce657252c7b38dba",
+        "end_utc": "2026-12-27T11:32:16.355819+00:00",
+        "after": {
+          "name": "NVIDIA GeForce RTX 4080 SUPER",
+          "driver_version": "610.88",
+          "pcie.link.gen.current": "4",
+          "pcie.link.width.current": "16",
+          "clocks.current.sm": "2745",
+          "temperature.gpu": "46",
+          "utilization.gpu": "60",
+          "os": "Windows",
+          "python": "3.13.1"
+        },
+        "round_trip": true,
+        "sha256": "deffa473b526fd15f6e58e4bd0f27088538acd99a5e10b089ff9566df9364ea6"
+      }
+    },
+    {
+      "outgoing_sha256": "d236e023c9b203da3041b2cda6c32098068cc94c7d6bef444888b40290e84dca",
+      "received_sha256": "e0f0814f99b8f3ee1eddf16d36dbea714a7d9a3075002640be729823ed0a9ec4",
+      "selected": "range_reject",
+      "profiles": 47,
+      "methods": {
+        "identity": {
+          "bytes": 0,
+          "config": {},
+          "hits": 193
+        },
+        "offset": {
+          "bytes": 376,
+          "config": {},
+          "hits": 193
+        },
+        "direct": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 0.01
+          },
+          "hits": 166
+        },
+        "residual": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 10.0
+          },
+          "hits": 173
+        },
+        "distill": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 0.1
+          },
+          "hits": 150
+        },
+        "mlp": {
+          "bytes": 73336,
+          "config": {
+            "penalty": 1.0,
+            "iterations": 150,
+            "converged": false
+          },
+          "hits": 206
+        },
+        "krr": {
+          "bytes": 770056,
+          "config": {
+            "gamma": 0.05,
+            "decay": 0.001,
+            "residual": true
+          },
+          "hits": 209
+        },
+        "nystrom": {
+          "bytes": 385032,
+          "config": {
+            "count": 512,
+            "gamma": 0.05,
+            "decay": 0.001,
+            "residual": false
+          },
+          "hits": 203
+        },
+        "attention": {
+          "bytes": 770056,
+          "config": {
+            "gamma": 1.0
+          },
+          "hits": 163
+        },
+        "profile": {
+          "bytes": 18056,
+          "config": {
+            "profiles": 47,
+            "cutoff": 0.025
+          },
+          "hits": 198
+        },
+        "one_axis": {
+          "bytes": 18056,
+          "config": {},
+          "hits": 176
+        },
+        "mahalanobis": {
+          "bytes": 36104,
+          "config": {
+            "shrink": 1e-06
+          },
+          "hits": 195
+        },
+        "clip": {
+          "bytes": 8,
+          "config": {
+            "radius": 4.0
+          },
+          "hits": 206
+        },
+        "student": {
+          "bytes": 17680,
+          "config": {
+            "scale": 0.3
+          },
+          "hits": 180
+        },
+        "mix": {
+          "bytes": 421144,
+          "config": {
+            "left": "nystrom",
+            "right": "mahalanobis",
+            "weight": 0.75
+          },
+          "hits": 213
+        },
+        "range_reject": {
+          "bytes": 8,
+          "config": {
+            "bound": 6.782329983125268
+          },
+          "hits": 226
+        }
+      },
+      "diagnostics": {
+        "rows": 1024,
+        "classes": 47,
+        "received": {
+          "mae": 0.301993971395345,
+          "rmse": 8.627928913869955,
+          "sum_gate_rate": 0.970703125,
+          "peak_rows": 781,
+          "peak_rate": 0.7626953125,
+          "peaks_total": 4502,
+          "peak_count_histogram": [
+            243,
+            140,
+            121,
+            81,
+            73,
+            70,
+            63,
+            44,
+            34,
+            23,
+            34,
+            17,
+            12,
+            10,
+            2,
+            8,
+            6,
+            6,
+            4,
+            4,
+            4,
+            0,
+            3,
+            2,
+            2,
+            2,
+            2,
+            3,
+            2,
+            0,
+            2,
+            1,
+            3,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_error_rows": 0,
+          "mean_abs_common_cosine": 0.3115183569193146,
+          "mean_peak_energy_fraction": 0.5044324551737464,
+          "clean_agreement": 0.7119140625
+        },
+        "corrected": {
+          "mae": 0.2729262326560304,
+          "rmse": 2.84553786839713,
+          "sum_gate_rate": 0.0,
+          "peak_rows": 917,
+          "peak_rate": 0.8955078125,
+          "peaks_total": 7849,
+          "peak_count_histogram": [
+            107,
+            181,
+            108,
+            73,
+            44,
+            32,
+            42,
+            45,
+            36,
+            41,
+            31,
+            23,
+            24,
+            15,
+            22,
+            15,
+            18,
+            24,
+            15,
+            21,
+            17,
+            9,
+            14,
+            6,
+            4,
+            8,
+            8,
+            6,
+            7,
+            7,
+            3,
+            3,
+            3,
+            5,
+            4,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_error_rows": 0,
+          "mean_abs_common_cosine": 0.0006990160122294336,
+          "mean_peak_energy_fraction": 0.6136886932485572,
+          "clean_agreement": 0.7607421875
+        }
+      },
+      "scale": {
+        "slope": 5.0015284978144345,
+        "offset": 58.206500223604976,
+        "end_slope": 5.0566647293056715,
+        "end_offset": 58.84849996073172,
+        "post_reference_mae": 0.7510533479423883,
+        "pre_reference_mae": 0.18769045779508772,
+        "ideal_max_error": 3.8146295799901253e-06,
+        "payload_bytes": 156128772049,
+        "batch_wall_seconds": 6.577372700000001
+      },
+      "record": {
+        "source": "letters",
+        "seed": 625351,
+        "direction": "d2h",
+        "start_utc": "2026-12-27T11:32:37.897797+00:00",
+        "before": {
+          "name": "NVIDIA GeForce RTX 4080 SUPER",
+          "driver_version": "610.88",
+          "pcie.link.gen.current": "4",
+          "pcie.link.width.current": "16",
+          "clocks.current.sm": "2745",
+          "temperature.gpu": "46",
+          "utilization.gpu": "2",
+          "os": "Windows",
+          "python": "3.13.1"
+        },
+        "cuda_runtime": 13030,
+        "cache": "e8358a4af64ba398c2eff0918364dd845e353d52bdf96638ce657252c7b38dba",
+        "end_utc": "2026-12-27T11:32:47.787912+00:00",
+        "after": {
+          "name": "NVIDIA GeForce RTX 4080 SUPER",
+          "driver_version": "610.88",
+          "pcie.link.gen.current": "4",
+          "pcie.link.width.current": "16",
+          "clocks.current.sm": "2745",
+          "temperature.gpu": "46",
+          "utilization.gpu": "58",
+          "os": "Windows",
+          "python": "3.13.1"
+        },
+        "round_trip": true,
+        "sha256": "a9545e95390d6a9c5dbefac5fece26e1131419014df5f91b17030fa1c42b1dc8"
+      }
+    }
+  ],
+  "source": "letters",
+  "channel": "d2h",
+  "decisions_sha256": "beca94cb1cd504b439154e9fb405c58414fd76e8997cac3ce5abe67f69cfe965"
+}
