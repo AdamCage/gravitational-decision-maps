@@ -1,0 +1,5225 @@
+{
+  "panel": "lag",
+  "source": "letters",
+  "frames": 3200,
+  "repeats": 5,
+  "windows": 80,
+  "payload": 40,
+  "accuracy": {
+    "full": 0.701875,
+    "context": 0.690625,
+    "raw": 0.36125,
+    "sparse": 0.65375,
+    "neural": 0.6915625,
+    "switch": 0.67125,
+    "energy": 0.6678125,
+    "teacher": 0.68875,
+    "mae": 0.6875,
+    "probe1": 0.67125,
+    "probe2": 0.67125,
+    "probe4": 0.6703125,
+    "v2": 0.6875,
+    "v2_1": 0.6875,
+    "v2_2": 0.6875,
+    "v2_4": 0.6875
+  },
+  "errors": {
+    "full": {
+      "mae": 0.18617466204748054,
+      "rmse": 0.40991315081972957
+    },
+    "context": {
+      "mae": 0.19833661825154777,
+      "rmse": 0.4281153116706819
+    },
+    "raw": {
+      "mae": 0.41803838191606574,
+      "rmse": 1.409107388815413
+    },
+    "sparse": {
+      "mae": 0.22318660444460572,
+      "rmse": 0.5852710506484283
+    },
+    "neural": {
+      "mae": 0.22755435990335923,
+      "rmse": 0.4438635028605291
+    },
+    "switch": {
+      "mae": 0.20199170745420147,
+      "rmse": 0.5662565876579236
+    },
+    "energy": {
+      "mae": 0.20500112844875265,
+      "rmse": 0.5715232024790177
+    },
+    "teacher": {
+      "mae": 0.1917093499630637,
+      "rmse": 0.4992011510234158
+    },
+    "mae": {
+      "mae": 0.19060979957864804,
+      "rmse": 0.49788325133138894
+    },
+    "probe1": {
+      "mae": 0.20226226554647866,
+      "rmse": 0.5665878633199066
+    },
+    "probe2": {
+      "mae": 0.20199170745420147,
+      "rmse": 0.5662565876579236
+    },
+    "probe4": {
+      "mae": 0.20365747205546766,
+      "rmse": 0.5681577977798434
+    },
+    "v2": {
+      "mae": 0.19060979957864804,
+      "rmse": 0.49788325133138894
+    },
+    "v2_1": {
+      "mae": 0.19060979957864804,
+      "rmse": 0.49788325133138894
+    },
+    "v2_2": {
+      "mae": 0.19060979957864804,
+      "rmse": 0.49788325133138894
+    },
+    "v2_4": {
+      "mae": 0.19060979957864804,
+      "rmse": 0.49788325133138894
+    }
+  },
+  "clean_accuracy": 0.73875,
+  "clean_loss_pp": 0.0,
+  "parameter_bytes": 719377,
+  "reference_table_bytes": 48128,
+  "probes_per_window": {
+    "full": 0,
+    "context": 0,
+    "raw": 0,
+    "sparse": 0,
+    "neural": 0,
+    "switch": 8,
+    "energy": 8,
+    "teacher": 8,
+    "mae": 8,
+    "probe1": 1,
+    "probe2": 2,
+    "probe4": 4,
+    "v2": 8,
+    "v2_1": 1,
+    "v2_2": 2,
+    "v2_4": 4
+  },
+  "correct_per_transmission": {
+    "full": 0.701875,
+    "context": 0.690625,
+    "raw": 0.36125,
+    "sparse": 0.65375,
+    "neural": 0.6915625,
+    "switch": 0.5593750000000001,
+    "energy": 0.5565104166666667,
+    "teacher": 0.5739583333333332,
+    "mae": 0.5729166666666666,
+    "probe1": 0.6548780487804878,
+    "probe2": 0.6392857142857143,
+    "probe4": 0.609375,
+    "v2": 0.5729166666666666,
+    "v2_1": 0.6707317073170732,
+    "v2_2": 0.6547619047619048,
+    "v2_4": 0.625
+  },
+  "policies": {
+    "switch": {
+      "modes": {
+        "full": 42,
+        "context": 20,
+        "raw": 18
+      },
+      "switches": 48
+    },
+    "energy": {
+      "modes": {
+        "full": 62,
+        "context": 0,
+        "raw": 18
+      },
+      "switches": 25
+    },
+    "teacher": {
+      "modes": {
+        "full": 45,
+        "context": 27,
+        "raw": 8
+      },
+      "switches": 40
+    },
+    "mae": {
+      "modes": {
+        "full": 43,
+        "context": 29,
+        "raw": 8
+      },
+      "switches": 44
+    },
+    "probe1": {
+      "modes": {
+        "full": 42,
+        "context": 20,
+        "raw": 18
+      },
+      "switches": 48
+    },
+    "probe2": {
+      "modes": {
+        "full": 42,
+        "context": 20,
+        "raw": 18
+      },
+      "switches": 48
+    },
+    "probe4": {
+      "modes": {
+        "full": 38,
+        "context": 24,
+        "raw": 18
+      },
+      "switches": 49
+    },
+    "v2": {
+      "modes": {
+        "full": 43,
+        "context": 29,
+        "raw": 8
+      },
+      "switches": 44
+    },
+    "v2_1": {
+      "modes": {
+        "full": 43,
+        "context": 29,
+        "raw": 8
+      },
+      "switches": 44
+    },
+    "v2_2": {
+      "modes": {
+        "full": 43,
+        "context": 29,
+        "raw": 8
+      },
+      "switches": 44
+    },
+    "v2_4": {
+      "modes": {
+        "full": 43,
+        "context": 29,
+        "raw": 8
+      },
+      "switches": 44
+    }
+  },
+  "detection": {
+    "switch": {
+      "sensitivity": 0.45,
+      "false_alarm_rate": 0.5,
+      "specificity": 0.5,
+      "balanced_accuracy": 0.475,
+      "confusion": {
+        "tp": 18,
+        "fp": 20,
+        "tn": 20,
+        "fn": 22
+      },
+      "lengths": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        4,
+        1,
+        2,
+        4,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        4,
+        1
+      ],
+      "delays": [
+        1,
+        1,
+        1,
+        null,
+        null,
+        1,
+        null,
+        null,
+        1,
+        null,
+        1,
+        1,
+        null,
+        1,
+        1,
+        null,
+        1,
+        null,
+        0,
+        null,
+        null,
+        1,
+        null
+      ],
+      "missed": 11,
+      "mean_delay": 0.9166666666666666,
+      "median_delay": 1.0,
+      "within_two_rate": 0.5217391304347826,
+      "return_lengths": [
+        2,
+        1,
+        1,
+        2,
+        3,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        4,
+        1
+      ],
+      "return_delays": [
+        1,
+        null,
+        null,
+        1,
+        1,
+        1,
+        null,
+        null,
+        null,
+        1,
+        1,
+        1,
+        null,
+        null,
+        1,
+        1,
+        null,
+        1,
+        null
+      ],
+      "return_missed": 9,
+      "return_within_two_rate": 0.5263157894736842,
+      "episodes": 23,
+      "detected": 12,
+      "returns": 19,
+      "mean_return_delay": 1.0,
+      "median_return_delay": 1.0,
+      "by_replicate": [
+        {
+          "sensitivity": 0.375,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.4375,
+          "confusion": {
+            "tp": 3,
+            "fp": 4,
+            "tn": 4,
+            "fn": 5
+          },
+          "lengths": [
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "delays": [
+            1,
+            1,
+            1,
+            null,
+            null
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.6,
+          "return_lengths": [
+            2,
+            1,
+            1,
+            2
+          ],
+          "return_delays": [
+            1,
+            null,
+            null,
+            1
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 5,
+          "detected": 3,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.5,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.5,
+          "confusion": {
+            "tp": 4,
+            "fp": 4,
+            "tn": 4,
+            "fn": 4
+          },
+          "lengths": [
+            2,
+            1,
+            1,
+            4
+          ],
+          "delays": [
+            1,
+            null,
+            null,
+            1
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.5,
+          "return_lengths": [
+            3,
+            2,
+            1
+          ],
+          "return_delays": [
+            1,
+            1,
+            null
+          ],
+          "return_missed": 1,
+          "return_within_two_rate": 0.6666666666666666,
+          "episodes": 4,
+          "detected": 2,
+          "returns": 3,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.5,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.5,
+          "confusion": {
+            "tp": 4,
+            "fp": 4,
+            "tn": 4,
+            "fn": 4
+          },
+          "lengths": [
+            1,
+            2,
+            4,
+            1
+          ],
+          "delays": [
+            null,
+            1,
+            1,
+            null
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.5,
+          "return_lengths": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "return_delays": [
+            null,
+            null,
+            1,
+            1
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 4,
+          "detected": 2,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.375,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.4375,
+          "confusion": {
+            "tp": 3,
+            "fp": 4,
+            "tn": 4,
+            "fn": 5
+          },
+          "lengths": [
+            2,
+            2,
+            1,
+            2,
+            1
+          ],
+          "delays": [
+            1,
+            1,
+            null,
+            1,
+            null
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.6,
+          "return_lengths": [
+            2,
+            1,
+            1,
+            2
+          ],
+          "return_delays": [
+            1,
+            null,
+            null,
+            1
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 5,
+          "detected": 3,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.5,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.5,
+          "confusion": {
+            "tp": 4,
+            "fp": 4,
+            "tn": 4,
+            "fn": 4
+          },
+          "lengths": [
+            1,
+            1,
+            1,
+            4,
+            1
+          ],
+          "delays": [
+            0,
+            null,
+            null,
+            1,
+            null
+          ],
+          "missed": 3,
+          "mean_delay": 0.5,
+          "median_delay": 0.5,
+          "within_two_rate": 0.4,
+          "return_lengths": [
+            2,
+            1,
+            4,
+            1
+          ],
+          "return_delays": [
+            1,
+            null,
+            1,
+            null
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 5,
+          "detected": 2,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        }
+      ],
+      "transitions": {
+        "state_accuracy": 0.475,
+        "true_changes": 41,
+        "predicted_changes": 40,
+        "exact_changes": 0,
+        "wrong_pair": 18,
+        "exact_precision": 0.0,
+        "exact_recall": 0.0,
+        "exact_f1": 0.0,
+        "timing": {
+          "sensitivity": 0.43902439024390244,
+          "false_alarm_rate": 0.6470588235294118,
+          "specificity": 0.35294117647058826,
+          "balanced_accuracy": 0.39598278335724535,
+          "confusion": {
+            "tp": 18,
+            "fp": 22,
+            "tn": 12,
+            "fn": 23
+          }
+        },
+        "by_replicate": [
+          {
+            "state_accuracy": 0.4375,
+            "true_changes": 9,
+            "predicted_changes": 8,
+            "exact_changes": 0,
+            "wrong_pair": 3,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.3333333333333333,
+              "false_alarm_rate": 0.8333333333333334,
+              "specificity": 0.16666666666666666,
+              "balanced_accuracy": 0.25,
+              "confusion": {
+                "tp": 3,
+                "fp": 5,
+                "tn": 1,
+                "fn": 6
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.5,
+            "true_changes": 7,
+            "predicted_changes": 9,
+            "exact_changes": 0,
+            "wrong_pair": 4,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.5714285714285714,
+              "false_alarm_rate": 0.625,
+              "specificity": 0.375,
+              "balanced_accuracy": 0.4732142857142857,
+              "confusion": {
+                "tp": 4,
+                "fp": 5,
+                "tn": 3,
+                "fn": 3
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.5,
+            "true_changes": 8,
+            "predicted_changes": 8,
+            "exact_changes": 0,
+            "wrong_pair": 4,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.5,
+              "false_alarm_rate": 0.5714285714285714,
+              "specificity": 0.42857142857142855,
+              "balanced_accuracy": 0.4642857142857143,
+              "confusion": {
+                "tp": 4,
+                "fp": 4,
+                "tn": 3,
+                "fn": 4
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.4375,
+            "true_changes": 9,
+            "predicted_changes": 8,
+            "exact_changes": 0,
+            "wrong_pair": 3,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.3333333333333333,
+              "false_alarm_rate": 0.8333333333333334,
+              "specificity": 0.16666666666666666,
+              "balanced_accuracy": 0.25,
+              "confusion": {
+                "tp": 3,
+                "fp": 5,
+                "tn": 1,
+                "fn": 6
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.5,
+            "true_changes": 8,
+            "predicted_changes": 7,
+            "exact_changes": 0,
+            "wrong_pair": 4,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.5,
+              "false_alarm_rate": 0.42857142857142855,
+              "specificity": 0.5714285714285714,
+              "balanced_accuracy": 0.5357142857142857,
+              "confusion": {
+                "tp": 4,
+                "fp": 3,
+                "tn": 4,
+                "fn": 4
+              }
+            }
+          }
+        ]
+      }
+    },
+    "energy": {
+      "sensitivity": 0.225,
+      "false_alarm_rate": 0.225,
+      "specificity": 0.775,
+      "balanced_accuracy": 0.5,
+      "confusion": {
+        "tp": 9,
+        "fp": 9,
+        "tn": 31,
+        "fn": 31
+      },
+      "lengths": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        4,
+        1,
+        2,
+        4,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        4,
+        1
+      ],
+      "delays": [
+        null,
+        1,
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        2,
+        null,
+        null,
+        1,
+        null,
+        null,
+        null,
+        null,
+        1,
+        null,
+        null,
+        null,
+        null,
+        1,
+        null
+      ],
+      "missed": 17,
+      "mean_delay": 1.1666666666666667,
+      "median_delay": 1.0,
+      "within_two_rate": 0.21739130434782608,
+      "return_lengths": [
+        2,
+        1,
+        1,
+        2,
+        3,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        4,
+        1
+      ],
+      "return_delays": [
+        0,
+        0,
+        null,
+        1,
+        0,
+        1,
+        0,
+        0,
+        null,
+        0,
+        0,
+        1,
+        null,
+        0,
+        1,
+        0,
+        null,
+        0,
+        null
+      ],
+      "return_missed": 5,
+      "return_within_two_rate": 0.7368421052631579,
+      "episodes": 23,
+      "detected": 6,
+      "returns": 19,
+      "mean_return_delay": 0.2857142857142857,
+      "median_return_delay": 0.0,
+      "by_replicate": [
+        {
+          "sensitivity": 0.25,
+          "false_alarm_rate": 0.25,
+          "specificity": 0.75,
+          "balanced_accuracy": 0.5,
+          "confusion": {
+            "tp": 2,
+            "fp": 2,
+            "tn": 6,
+            "fn": 6
+          },
+          "lengths": [
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "delays": [
+            null,
+            1,
+            1,
+            null,
+            null
+          ],
+          "missed": 3,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.4,
+          "return_lengths": [
+            2,
+            1,
+            1,
+            2
+          ],
+          "return_delays": [
+            0,
+            0,
+            null,
+            1
+          ],
+          "return_missed": 1,
+          "return_within_two_rate": 0.75,
+          "episodes": 5,
+          "detected": 2,
+          "returns": 4,
+          "mean_return_delay": 0.3333333333333333,
+          "median_return_delay": 0.0
+        },
+        {
+          "sensitivity": 0.25,
+          "false_alarm_rate": 0.125,
+          "specificity": 0.875,
+          "balanced_accuracy": 0.5625,
+          "confusion": {
+            "tp": 2,
+            "fp": 1,
+            "tn": 7,
+            "fn": 6
+          },
+          "lengths": [
+            2,
+            1,
+            1,
+            4
+          ],
+          "delays": [
+            null,
+            null,
+            null,
+            2
+          ],
+          "missed": 3,
+          "mean_delay": 2.0,
+          "median_delay": 2.0,
+          "within_two_rate": 0.0,
+          "return_lengths": [
+            3,
+            2,
+            1
+          ],
+          "return_delays": [
+            0,
+            1,
+            0
+          ],
+          "return_missed": 0,
+          "return_within_two_rate": 1.0,
+          "episodes": 4,
+          "detected": 1,
+          "returns": 3,
+          "mean_return_delay": 0.3333333333333333,
+          "median_return_delay": 0.0
+        },
+        {
+          "sensitivity": 0.375,
+          "false_alarm_rate": 0.125,
+          "specificity": 0.875,
+          "balanced_accuracy": 0.625,
+          "confusion": {
+            "tp": 3,
+            "fp": 1,
+            "tn": 7,
+            "fn": 5
+          },
+          "lengths": [
+            1,
+            2,
+            4,
+            1
+          ],
+          "delays": [
+            null,
+            null,
+            1,
+            null
+          ],
+          "missed": 3,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.25,
+          "return_lengths": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "return_delays": [
+            0,
+            null,
+            0,
+            0
+          ],
+          "return_missed": 1,
+          "return_within_two_rate": 0.75,
+          "episodes": 4,
+          "detected": 1,
+          "returns": 4,
+          "mean_return_delay": 0.0,
+          "median_return_delay": 0.0
+        },
+        {
+          "sensitivity": 0.125,
+          "false_alarm_rate": 0.375,
+          "specificity": 0.625,
+          "balanced_accuracy": 0.375,
+          "confusion": {
+            "tp": 1,
+            "fp": 3,
+            "tn": 5,
+            "fn": 7
+          },
+          "lengths": [
+            2,
+            2,
+            1,
+            2,
+            1
+          ],
+          "delays": [
+            null,
+            null,
+            null,
+            1,
+            null
+          ],
+          "missed": 4,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.2,
+          "return_lengths": [
+            2,
+            1,
+            1,
+            2
+          ],
+          "return_delays": [
+            1,
+            null,
+            0,
+            1
+          ],
+          "return_missed": 1,
+          "return_within_two_rate": 0.75,
+          "episodes": 5,
+          "detected": 1,
+          "returns": 4,
+          "mean_return_delay": 0.6666666666666666,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.125,
+          "false_alarm_rate": 0.25,
+          "specificity": 0.75,
+          "balanced_accuracy": 0.4375,
+          "confusion": {
+            "tp": 1,
+            "fp": 2,
+            "tn": 6,
+            "fn": 7
+          },
+          "lengths": [
+            1,
+            1,
+            1,
+            4,
+            1
+          ],
+          "delays": [
+            null,
+            null,
+            null,
+            1,
+            null
+          ],
+          "missed": 4,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.2,
+          "return_lengths": [
+            2,
+            1,
+            4,
+            1
+          ],
+          "return_delays": [
+            0,
+            null,
+            0,
+            null
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 5,
+          "detected": 1,
+          "returns": 4,
+          "mean_return_delay": 0.0,
+          "median_return_delay": 0.0
+        }
+      ],
+      "transitions": {
+        "state_accuracy": 0.5,
+        "true_changes": 41,
+        "predicted_changes": 25,
+        "exact_changes": 2,
+        "wrong_pair": 12,
+        "exact_precision": 0.08,
+        "exact_recall": 0.04878048780487805,
+        "exact_f1": 0.06060606060606061,
+        "timing": {
+          "sensitivity": 0.34146341463414637,
+          "false_alarm_rate": 0.3235294117647059,
+          "specificity": 0.6764705882352942,
+          "balanced_accuracy": 0.5089670014347203,
+          "confusion": {
+            "tp": 14,
+            "fp": 11,
+            "tn": 23,
+            "fn": 27
+          }
+        },
+        "by_replicate": [
+          {
+            "state_accuracy": 0.5,
+            "true_changes": 9,
+            "predicted_changes": 6,
+            "exact_changes": 1,
+            "wrong_pair": 2,
+            "exact_precision": 0.16666666666666666,
+            "exact_recall": 0.1111111111111111,
+            "exact_f1": 0.13333333333333333,
+            "timing": {
+              "sensitivity": 0.3333333333333333,
+              "false_alarm_rate": 0.5,
+              "specificity": 0.5,
+              "balanced_accuracy": 0.41666666666666663,
+              "confusion": {
+                "tp": 3,
+                "fp": 3,
+                "tn": 3,
+                "fn": 6
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.5625,
+            "true_changes": 7,
+            "predicted_changes": 3,
+            "exact_changes": 0,
+            "wrong_pair": 1,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.14285714285714285,
+              "false_alarm_rate": 0.25,
+              "specificity": 0.75,
+              "balanced_accuracy": 0.4464285714285714,
+              "confusion": {
+                "tp": 1,
+                "fp": 2,
+                "tn": 6,
+                "fn": 6
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.625,
+            "true_changes": 8,
+            "predicted_changes": 4,
+            "exact_changes": 1,
+            "wrong_pair": 2,
+            "exact_precision": 0.25,
+            "exact_recall": 0.125,
+            "exact_f1": 0.16666666666666666,
+            "timing": {
+              "sensitivity": 0.375,
+              "false_alarm_rate": 0.14285714285714285,
+              "specificity": 0.8571428571428571,
+              "balanced_accuracy": 0.6160714285714286,
+              "confusion": {
+                "tp": 3,
+                "fp": 1,
+                "tn": 6,
+                "fn": 5
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.375,
+            "true_changes": 9,
+            "predicted_changes": 6,
+            "exact_changes": 0,
+            "wrong_pair": 3,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.3333333333333333,
+              "false_alarm_rate": 0.5,
+              "specificity": 0.5,
+              "balanced_accuracy": 0.41666666666666663,
+              "confusion": {
+                "tp": 3,
+                "fp": 3,
+                "tn": 3,
+                "fn": 6
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.4375,
+            "true_changes": 8,
+            "predicted_changes": 6,
+            "exact_changes": 0,
+            "wrong_pair": 4,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.5,
+              "false_alarm_rate": 0.2857142857142857,
+              "specificity": 0.7142857142857143,
+              "balanced_accuracy": 0.6071428571428572,
+              "confusion": {
+                "tp": 4,
+                "fp": 2,
+                "tn": 5,
+                "fn": 4
+              }
+            }
+          }
+        ]
+      }
+    },
+    "probe1": {
+      "sensitivity": 0.45,
+      "false_alarm_rate": 0.5,
+      "specificity": 0.5,
+      "balanced_accuracy": 0.475,
+      "confusion": {
+        "tp": 18,
+        "fp": 20,
+        "tn": 20,
+        "fn": 22
+      },
+      "lengths": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        4,
+        1,
+        2,
+        4,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        4,
+        1
+      ],
+      "delays": [
+        1,
+        1,
+        1,
+        null,
+        null,
+        1,
+        null,
+        null,
+        1,
+        null,
+        1,
+        1,
+        null,
+        1,
+        1,
+        null,
+        1,
+        null,
+        0,
+        null,
+        null,
+        1,
+        null
+      ],
+      "missed": 11,
+      "mean_delay": 0.9166666666666666,
+      "median_delay": 1.0,
+      "within_two_rate": 0.5217391304347826,
+      "return_lengths": [
+        2,
+        1,
+        1,
+        2,
+        3,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        4,
+        1
+      ],
+      "return_delays": [
+        1,
+        null,
+        null,
+        1,
+        1,
+        1,
+        null,
+        null,
+        null,
+        1,
+        1,
+        1,
+        null,
+        null,
+        1,
+        1,
+        null,
+        1,
+        null
+      ],
+      "return_missed": 9,
+      "return_within_two_rate": 0.5263157894736842,
+      "episodes": 23,
+      "detected": 12,
+      "returns": 19,
+      "mean_return_delay": 1.0,
+      "median_return_delay": 1.0,
+      "by_replicate": [
+        {
+          "sensitivity": 0.375,
+          "false_alarm_rate": 0.625,
+          "specificity": 0.375,
+          "balanced_accuracy": 0.375,
+          "confusion": {
+            "tp": 3,
+            "fp": 5,
+            "tn": 3,
+            "fn": 5
+          },
+          "lengths": [
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "delays": [
+            1,
+            1,
+            1,
+            null,
+            null
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.6,
+          "return_lengths": [
+            2,
+            1,
+            1,
+            2
+          ],
+          "return_delays": [
+            1,
+            null,
+            null,
+            1
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 5,
+          "detected": 3,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.5,
+          "false_alarm_rate": 0.375,
+          "specificity": 0.625,
+          "balanced_accuracy": 0.5625,
+          "confusion": {
+            "tp": 4,
+            "fp": 3,
+            "tn": 5,
+            "fn": 4
+          },
+          "lengths": [
+            2,
+            1,
+            1,
+            4
+          ],
+          "delays": [
+            1,
+            null,
+            null,
+            1
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.5,
+          "return_lengths": [
+            3,
+            2,
+            1
+          ],
+          "return_delays": [
+            1,
+            1,
+            null
+          ],
+          "return_missed": 1,
+          "return_within_two_rate": 0.6666666666666666,
+          "episodes": 4,
+          "detected": 2,
+          "returns": 3,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.5,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.5,
+          "confusion": {
+            "tp": 4,
+            "fp": 4,
+            "tn": 4,
+            "fn": 4
+          },
+          "lengths": [
+            1,
+            2,
+            4,
+            1
+          ],
+          "delays": [
+            null,
+            1,
+            1,
+            null
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.5,
+          "return_lengths": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "return_delays": [
+            null,
+            null,
+            1,
+            1
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 4,
+          "detected": 2,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.375,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.4375,
+          "confusion": {
+            "tp": 3,
+            "fp": 4,
+            "tn": 4,
+            "fn": 5
+          },
+          "lengths": [
+            2,
+            2,
+            1,
+            2,
+            1
+          ],
+          "delays": [
+            1,
+            1,
+            null,
+            1,
+            null
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.6,
+          "return_lengths": [
+            2,
+            1,
+            1,
+            2
+          ],
+          "return_delays": [
+            1,
+            null,
+            null,
+            1
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 5,
+          "detected": 3,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.5,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.5,
+          "confusion": {
+            "tp": 4,
+            "fp": 4,
+            "tn": 4,
+            "fn": 4
+          },
+          "lengths": [
+            1,
+            1,
+            1,
+            4,
+            1
+          ],
+          "delays": [
+            0,
+            null,
+            null,
+            1,
+            null
+          ],
+          "missed": 3,
+          "mean_delay": 0.5,
+          "median_delay": 0.5,
+          "within_two_rate": 0.4,
+          "return_lengths": [
+            2,
+            1,
+            4,
+            1
+          ],
+          "return_delays": [
+            1,
+            null,
+            1,
+            null
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 5,
+          "detected": 2,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        }
+      ],
+      "transitions": {
+        "state_accuracy": 0.475,
+        "true_changes": 41,
+        "predicted_changes": 40,
+        "exact_changes": 0,
+        "wrong_pair": 18,
+        "exact_precision": 0.0,
+        "exact_recall": 0.0,
+        "exact_f1": 0.0,
+        "timing": {
+          "sensitivity": 0.43902439024390244,
+          "false_alarm_rate": 0.6470588235294118,
+          "specificity": 0.35294117647058826,
+          "balanced_accuracy": 0.39598278335724535,
+          "confusion": {
+            "tp": 18,
+            "fp": 22,
+            "tn": 12,
+            "fn": 23
+          }
+        },
+        "by_replicate": [
+          {
+            "state_accuracy": 0.375,
+            "true_changes": 9,
+            "predicted_changes": 10,
+            "exact_changes": 0,
+            "wrong_pair": 4,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.4444444444444444,
+              "false_alarm_rate": 1.0,
+              "specificity": 0.0,
+              "balanced_accuracy": 0.2222222222222222,
+              "confusion": {
+                "tp": 4,
+                "fp": 6,
+                "tn": 0,
+                "fn": 5
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.5625,
+            "true_changes": 7,
+            "predicted_changes": 7,
+            "exact_changes": 0,
+            "wrong_pair": 3,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.42857142857142855,
+              "false_alarm_rate": 0.5,
+              "specificity": 0.5,
+              "balanced_accuracy": 0.4642857142857143,
+              "confusion": {
+                "tp": 3,
+                "fp": 4,
+                "tn": 4,
+                "fn": 4
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.5,
+            "true_changes": 8,
+            "predicted_changes": 8,
+            "exact_changes": 0,
+            "wrong_pair": 4,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.5,
+              "false_alarm_rate": 0.5714285714285714,
+              "specificity": 0.42857142857142855,
+              "balanced_accuracy": 0.4642857142857143,
+              "confusion": {
+                "tp": 4,
+                "fp": 4,
+                "tn": 3,
+                "fn": 4
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.4375,
+            "true_changes": 9,
+            "predicted_changes": 8,
+            "exact_changes": 0,
+            "wrong_pair": 3,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.3333333333333333,
+              "false_alarm_rate": 0.8333333333333334,
+              "specificity": 0.16666666666666666,
+              "balanced_accuracy": 0.25,
+              "confusion": {
+                "tp": 3,
+                "fp": 5,
+                "tn": 1,
+                "fn": 6
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.5,
+            "true_changes": 8,
+            "predicted_changes": 7,
+            "exact_changes": 0,
+            "wrong_pair": 4,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.5,
+              "false_alarm_rate": 0.42857142857142855,
+              "specificity": 0.5714285714285714,
+              "balanced_accuracy": 0.5357142857142857,
+              "confusion": {
+                "tp": 4,
+                "fp": 3,
+                "tn": 4,
+                "fn": 4
+              }
+            }
+          }
+        ]
+      }
+    },
+    "probe2": {
+      "sensitivity": 0.45,
+      "false_alarm_rate": 0.5,
+      "specificity": 0.5,
+      "balanced_accuracy": 0.475,
+      "confusion": {
+        "tp": 18,
+        "fp": 20,
+        "tn": 20,
+        "fn": 22
+      },
+      "lengths": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        4,
+        1,
+        2,
+        4,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        4,
+        1
+      ],
+      "delays": [
+        1,
+        1,
+        1,
+        null,
+        null,
+        1,
+        null,
+        null,
+        1,
+        null,
+        1,
+        1,
+        null,
+        1,
+        1,
+        null,
+        1,
+        null,
+        0,
+        null,
+        null,
+        1,
+        null
+      ],
+      "missed": 11,
+      "mean_delay": 0.9166666666666666,
+      "median_delay": 1.0,
+      "within_two_rate": 0.5217391304347826,
+      "return_lengths": [
+        2,
+        1,
+        1,
+        2,
+        3,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        4,
+        1
+      ],
+      "return_delays": [
+        1,
+        null,
+        null,
+        1,
+        1,
+        1,
+        null,
+        null,
+        null,
+        1,
+        1,
+        1,
+        null,
+        null,
+        1,
+        1,
+        null,
+        1,
+        null
+      ],
+      "return_missed": 9,
+      "return_within_two_rate": 0.5263157894736842,
+      "episodes": 23,
+      "detected": 12,
+      "returns": 19,
+      "mean_return_delay": 1.0,
+      "median_return_delay": 1.0,
+      "by_replicate": [
+        {
+          "sensitivity": 0.375,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.4375,
+          "confusion": {
+            "tp": 3,
+            "fp": 4,
+            "tn": 4,
+            "fn": 5
+          },
+          "lengths": [
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "delays": [
+            1,
+            1,
+            1,
+            null,
+            null
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.6,
+          "return_lengths": [
+            2,
+            1,
+            1,
+            2
+          ],
+          "return_delays": [
+            1,
+            null,
+            null,
+            1
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 5,
+          "detected": 3,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.5,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.5,
+          "confusion": {
+            "tp": 4,
+            "fp": 4,
+            "tn": 4,
+            "fn": 4
+          },
+          "lengths": [
+            2,
+            1,
+            1,
+            4
+          ],
+          "delays": [
+            1,
+            null,
+            null,
+            1
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.5,
+          "return_lengths": [
+            3,
+            2,
+            1
+          ],
+          "return_delays": [
+            1,
+            1,
+            null
+          ],
+          "return_missed": 1,
+          "return_within_two_rate": 0.6666666666666666,
+          "episodes": 4,
+          "detected": 2,
+          "returns": 3,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.5,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.5,
+          "confusion": {
+            "tp": 4,
+            "fp": 4,
+            "tn": 4,
+            "fn": 4
+          },
+          "lengths": [
+            1,
+            2,
+            4,
+            1
+          ],
+          "delays": [
+            null,
+            1,
+            1,
+            null
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.5,
+          "return_lengths": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "return_delays": [
+            null,
+            null,
+            1,
+            1
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 4,
+          "detected": 2,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.375,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.4375,
+          "confusion": {
+            "tp": 3,
+            "fp": 4,
+            "tn": 4,
+            "fn": 5
+          },
+          "lengths": [
+            2,
+            2,
+            1,
+            2,
+            1
+          ],
+          "delays": [
+            1,
+            1,
+            null,
+            1,
+            null
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.6,
+          "return_lengths": [
+            2,
+            1,
+            1,
+            2
+          ],
+          "return_delays": [
+            1,
+            null,
+            null,
+            1
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 5,
+          "detected": 3,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.5,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.5,
+          "confusion": {
+            "tp": 4,
+            "fp": 4,
+            "tn": 4,
+            "fn": 4
+          },
+          "lengths": [
+            1,
+            1,
+            1,
+            4,
+            1
+          ],
+          "delays": [
+            0,
+            null,
+            null,
+            1,
+            null
+          ],
+          "missed": 3,
+          "mean_delay": 0.5,
+          "median_delay": 0.5,
+          "within_two_rate": 0.4,
+          "return_lengths": [
+            2,
+            1,
+            4,
+            1
+          ],
+          "return_delays": [
+            1,
+            null,
+            1,
+            null
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 5,
+          "detected": 2,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        }
+      ],
+      "transitions": {
+        "state_accuracy": 0.475,
+        "true_changes": 41,
+        "predicted_changes": 40,
+        "exact_changes": 0,
+        "wrong_pair": 18,
+        "exact_precision": 0.0,
+        "exact_recall": 0.0,
+        "exact_f1": 0.0,
+        "timing": {
+          "sensitivity": 0.43902439024390244,
+          "false_alarm_rate": 0.6470588235294118,
+          "specificity": 0.35294117647058826,
+          "balanced_accuracy": 0.39598278335724535,
+          "confusion": {
+            "tp": 18,
+            "fp": 22,
+            "tn": 12,
+            "fn": 23
+          }
+        },
+        "by_replicate": [
+          {
+            "state_accuracy": 0.4375,
+            "true_changes": 9,
+            "predicted_changes": 8,
+            "exact_changes": 0,
+            "wrong_pair": 3,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.3333333333333333,
+              "false_alarm_rate": 0.8333333333333334,
+              "specificity": 0.16666666666666666,
+              "balanced_accuracy": 0.25,
+              "confusion": {
+                "tp": 3,
+                "fp": 5,
+                "tn": 1,
+                "fn": 6
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.5,
+            "true_changes": 7,
+            "predicted_changes": 9,
+            "exact_changes": 0,
+            "wrong_pair": 4,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.5714285714285714,
+              "false_alarm_rate": 0.625,
+              "specificity": 0.375,
+              "balanced_accuracy": 0.4732142857142857,
+              "confusion": {
+                "tp": 4,
+                "fp": 5,
+                "tn": 3,
+                "fn": 3
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.5,
+            "true_changes": 8,
+            "predicted_changes": 8,
+            "exact_changes": 0,
+            "wrong_pair": 4,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.5,
+              "false_alarm_rate": 0.5714285714285714,
+              "specificity": 0.42857142857142855,
+              "balanced_accuracy": 0.4642857142857143,
+              "confusion": {
+                "tp": 4,
+                "fp": 4,
+                "tn": 3,
+                "fn": 4
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.4375,
+            "true_changes": 9,
+            "predicted_changes": 8,
+            "exact_changes": 0,
+            "wrong_pair": 3,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.3333333333333333,
+              "false_alarm_rate": 0.8333333333333334,
+              "specificity": 0.16666666666666666,
+              "balanced_accuracy": 0.25,
+              "confusion": {
+                "tp": 3,
+                "fp": 5,
+                "tn": 1,
+                "fn": 6
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.5,
+            "true_changes": 8,
+            "predicted_changes": 7,
+            "exact_changes": 0,
+            "wrong_pair": 4,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.5,
+              "false_alarm_rate": 0.42857142857142855,
+              "specificity": 0.5714285714285714,
+              "balanced_accuracy": 0.5357142857142857,
+              "confusion": {
+                "tp": 4,
+                "fp": 3,
+                "tn": 4,
+                "fn": 4
+              }
+            }
+          }
+        ]
+      }
+    },
+    "probe4": {
+      "sensitivity": 0.5,
+      "false_alarm_rate": 0.55,
+      "specificity": 0.45,
+      "balanced_accuracy": 0.475,
+      "confusion": {
+        "tp": 20,
+        "fp": 22,
+        "tn": 18,
+        "fn": 20
+      },
+      "lengths": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        4,
+        1,
+        2,
+        4,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        4,
+        1
+      ],
+      "delays": [
+        1,
+        0,
+        1,
+        null,
+        null,
+        1,
+        null,
+        null,
+        1,
+        null,
+        1,
+        1,
+        null,
+        1,
+        1,
+        0,
+        1,
+        null,
+        0,
+        null,
+        null,
+        1,
+        null
+      ],
+      "missed": 10,
+      "mean_delay": 0.7692307692307693,
+      "median_delay": 1.0,
+      "within_two_rate": 0.5652173913043478,
+      "return_lengths": [
+        2,
+        1,
+        1,
+        2,
+        3,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        4,
+        1
+      ],
+      "return_delays": [
+        1,
+        null,
+        null,
+        null,
+        1,
+        1,
+        null,
+        null,
+        null,
+        1,
+        1,
+        1,
+        null,
+        null,
+        1,
+        null,
+        null,
+        1,
+        null
+      ],
+      "return_missed": 11,
+      "return_within_two_rate": 0.42105263157894735,
+      "episodes": 23,
+      "detected": 13,
+      "returns": 19,
+      "mean_return_delay": 1.0,
+      "median_return_delay": 1.0,
+      "by_replicate": [
+        {
+          "sensitivity": 0.5,
+          "false_alarm_rate": 0.625,
+          "specificity": 0.375,
+          "balanced_accuracy": 0.4375,
+          "confusion": {
+            "tp": 4,
+            "fp": 5,
+            "tn": 3,
+            "fn": 4
+          },
+          "lengths": [
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "delays": [
+            1,
+            0,
+            1,
+            null,
+            null
+          ],
+          "missed": 2,
+          "mean_delay": 0.6666666666666666,
+          "median_delay": 1.0,
+          "within_two_rate": 0.6,
+          "return_lengths": [
+            2,
+            1,
+            1,
+            2
+          ],
+          "return_delays": [
+            1,
+            null,
+            null,
+            null
+          ],
+          "return_missed": 3,
+          "return_within_two_rate": 0.25,
+          "episodes": 5,
+          "detected": 3,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.5,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.5,
+          "confusion": {
+            "tp": 4,
+            "fp": 4,
+            "tn": 4,
+            "fn": 4
+          },
+          "lengths": [
+            2,
+            1,
+            1,
+            4
+          ],
+          "delays": [
+            1,
+            null,
+            null,
+            1
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.5,
+          "return_lengths": [
+            3,
+            2,
+            1
+          ],
+          "return_delays": [
+            1,
+            1,
+            null
+          ],
+          "return_missed": 1,
+          "return_within_two_rate": 0.6666666666666666,
+          "episodes": 4,
+          "detected": 2,
+          "returns": 3,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.5,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.5,
+          "confusion": {
+            "tp": 4,
+            "fp": 4,
+            "tn": 4,
+            "fn": 4
+          },
+          "lengths": [
+            1,
+            2,
+            4,
+            1
+          ],
+          "delays": [
+            null,
+            1,
+            1,
+            null
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.5,
+          "return_lengths": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "return_delays": [
+            null,
+            null,
+            1,
+            1
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 4,
+          "detected": 2,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.5,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.5,
+          "confusion": {
+            "tp": 4,
+            "fp": 4,
+            "tn": 4,
+            "fn": 4
+          },
+          "lengths": [
+            2,
+            2,
+            1,
+            2,
+            1
+          ],
+          "delays": [
+            1,
+            1,
+            0,
+            1,
+            null
+          ],
+          "missed": 1,
+          "mean_delay": 0.75,
+          "median_delay": 1.0,
+          "within_two_rate": 0.8,
+          "return_lengths": [
+            2,
+            1,
+            1,
+            2
+          ],
+          "return_delays": [
+            1,
+            null,
+            null,
+            1
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 5,
+          "detected": 4,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.5,
+          "false_alarm_rate": 0.625,
+          "specificity": 0.375,
+          "balanced_accuracy": 0.4375,
+          "confusion": {
+            "tp": 4,
+            "fp": 5,
+            "tn": 3,
+            "fn": 4
+          },
+          "lengths": [
+            1,
+            1,
+            1,
+            4,
+            1
+          ],
+          "delays": [
+            0,
+            null,
+            null,
+            1,
+            null
+          ],
+          "missed": 3,
+          "mean_delay": 0.5,
+          "median_delay": 0.5,
+          "within_two_rate": 0.4,
+          "return_lengths": [
+            2,
+            1,
+            4,
+            1
+          ],
+          "return_delays": [
+            null,
+            null,
+            1,
+            null
+          ],
+          "return_missed": 3,
+          "return_within_two_rate": 0.25,
+          "episodes": 5,
+          "detected": 2,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        }
+      ],
+      "transitions": {
+        "state_accuracy": 0.475,
+        "true_changes": 41,
+        "predicted_changes": 38,
+        "exact_changes": 1,
+        "wrong_pair": 18,
+        "exact_precision": 0.02631578947368421,
+        "exact_recall": 0.024390243902439025,
+        "exact_f1": 0.02531645569620253,
+        "timing": {
+          "sensitivity": 0.4634146341463415,
+          "false_alarm_rate": 0.5588235294117647,
+          "specificity": 0.4411764705882353,
+          "balanced_accuracy": 0.45229555236728836,
+          "confusion": {
+            "tp": 19,
+            "fp": 19,
+            "tn": 15,
+            "fn": 22
+          }
+        },
+        "by_replicate": [
+          {
+            "state_accuracy": 0.4375,
+            "true_changes": 9,
+            "predicted_changes": 8,
+            "exact_changes": 1,
+            "wrong_pair": 4,
+            "exact_precision": 0.125,
+            "exact_recall": 0.1111111111111111,
+            "exact_f1": 0.11764705882352941,
+            "timing": {
+              "sensitivity": 0.5555555555555556,
+              "false_alarm_rate": 0.5,
+              "specificity": 0.5,
+              "balanced_accuracy": 0.5277777777777778,
+              "confusion": {
+                "tp": 5,
+                "fp": 3,
+                "tn": 3,
+                "fn": 4
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.5,
+            "true_changes": 7,
+            "predicted_changes": 9,
+            "exact_changes": 0,
+            "wrong_pair": 4,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.5714285714285714,
+              "false_alarm_rate": 0.625,
+              "specificity": 0.375,
+              "balanced_accuracy": 0.4732142857142857,
+              "confusion": {
+                "tp": 4,
+                "fp": 5,
+                "tn": 3,
+                "fn": 3
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.5,
+            "true_changes": 8,
+            "predicted_changes": 8,
+            "exact_changes": 0,
+            "wrong_pair": 4,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.5,
+              "false_alarm_rate": 0.5714285714285714,
+              "specificity": 0.42857142857142855,
+              "balanced_accuracy": 0.4642857142857143,
+              "confusion": {
+                "tp": 4,
+                "fp": 4,
+                "tn": 3,
+                "fn": 4
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.5,
+            "true_changes": 9,
+            "predicted_changes": 6,
+            "exact_changes": 0,
+            "wrong_pair": 1,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.1111111111111111,
+              "false_alarm_rate": 0.8333333333333334,
+              "specificity": 0.16666666666666666,
+              "balanced_accuracy": 0.1388888888888889,
+              "confusion": {
+                "tp": 1,
+                "fp": 5,
+                "tn": 1,
+                "fn": 8
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.4375,
+            "true_changes": 8,
+            "predicted_changes": 7,
+            "exact_changes": 0,
+            "wrong_pair": 5,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.625,
+              "false_alarm_rate": 0.2857142857142857,
+              "specificity": 0.7142857142857143,
+              "balanced_accuracy": 0.6696428571428572,
+              "confusion": {
+                "tp": 5,
+                "fp": 2,
+                "tn": 5,
+                "fn": 3
+              }
+            }
+          }
+        ]
+      }
+    },
+    "v2": {
+      "sensitivity": 0.45,
+      "false_alarm_rate": 0.475,
+      "specificity": 0.525,
+      "balanced_accuracy": 0.48750000000000004,
+      "confusion": {
+        "tp": 18,
+        "fp": 19,
+        "tn": 21,
+        "fn": 22
+      },
+      "lengths": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        4,
+        1,
+        2,
+        4,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        4,
+        1
+      ],
+      "delays": [
+        1,
+        1,
+        1,
+        null,
+        null,
+        1,
+        null,
+        null,
+        1,
+        null,
+        1,
+        1,
+        null,
+        1,
+        1,
+        null,
+        1,
+        null,
+        0,
+        null,
+        null,
+        1,
+        null
+      ],
+      "missed": 11,
+      "mean_delay": 0.9166666666666666,
+      "median_delay": 1.0,
+      "within_two_rate": 0.5217391304347826,
+      "return_lengths": [
+        2,
+        1,
+        1,
+        2,
+        3,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        4,
+        1
+      ],
+      "return_delays": [
+        1,
+        null,
+        null,
+        1,
+        1,
+        1,
+        null,
+        null,
+        null,
+        1,
+        1,
+        1,
+        null,
+        null,
+        1,
+        1,
+        null,
+        1,
+        null
+      ],
+      "return_missed": 9,
+      "return_within_two_rate": 0.5263157894736842,
+      "episodes": 23,
+      "detected": 12,
+      "returns": 19,
+      "mean_return_delay": 1.0,
+      "median_return_delay": 1.0,
+      "by_replicate": [
+        {
+          "sensitivity": 0.375,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.4375,
+          "confusion": {
+            "tp": 3,
+            "fp": 4,
+            "tn": 4,
+            "fn": 5
+          },
+          "lengths": [
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "delays": [
+            1,
+            1,
+            1,
+            null,
+            null
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.6,
+          "return_lengths": [
+            2,
+            1,
+            1,
+            2
+          ],
+          "return_delays": [
+            1,
+            null,
+            null,
+            1
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 5,
+          "detected": 3,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.5,
+          "false_alarm_rate": 0.375,
+          "specificity": 0.625,
+          "balanced_accuracy": 0.5625,
+          "confusion": {
+            "tp": 4,
+            "fp": 3,
+            "tn": 5,
+            "fn": 4
+          },
+          "lengths": [
+            2,
+            1,
+            1,
+            4
+          ],
+          "delays": [
+            1,
+            null,
+            null,
+            1
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.5,
+          "return_lengths": [
+            3,
+            2,
+            1
+          ],
+          "return_delays": [
+            1,
+            1,
+            null
+          ],
+          "return_missed": 1,
+          "return_within_two_rate": 0.6666666666666666,
+          "episodes": 4,
+          "detected": 2,
+          "returns": 3,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.5,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.5,
+          "confusion": {
+            "tp": 4,
+            "fp": 4,
+            "tn": 4,
+            "fn": 4
+          },
+          "lengths": [
+            1,
+            2,
+            4,
+            1
+          ],
+          "delays": [
+            null,
+            1,
+            1,
+            null
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.5,
+          "return_lengths": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "return_delays": [
+            null,
+            null,
+            1,
+            1
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 4,
+          "detected": 2,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.375,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.4375,
+          "confusion": {
+            "tp": 3,
+            "fp": 4,
+            "tn": 4,
+            "fn": 5
+          },
+          "lengths": [
+            2,
+            2,
+            1,
+            2,
+            1
+          ],
+          "delays": [
+            1,
+            1,
+            null,
+            1,
+            null
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.6,
+          "return_lengths": [
+            2,
+            1,
+            1,
+            2
+          ],
+          "return_delays": [
+            1,
+            null,
+            null,
+            1
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 5,
+          "detected": 3,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.5,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.5,
+          "confusion": {
+            "tp": 4,
+            "fp": 4,
+            "tn": 4,
+            "fn": 4
+          },
+          "lengths": [
+            1,
+            1,
+            1,
+            4,
+            1
+          ],
+          "delays": [
+            0,
+            null,
+            null,
+            1,
+            null
+          ],
+          "missed": 3,
+          "mean_delay": 0.5,
+          "median_delay": 0.5,
+          "within_two_rate": 0.4,
+          "return_lengths": [
+            2,
+            1,
+            4,
+            1
+          ],
+          "return_delays": [
+            1,
+            null,
+            1,
+            null
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 5,
+          "detected": 2,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        }
+      ],
+      "transitions": {
+        "state_accuracy": 0.4875,
+        "true_changes": 41,
+        "predicted_changes": 38,
+        "exact_changes": 0,
+        "wrong_pair": 17,
+        "exact_precision": 0.0,
+        "exact_recall": 0.0,
+        "exact_f1": 0.0,
+        "timing": {
+          "sensitivity": 0.4146341463414634,
+          "false_alarm_rate": 0.6176470588235294,
+          "specificity": 0.38235294117647056,
+          "balanced_accuracy": 0.39849354375896695,
+          "confusion": {
+            "tp": 17,
+            "fp": 21,
+            "tn": 13,
+            "fn": 24
+          }
+        },
+        "by_replicate": [
+          {
+            "state_accuracy": 0.4375,
+            "true_changes": 9,
+            "predicted_changes": 8,
+            "exact_changes": 0,
+            "wrong_pair": 3,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.3333333333333333,
+              "false_alarm_rate": 0.8333333333333334,
+              "specificity": 0.16666666666666666,
+              "balanced_accuracy": 0.25,
+              "confusion": {
+                "tp": 3,
+                "fp": 5,
+                "tn": 1,
+                "fn": 6
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.5625,
+            "true_changes": 7,
+            "predicted_changes": 7,
+            "exact_changes": 0,
+            "wrong_pair": 3,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.42857142857142855,
+              "false_alarm_rate": 0.5,
+              "specificity": 0.5,
+              "balanced_accuracy": 0.4642857142857143,
+              "confusion": {
+                "tp": 3,
+                "fp": 4,
+                "tn": 4,
+                "fn": 4
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.5,
+            "true_changes": 8,
+            "predicted_changes": 8,
+            "exact_changes": 0,
+            "wrong_pair": 4,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.5,
+              "false_alarm_rate": 0.5714285714285714,
+              "specificity": 0.42857142857142855,
+              "balanced_accuracy": 0.4642857142857143,
+              "confusion": {
+                "tp": 4,
+                "fp": 4,
+                "tn": 3,
+                "fn": 4
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.4375,
+            "true_changes": 9,
+            "predicted_changes": 8,
+            "exact_changes": 0,
+            "wrong_pair": 3,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.3333333333333333,
+              "false_alarm_rate": 0.8333333333333334,
+              "specificity": 0.16666666666666666,
+              "balanced_accuracy": 0.25,
+              "confusion": {
+                "tp": 3,
+                "fp": 5,
+                "tn": 1,
+                "fn": 6
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.5,
+            "true_changes": 8,
+            "predicted_changes": 7,
+            "exact_changes": 0,
+            "wrong_pair": 4,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.5,
+              "false_alarm_rate": 0.42857142857142855,
+              "specificity": 0.5714285714285714,
+              "balanced_accuracy": 0.5357142857142857,
+              "confusion": {
+                "tp": 4,
+                "fp": 3,
+                "tn": 4,
+                "fn": 4
+              }
+            }
+          }
+        ]
+      }
+    },
+    "v2_1": {
+      "sensitivity": 0.475,
+      "false_alarm_rate": 0.475,
+      "specificity": 0.525,
+      "balanced_accuracy": 0.5,
+      "confusion": {
+        "tp": 19,
+        "fp": 19,
+        "tn": 21,
+        "fn": 21
+      },
+      "lengths": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        4,
+        1,
+        2,
+        4,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        4,
+        1
+      ],
+      "delays": [
+        1,
+        1,
+        1,
+        null,
+        null,
+        1,
+        null,
+        null,
+        1,
+        null,
+        1,
+        1,
+        null,
+        1,
+        1,
+        null,
+        0,
+        null,
+        0,
+        null,
+        null,
+        1,
+        null
+      ],
+      "missed": 11,
+      "mean_delay": 0.8333333333333334,
+      "median_delay": 1.0,
+      "within_two_rate": 0.5217391304347826,
+      "return_lengths": [
+        2,
+        1,
+        1,
+        2,
+        3,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        4,
+        1
+      ],
+      "return_delays": [
+        1,
+        null,
+        null,
+        1,
+        1,
+        1,
+        null,
+        null,
+        null,
+        1,
+        1,
+        1,
+        null,
+        null,
+        1,
+        1,
+        null,
+        1,
+        null
+      ],
+      "return_missed": 9,
+      "return_within_two_rate": 0.5263157894736842,
+      "episodes": 23,
+      "detected": 12,
+      "returns": 19,
+      "mean_return_delay": 1.0,
+      "median_return_delay": 1.0,
+      "by_replicate": [
+        {
+          "sensitivity": 0.375,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.4375,
+          "confusion": {
+            "tp": 3,
+            "fp": 4,
+            "tn": 4,
+            "fn": 5
+          },
+          "lengths": [
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "delays": [
+            1,
+            1,
+            1,
+            null,
+            null
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.6,
+          "return_lengths": [
+            2,
+            1,
+            1,
+            2
+          ],
+          "return_delays": [
+            1,
+            null,
+            null,
+            1
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 5,
+          "detected": 3,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.5,
+          "false_alarm_rate": 0.375,
+          "specificity": 0.625,
+          "balanced_accuracy": 0.5625,
+          "confusion": {
+            "tp": 4,
+            "fp": 3,
+            "tn": 5,
+            "fn": 4
+          },
+          "lengths": [
+            2,
+            1,
+            1,
+            4
+          ],
+          "delays": [
+            1,
+            null,
+            null,
+            1
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.5,
+          "return_lengths": [
+            3,
+            2,
+            1
+          ],
+          "return_delays": [
+            1,
+            1,
+            null
+          ],
+          "return_missed": 1,
+          "return_within_two_rate": 0.6666666666666666,
+          "episodes": 4,
+          "detected": 2,
+          "returns": 3,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.5,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.5,
+          "confusion": {
+            "tp": 4,
+            "fp": 4,
+            "tn": 4,
+            "fn": 4
+          },
+          "lengths": [
+            1,
+            2,
+            4,
+            1
+          ],
+          "delays": [
+            null,
+            1,
+            1,
+            null
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.5,
+          "return_lengths": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "return_delays": [
+            null,
+            null,
+            1,
+            1
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 4,
+          "detected": 2,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.5,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.5,
+          "confusion": {
+            "tp": 4,
+            "fp": 4,
+            "tn": 4,
+            "fn": 4
+          },
+          "lengths": [
+            2,
+            2,
+            1,
+            2,
+            1
+          ],
+          "delays": [
+            1,
+            1,
+            null,
+            0,
+            null
+          ],
+          "missed": 2,
+          "mean_delay": 0.6666666666666666,
+          "median_delay": 1.0,
+          "within_two_rate": 0.6,
+          "return_lengths": [
+            2,
+            1,
+            1,
+            2
+          ],
+          "return_delays": [
+            1,
+            null,
+            null,
+            1
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 5,
+          "detected": 3,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.5,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.5,
+          "confusion": {
+            "tp": 4,
+            "fp": 4,
+            "tn": 4,
+            "fn": 4
+          },
+          "lengths": [
+            1,
+            1,
+            1,
+            4,
+            1
+          ],
+          "delays": [
+            0,
+            null,
+            null,
+            1,
+            null
+          ],
+          "missed": 3,
+          "mean_delay": 0.5,
+          "median_delay": 0.5,
+          "within_two_rate": 0.4,
+          "return_lengths": [
+            2,
+            1,
+            4,
+            1
+          ],
+          "return_delays": [
+            1,
+            null,
+            1,
+            null
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 5,
+          "detected": 2,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        }
+      ],
+      "transitions": {
+        "state_accuracy": 0.5,
+        "true_changes": 41,
+        "predicted_changes": 36,
+        "exact_changes": 0,
+        "wrong_pair": 16,
+        "exact_precision": 0.0,
+        "exact_recall": 0.0,
+        "exact_f1": 0.0,
+        "timing": {
+          "sensitivity": 0.3902439024390244,
+          "false_alarm_rate": 0.5882352941176471,
+          "specificity": 0.4117647058823529,
+          "balanced_accuracy": 0.40100430416068866,
+          "confusion": {
+            "tp": 16,
+            "fp": 20,
+            "tn": 14,
+            "fn": 25
+          }
+        },
+        "by_replicate": [
+          {
+            "state_accuracy": 0.4375,
+            "true_changes": 9,
+            "predicted_changes": 8,
+            "exact_changes": 0,
+            "wrong_pair": 3,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.3333333333333333,
+              "false_alarm_rate": 0.8333333333333334,
+              "specificity": 0.16666666666666666,
+              "balanced_accuracy": 0.25,
+              "confusion": {
+                "tp": 3,
+                "fp": 5,
+                "tn": 1,
+                "fn": 6
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.5625,
+            "true_changes": 7,
+            "predicted_changes": 7,
+            "exact_changes": 0,
+            "wrong_pair": 3,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.42857142857142855,
+              "false_alarm_rate": 0.5,
+              "specificity": 0.5,
+              "balanced_accuracy": 0.4642857142857143,
+              "confusion": {
+                "tp": 3,
+                "fp": 4,
+                "tn": 4,
+                "fn": 4
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.5,
+            "true_changes": 8,
+            "predicted_changes": 8,
+            "exact_changes": 0,
+            "wrong_pair": 4,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.5,
+              "false_alarm_rate": 0.5714285714285714,
+              "specificity": 0.42857142857142855,
+              "balanced_accuracy": 0.4642857142857143,
+              "confusion": {
+                "tp": 4,
+                "fp": 4,
+                "tn": 3,
+                "fn": 4
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.5,
+            "true_changes": 9,
+            "predicted_changes": 6,
+            "exact_changes": 0,
+            "wrong_pair": 2,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.2222222222222222,
+              "false_alarm_rate": 0.6666666666666666,
+              "specificity": 0.3333333333333333,
+              "balanced_accuracy": 0.2777777777777778,
+              "confusion": {
+                "tp": 2,
+                "fp": 4,
+                "tn": 2,
+                "fn": 7
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.5,
+            "true_changes": 8,
+            "predicted_changes": 7,
+            "exact_changes": 0,
+            "wrong_pair": 4,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.5,
+              "false_alarm_rate": 0.42857142857142855,
+              "specificity": 0.5714285714285714,
+              "balanced_accuracy": 0.5357142857142857,
+              "confusion": {
+                "tp": 4,
+                "fp": 3,
+                "tn": 4,
+                "fn": 4
+              }
+            }
+          }
+        ]
+      }
+    },
+    "v2_2": {
+      "sensitivity": 0.45,
+      "false_alarm_rate": 0.475,
+      "specificity": 0.525,
+      "balanced_accuracy": 0.48750000000000004,
+      "confusion": {
+        "tp": 18,
+        "fp": 19,
+        "tn": 21,
+        "fn": 22
+      },
+      "lengths": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        4,
+        1,
+        2,
+        4,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        4,
+        1
+      ],
+      "delays": [
+        1,
+        1,
+        1,
+        null,
+        null,
+        1,
+        null,
+        null,
+        1,
+        null,
+        1,
+        1,
+        null,
+        1,
+        1,
+        null,
+        1,
+        null,
+        0,
+        null,
+        null,
+        1,
+        null
+      ],
+      "missed": 11,
+      "mean_delay": 0.9166666666666666,
+      "median_delay": 1.0,
+      "within_two_rate": 0.5217391304347826,
+      "return_lengths": [
+        2,
+        1,
+        1,
+        2,
+        3,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        4,
+        1
+      ],
+      "return_delays": [
+        1,
+        null,
+        null,
+        1,
+        1,
+        1,
+        null,
+        null,
+        null,
+        1,
+        1,
+        1,
+        null,
+        null,
+        1,
+        1,
+        null,
+        1,
+        null
+      ],
+      "return_missed": 9,
+      "return_within_two_rate": 0.5263157894736842,
+      "episodes": 23,
+      "detected": 12,
+      "returns": 19,
+      "mean_return_delay": 1.0,
+      "median_return_delay": 1.0,
+      "by_replicate": [
+        {
+          "sensitivity": 0.375,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.4375,
+          "confusion": {
+            "tp": 3,
+            "fp": 4,
+            "tn": 4,
+            "fn": 5
+          },
+          "lengths": [
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "delays": [
+            1,
+            1,
+            1,
+            null,
+            null
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.6,
+          "return_lengths": [
+            2,
+            1,
+            1,
+            2
+          ],
+          "return_delays": [
+            1,
+            null,
+            null,
+            1
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 5,
+          "detected": 3,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.5,
+          "false_alarm_rate": 0.375,
+          "specificity": 0.625,
+          "balanced_accuracy": 0.5625,
+          "confusion": {
+            "tp": 4,
+            "fp": 3,
+            "tn": 5,
+            "fn": 4
+          },
+          "lengths": [
+            2,
+            1,
+            1,
+            4
+          ],
+          "delays": [
+            1,
+            null,
+            null,
+            1
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.5,
+          "return_lengths": [
+            3,
+            2,
+            1
+          ],
+          "return_delays": [
+            1,
+            1,
+            null
+          ],
+          "return_missed": 1,
+          "return_within_two_rate": 0.6666666666666666,
+          "episodes": 4,
+          "detected": 2,
+          "returns": 3,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.5,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.5,
+          "confusion": {
+            "tp": 4,
+            "fp": 4,
+            "tn": 4,
+            "fn": 4
+          },
+          "lengths": [
+            1,
+            2,
+            4,
+            1
+          ],
+          "delays": [
+            null,
+            1,
+            1,
+            null
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.5,
+          "return_lengths": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "return_delays": [
+            null,
+            null,
+            1,
+            1
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 4,
+          "detected": 2,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.375,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.4375,
+          "confusion": {
+            "tp": 3,
+            "fp": 4,
+            "tn": 4,
+            "fn": 5
+          },
+          "lengths": [
+            2,
+            2,
+            1,
+            2,
+            1
+          ],
+          "delays": [
+            1,
+            1,
+            null,
+            1,
+            null
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.6,
+          "return_lengths": [
+            2,
+            1,
+            1,
+            2
+          ],
+          "return_delays": [
+            1,
+            null,
+            null,
+            1
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 5,
+          "detected": 3,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.5,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.5,
+          "confusion": {
+            "tp": 4,
+            "fp": 4,
+            "tn": 4,
+            "fn": 4
+          },
+          "lengths": [
+            1,
+            1,
+            1,
+            4,
+            1
+          ],
+          "delays": [
+            0,
+            null,
+            null,
+            1,
+            null
+          ],
+          "missed": 3,
+          "mean_delay": 0.5,
+          "median_delay": 0.5,
+          "within_two_rate": 0.4,
+          "return_lengths": [
+            2,
+            1,
+            4,
+            1
+          ],
+          "return_delays": [
+            1,
+            null,
+            1,
+            null
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 5,
+          "detected": 2,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        }
+      ],
+      "transitions": {
+        "state_accuracy": 0.4875,
+        "true_changes": 41,
+        "predicted_changes": 38,
+        "exact_changes": 0,
+        "wrong_pair": 17,
+        "exact_precision": 0.0,
+        "exact_recall": 0.0,
+        "exact_f1": 0.0,
+        "timing": {
+          "sensitivity": 0.4146341463414634,
+          "false_alarm_rate": 0.6176470588235294,
+          "specificity": 0.38235294117647056,
+          "balanced_accuracy": 0.39849354375896695,
+          "confusion": {
+            "tp": 17,
+            "fp": 21,
+            "tn": 13,
+            "fn": 24
+          }
+        },
+        "by_replicate": [
+          {
+            "state_accuracy": 0.4375,
+            "true_changes": 9,
+            "predicted_changes": 8,
+            "exact_changes": 0,
+            "wrong_pair": 3,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.3333333333333333,
+              "false_alarm_rate": 0.8333333333333334,
+              "specificity": 0.16666666666666666,
+              "balanced_accuracy": 0.25,
+              "confusion": {
+                "tp": 3,
+                "fp": 5,
+                "tn": 1,
+                "fn": 6
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.5625,
+            "true_changes": 7,
+            "predicted_changes": 7,
+            "exact_changes": 0,
+            "wrong_pair": 3,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.42857142857142855,
+              "false_alarm_rate": 0.5,
+              "specificity": 0.5,
+              "balanced_accuracy": 0.4642857142857143,
+              "confusion": {
+                "tp": 3,
+                "fp": 4,
+                "tn": 4,
+                "fn": 4
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.5,
+            "true_changes": 8,
+            "predicted_changes": 8,
+            "exact_changes": 0,
+            "wrong_pair": 4,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.5,
+              "false_alarm_rate": 0.5714285714285714,
+              "specificity": 0.42857142857142855,
+              "balanced_accuracy": 0.4642857142857143,
+              "confusion": {
+                "tp": 4,
+                "fp": 4,
+                "tn": 3,
+                "fn": 4
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.4375,
+            "true_changes": 9,
+            "predicted_changes": 8,
+            "exact_changes": 0,
+            "wrong_pair": 3,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.3333333333333333,
+              "false_alarm_rate": 0.8333333333333334,
+              "specificity": 0.16666666666666666,
+              "balanced_accuracy": 0.25,
+              "confusion": {
+                "tp": 3,
+                "fp": 5,
+                "tn": 1,
+                "fn": 6
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.5,
+            "true_changes": 8,
+            "predicted_changes": 7,
+            "exact_changes": 0,
+            "wrong_pair": 4,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.5,
+              "false_alarm_rate": 0.42857142857142855,
+              "specificity": 0.5714285714285714,
+              "balanced_accuracy": 0.5357142857142857,
+              "confusion": {
+                "tp": 4,
+                "fp": 3,
+                "tn": 4,
+                "fn": 4
+              }
+            }
+          }
+        ]
+      }
+    },
+    "v2_4": {
+      "sensitivity": 0.45,
+      "false_alarm_rate": 0.5,
+      "specificity": 0.5,
+      "balanced_accuracy": 0.475,
+      "confusion": {
+        "tp": 18,
+        "fp": 20,
+        "tn": 20,
+        "fn": 22
+      },
+      "lengths": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        4,
+        1,
+        2,
+        4,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        4,
+        1
+      ],
+      "delays": [
+        1,
+        1,
+        1,
+        null,
+        null,
+        1,
+        null,
+        null,
+        1,
+        null,
+        1,
+        1,
+        null,
+        1,
+        1,
+        null,
+        1,
+        null,
+        0,
+        null,
+        null,
+        1,
+        null
+      ],
+      "missed": 11,
+      "mean_delay": 0.9166666666666666,
+      "median_delay": 1.0,
+      "within_two_rate": 0.5217391304347826,
+      "return_lengths": [
+        2,
+        1,
+        1,
+        2,
+        3,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        4,
+        1
+      ],
+      "return_delays": [
+        1,
+        null,
+        null,
+        null,
+        1,
+        1,
+        null,
+        null,
+        null,
+        1,
+        1,
+        1,
+        null,
+        null,
+        1,
+        1,
+        null,
+        1,
+        null
+      ],
+      "return_missed": 10,
+      "return_within_two_rate": 0.47368421052631576,
+      "episodes": 23,
+      "detected": 12,
+      "returns": 19,
+      "mean_return_delay": 1.0,
+      "median_return_delay": 1.0,
+      "by_replicate": [
+        {
+          "sensitivity": 0.375,
+          "false_alarm_rate": 0.625,
+          "specificity": 0.375,
+          "balanced_accuracy": 0.375,
+          "confusion": {
+            "tp": 3,
+            "fp": 5,
+            "tn": 3,
+            "fn": 5
+          },
+          "lengths": [
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "delays": [
+            1,
+            1,
+            1,
+            null,
+            null
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.6,
+          "return_lengths": [
+            2,
+            1,
+            1,
+            2
+          ],
+          "return_delays": [
+            1,
+            null,
+            null,
+            null
+          ],
+          "return_missed": 3,
+          "return_within_two_rate": 0.25,
+          "episodes": 5,
+          "detected": 3,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.5,
+          "false_alarm_rate": 0.375,
+          "specificity": 0.625,
+          "balanced_accuracy": 0.5625,
+          "confusion": {
+            "tp": 4,
+            "fp": 3,
+            "tn": 5,
+            "fn": 4
+          },
+          "lengths": [
+            2,
+            1,
+            1,
+            4
+          ],
+          "delays": [
+            1,
+            null,
+            null,
+            1
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.5,
+          "return_lengths": [
+            3,
+            2,
+            1
+          ],
+          "return_delays": [
+            1,
+            1,
+            null
+          ],
+          "return_missed": 1,
+          "return_within_two_rate": 0.6666666666666666,
+          "episodes": 4,
+          "detected": 2,
+          "returns": 3,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.5,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.5,
+          "confusion": {
+            "tp": 4,
+            "fp": 4,
+            "tn": 4,
+            "fn": 4
+          },
+          "lengths": [
+            1,
+            2,
+            4,
+            1
+          ],
+          "delays": [
+            null,
+            1,
+            1,
+            null
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.5,
+          "return_lengths": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "return_delays": [
+            null,
+            null,
+            1,
+            1
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 4,
+          "detected": 2,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.375,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.4375,
+          "confusion": {
+            "tp": 3,
+            "fp": 4,
+            "tn": 4,
+            "fn": 5
+          },
+          "lengths": [
+            2,
+            2,
+            1,
+            2,
+            1
+          ],
+          "delays": [
+            1,
+            1,
+            null,
+            1,
+            null
+          ],
+          "missed": 2,
+          "mean_delay": 1.0,
+          "median_delay": 1.0,
+          "within_two_rate": 0.6,
+          "return_lengths": [
+            2,
+            1,
+            1,
+            2
+          ],
+          "return_delays": [
+            1,
+            null,
+            null,
+            1
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 5,
+          "detected": 3,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        },
+        {
+          "sensitivity": 0.5,
+          "false_alarm_rate": 0.5,
+          "specificity": 0.5,
+          "balanced_accuracy": 0.5,
+          "confusion": {
+            "tp": 4,
+            "fp": 4,
+            "tn": 4,
+            "fn": 4
+          },
+          "lengths": [
+            1,
+            1,
+            1,
+            4,
+            1
+          ],
+          "delays": [
+            0,
+            null,
+            null,
+            1,
+            null
+          ],
+          "missed": 3,
+          "mean_delay": 0.5,
+          "median_delay": 0.5,
+          "within_two_rate": 0.4,
+          "return_lengths": [
+            2,
+            1,
+            4,
+            1
+          ],
+          "return_delays": [
+            1,
+            null,
+            1,
+            null
+          ],
+          "return_missed": 2,
+          "return_within_two_rate": 0.5,
+          "episodes": 5,
+          "detected": 2,
+          "returns": 4,
+          "mean_return_delay": 1.0,
+          "median_return_delay": 1.0
+        }
+      ],
+      "transitions": {
+        "state_accuracy": 0.475,
+        "true_changes": 41,
+        "predicted_changes": 38,
+        "exact_changes": 0,
+        "wrong_pair": 18,
+        "exact_precision": 0.0,
+        "exact_recall": 0.0,
+        "exact_f1": 0.0,
+        "timing": {
+          "sensitivity": 0.43902439024390244,
+          "false_alarm_rate": 0.5882352941176471,
+          "specificity": 0.4117647058823529,
+          "balanced_accuracy": 0.4253945480631277,
+          "confusion": {
+            "tp": 18,
+            "fp": 20,
+            "tn": 14,
+            "fn": 23
+          }
+        },
+        "by_replicate": [
+          {
+            "state_accuracy": 0.375,
+            "true_changes": 9,
+            "predicted_changes": 8,
+            "exact_changes": 0,
+            "wrong_pair": 4,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.4444444444444444,
+              "false_alarm_rate": 0.6666666666666666,
+              "specificity": 0.3333333333333333,
+              "balanced_accuracy": 0.38888888888888884,
+              "confusion": {
+                "tp": 4,
+                "fp": 4,
+                "tn": 2,
+                "fn": 5
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.5625,
+            "true_changes": 7,
+            "predicted_changes": 7,
+            "exact_changes": 0,
+            "wrong_pair": 3,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.42857142857142855,
+              "false_alarm_rate": 0.5,
+              "specificity": 0.5,
+              "balanced_accuracy": 0.4642857142857143,
+              "confusion": {
+                "tp": 3,
+                "fp": 4,
+                "tn": 4,
+                "fn": 4
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.5,
+            "true_changes": 8,
+            "predicted_changes": 8,
+            "exact_changes": 0,
+            "wrong_pair": 4,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.5,
+              "false_alarm_rate": 0.5714285714285714,
+              "specificity": 0.42857142857142855,
+              "balanced_accuracy": 0.4642857142857143,
+              "confusion": {
+                "tp": 4,
+                "fp": 4,
+                "tn": 3,
+                "fn": 4
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.4375,
+            "true_changes": 9,
+            "predicted_changes": 8,
+            "exact_changes": 0,
+            "wrong_pair": 3,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.3333333333333333,
+              "false_alarm_rate": 0.8333333333333334,
+              "specificity": 0.16666666666666666,
+              "balanced_accuracy": 0.25,
+              "confusion": {
+                "tp": 3,
+                "fp": 5,
+                "tn": 1,
+                "fn": 6
+              }
+            }
+          },
+          {
+            "state_accuracy": 0.5,
+            "true_changes": 8,
+            "predicted_changes": 7,
+            "exact_changes": 0,
+            "wrong_pair": 4,
+            "exact_precision": 0.0,
+            "exact_recall": 0.0,
+            "exact_f1": 0.0,
+            "timing": {
+              "sensitivity": 0.5,
+              "false_alarm_rate": 0.42857142857142855,
+              "specificity": 0.5714285714285714,
+              "balanced_accuracy": 0.5357142857142857,
+              "confusion": {
+                "tp": 4,
+                "fp": 3,
+                "tn": 4,
+                "fn": 4
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "contrasts": {
+    "full": {
+      "delta_pp": -1.4375,
+      "ci95_pp": [
+        -2.96875,
+        -0.0625
+      ],
+      "paired2_ci95_pp": [
+        -2.9375,
+        -0.125
+      ],
+      "fits_ci95_pp": [
+        -1.9375,
+        -0.8125
+      ],
+      "by_replicate_pp": [
+        -1.875,
+        -1.5625,
+        -2.1875,
+        -0.3125,
+        -1.25
+      ],
+      "wins": 59,
+      "losses": 105,
+      "changed": 250,
+      "wrong_to_wrong": 86
+    },
+    "context": {
+      "delta_pp": -0.3125,
+      "ci95_pp": [
+        -1.875,
+        1.09375
+      ],
+      "paired2_ci95_pp": [
+        -1.71875,
+        0.96875
+      ],
+      "fits_ci95_pp": [
+        -1.65625,
+        0.65625
+      ],
+      "by_replicate_pp": [
+        -2.96875,
+        1.09375,
+        -0.3125,
+        0.3125,
+        0.3125
+      ],
+      "wins": 115,
+      "losses": 125,
+      "changed": 375,
+      "wrong_to_wrong": 135
+    },
+    "raw": {
+      "delta_pp": 32.625,
+      "ci95_pp": [
+        28.625,
+        36.4375
+      ],
+      "paired2_ci95_pp": [
+        28.0625,
+        36.90625
+      ],
+      "fits_ci95_pp": [
+        31.0625,
+        34.8125
+      ],
+      "by_replicate_pp": [
+        31.5625,
+        32.34375,
+        30.3125,
+        32.1875,
+        36.71875
+      ],
+      "wins": 1081,
+      "losses": 37,
+      "changed": 1606,
+      "wrong_to_wrong": 488
+    },
+    "sparse": {
+      "delta_pp": 3.375,
+      "ci95_pp": [
+        1.4375,
+        5.125
+      ],
+      "paired2_ci95_pp": [
+        1.46875,
+        5.1875
+      ],
+      "fits_ci95_pp": [
+        0.59375,
+        6.15625
+      ],
+      "by_replicate_pp": [
+        -1.5625,
+        7.1875,
+        2.96875,
+        6.71875,
+        1.5625
+      ],
+      "wins": 260,
+      "losses": 152,
+      "changed": 685,
+      "wrong_to_wrong": 273
+    },
+    "neural": {
+      "delta_pp": -0.40625,
+      "ci95_pp": [
+        -2.09375,
+        1.15625
+      ],
+      "paired2_ci95_pp": [
+        -2.125,
+        1.25
+      ],
+      "fits_ci95_pp": [
+        -1.84375,
+        1.53125
+      ],
+      "by_replicate_pp": [
+        -1.71875,
+        -1.09375,
+        -2.34375,
+        -0.15625,
+        3.28125
+      ],
+      "wins": 157,
+      "losses": 170,
+      "changed": 544,
+      "wrong_to_wrong": 217
+    },
+    "switch": {
+      "delta_pp": 1.625,
+      "ci95_pp": [
+        0.4375,
+        3.03125
+      ],
+      "paired2_ci95_pp": [
+        0.4375,
+        3.0
+      ],
+      "fits_ci95_pp": [
+        0.78125,
+        2.59375
+      ],
+      "by_replicate_pp": [
+        1.875,
+        0.15625,
+        1.25,
+        1.5625,
+        3.28125
+      ],
+      "wins": 58,
+      "losses": 6,
+      "changed": 88,
+      "wrong_to_wrong": 24
+    },
+    "energy": {
+      "delta_pp": 1.96875,
+      "ci95_pp": [
+        0.6875,
+        3.4375
+      ],
+      "paired2_ci95_pp": [
+        0.75,
+        3.34375
+      ],
+      "fits_ci95_pp": [
+        0.96875,
+        2.8125
+      ],
+      "by_replicate_pp": [
+        2.65625,
+        0.3125,
+        1.25,
+        2.5,
+        3.125
+      ],
+      "wins": 97,
+      "losses": 34,
+      "changed": 193,
+      "wrong_to_wrong": 62
+    },
+    "teacher": {
+      "delta_pp": -0.125,
+      "ci95_pp": [
+        -0.375,
+        0.09375
+      ],
+      "paired2_ci95_pp": [
+        -0.375,
+        0.09375
+      ],
+      "fits_ci95_pp": [
+        -0.4375,
+        0.125
+      ],
+      "by_replicate_pp": [
+        0.3125,
+        0.0,
+        -0.625,
+        0.0,
+        -0.3125
+      ],
+      "wins": 18,
+      "losses": 22,
+      "changed": 66,
+      "wrong_to_wrong": 26
+    },
+    "mae": {
+      "delta_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "paired2_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "fits_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "by_replicate_pp": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "losses": 0,
+      "changed": 0,
+      "wrong_to_wrong": 0
+    },
+    "probe1": {
+      "delta_pp": 1.625,
+      "ci95_pp": [
+        0.4375,
+        3.03125
+      ],
+      "paired2_ci95_pp": [
+        0.4375,
+        2.96875
+      ],
+      "fits_ci95_pp": [
+        0.65625,
+        2.59375
+      ],
+      "by_replicate_pp": [
+        2.03125,
+        0.0,
+        1.25,
+        1.5625,
+        3.28125
+      ],
+      "wins": 56,
+      "losses": 4,
+      "changed": 82,
+      "wrong_to_wrong": 22
+    },
+    "probe2": {
+      "delta_pp": 1.625,
+      "ci95_pp": [
+        0.4375,
+        3.03125
+      ],
+      "paired2_ci95_pp": [
+        0.4375,
+        3.0
+      ],
+      "fits_ci95_pp": [
+        0.78125,
+        2.59375
+      ],
+      "by_replicate_pp": [
+        1.875,
+        0.15625,
+        1.25,
+        1.5625,
+        3.28125
+      ],
+      "wins": 58,
+      "losses": 6,
+      "changed": 88,
+      "wrong_to_wrong": 24
+    },
+    "probe4": {
+      "delta_pp": 1.71875,
+      "ci95_pp": [
+        0.53125,
+        3.125
+      ],
+      "paired2_ci95_pp": [
+        0.5929687500000007,
+        3.0625
+      ],
+      "fits_ci95_pp": [
+        0.8125,
+        2.71875
+      ],
+      "by_replicate_pp": [
+        2.03125,
+        0.15625,
+        1.25,
+        1.71875,
+        3.4375
+      ],
+      "wins": 66,
+      "losses": 11,
+      "changed": 108,
+      "wrong_to_wrong": 31
+    },
+    "v2_1": {
+      "delta_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "paired2_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "fits_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "by_replicate_pp": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "losses": 0,
+      "changed": 0,
+      "wrong_to_wrong": 0
+    },
+    "v2_2": {
+      "delta_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "paired2_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "fits_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "by_replicate_pp": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "losses": 0,
+      "changed": 0,
+      "wrong_to_wrong": 0
+    },
+    "v2_4": {
+      "delta_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "paired2_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "fits_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "by_replicate_pp": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "losses": 0,
+      "changed": 0,
+      "wrong_to_wrong": 0
+    }
+  },
+  "subgroups": {
+    "0": {
+      "windows": 40,
+      "frames": 1600,
+      "accuracy": {
+        "full": 0.70375,
+        "context": 0.68125,
+        "raw": 0.30875,
+        "sparse": 0.660625,
+        "neural": 0.701875,
+        "switch": 0.655,
+        "energy": 0.656875,
+        "teacher": 0.680625,
+        "mae": 0.679375,
+        "probe1": 0.655,
+        "probe2": 0.655,
+        "probe4": 0.655,
+        "v2": 0.679375,
+        "v2_1": 0.679375,
+        "v2_2": 0.679375,
+        "v2_4": 0.679375
+      },
+      "alarms": {
+        "switch": 20,
+        "energy": 9,
+        "probe1": 20,
+        "probe2": 20,
+        "probe4": 22,
+        "v2": 19,
+        "v2_1": 19,
+        "v2_2": 19,
+        "v2_4": 20
+      },
+      "modes": {
+        "full": 21,
+        "context": 14,
+        "raw": 5
+      }
+    },
+    "1": {
+      "windows": 10,
+      "frames": 400,
+      "accuracy": {
+        "full": 0.7025,
+        "context": 0.7025,
+        "raw": 0.3025,
+        "sparse": 0.625,
+        "neural": 0.66,
+        "switch": 0.6675,
+        "energy": 0.6575,
+        "teacher": 0.6675,
+        "mae": 0.6675,
+        "probe1": 0.6675,
+        "probe2": 0.6675,
+        "probe4": 0.6675,
+        "v2": 0.6675,
+        "v2_1": 0.6675,
+        "v2_2": 0.6675,
+        "v2_4": 0.6675
+      },
+      "alarms": {
+        "switch": 4,
+        "energy": 2,
+        "probe1": 4,
+        "probe2": 4,
+        "probe4": 4,
+        "v2": 4,
+        "v2_1": 4,
+        "v2_2": 4,
+        "v2_4": 4
+      },
+      "modes": {
+        "full": 6,
+        "context": 2,
+        "raw": 2
+      }
+    },
+    "2": {
+      "windows": 10,
+      "frames": 400,
+      "accuracy": {
+        "full": 0.705,
+        "context": 0.7,
+        "raw": 0.2925,
+        "sparse": 0.625,
+        "neural": 0.6775,
+        "switch": 0.6925,
+        "energy": 0.6775,
+        "teacher": 0.7175,
+        "mae": 0.72,
+        "probe1": 0.6925,
+        "probe2": 0.6925,
+        "probe4": 0.69,
+        "v2": 0.72,
+        "v2_1": 0.72,
+        "v2_2": 0.72,
+        "v2_4": 0.72
+      },
+      "alarms": {
+        "switch": 3,
+        "energy": 1,
+        "probe1": 3,
+        "probe2": 3,
+        "probe4": 4,
+        "v2": 3,
+        "v2_1": 3,
+        "v2_2": 3,
+        "v2_4": 3
+      },
+      "modes": {
+        "full": 7,
+        "context": 3,
+        "raw": 0
+      }
+    },
+    "3": {
+      "windows": 10,
+      "frames": 400,
+      "accuracy": {
+        "full": 0.675,
+        "context": 0.685,
+        "raw": 0.5325,
+        "sparse": 0.655,
+        "neural": 0.6825,
+        "switch": 0.6775,
+        "energy": 0.68,
+        "teacher": 0.685,
+        "mae": 0.6775,
+        "probe1": 0.6775,
+        "probe2": 0.6775,
+        "probe4": 0.6775,
+        "v2": 0.6775,
+        "v2_1": 0.6775,
+        "v2_2": 0.6775,
+        "v2_4": 0.6775
+      },
+      "alarms": {
+        "switch": 5,
+        "energy": 3,
+        "probe1": 5,
+        "probe2": 5,
+        "probe4": 5,
+        "v2": 5,
+        "v2_1": 6,
+        "v2_2": 5,
+        "v2_4": 5
+      },
+      "modes": {
+        "full": 5,
+        "context": 5,
+        "raw": 0
+      }
+    },
+    "4": {
+      "windows": 10,
+      "frames": 400,
+      "accuracy": {
+        "full": 0.7175,
+        "context": 0.7125,
+        "raw": 0.5275,
+        "sparse": 0.6825,
+        "neural": 0.705,
+        "switch": 0.7125,
+        "energy": 0.7,
+        "teacher": 0.7175,
+        "mae": 0.7175,
+        "probe1": 0.7125,
+        "probe2": 0.7125,
+        "probe4": 0.7075,
+        "v2": 0.7175,
+        "v2_1": 0.7175,
+        "v2_2": 0.7175,
+        "v2_4": 0.7175
+      },
+      "alarms": {
+        "switch": 6,
+        "energy": 3,
+        "probe1": 6,
+        "probe2": 6,
+        "probe4": 7,
+        "v2": 6,
+        "v2_1": 6,
+        "v2_2": 6,
+        "v2_4": 6
+      },
+      "modes": {
+        "full": 4,
+        "context": 5,
+        "raw": 1
+      }
+    }
+  },
+  "coupled": [
+    47,
+    47,
+    47,
+    47,
+    47
+  ]
+}
