@@ -1,0 +1,259 @@
+{
+  "kind": "archive",
+  "tag": "pluto_18_ordered",
+  "source": "letters",
+  "condition": "pluto_18_ordered",
+  "decisions_sha256": "3cbb3f1c3e81134df9daba507d95afd76c6ecdbff622be1b1b2e4c51b1e37330",
+  "runs": [
+    {
+      "rep": 0,
+      "seed": 625241,
+      "methods": {
+        "identity": {
+          "bytes": 0,
+          "config": {},
+          "hits": 79
+        },
+        "offset": {
+          "bytes": 376,
+          "config": {},
+          "hits": 77
+        },
+        "direct": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 10.0
+          },
+          "hits": 125
+        },
+        "residual": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 0.01
+          },
+          "hits": 125
+        },
+        "distill": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 0.01
+          },
+          "hits": 112
+        },
+        "mlp": {
+          "bytes": 73336,
+          "config": {
+            "penalty": 0.01,
+            "iterations": 150,
+            "converged": false
+          },
+          "hits": 116
+        },
+        "krr": {
+          "bytes": 770056,
+          "config": {
+            "gamma": 0.25,
+            "decay": 1.0,
+            "residual": false
+          },
+          "hits": 136
+        },
+        "nystrom": {
+          "bytes": 385032,
+          "config": {
+            "count": 512,
+            "gamma": 0.25,
+            "decay": 1.0,
+            "residual": false
+          },
+          "hits": 135
+        },
+        "attention": {
+          "bytes": 770056,
+          "config": {
+            "gamma": 5.0
+          },
+          "hits": 103
+        },
+        "profile": {
+          "bytes": 18056,
+          "config": {
+            "profiles": 47,
+            "cutoff": 0.025
+          },
+          "hits": 67
+        },
+        "one_axis": {
+          "bytes": 18056,
+          "config": {},
+          "hits": 66
+        },
+        "mahalanobis": {
+          "bytes": 36104,
+          "config": {
+            "shrink": 0.1
+          },
+          "hits": 72
+        },
+        "clip": {
+          "bytes": 8,
+          "config": {
+            "radius": 3.0
+          },
+          "hits": 113
+        },
+        "student": {
+          "bytes": 17680,
+          "config": {
+            "scale": 2.0
+          },
+          "hits": 67
+        },
+        "mix": {
+          "bytes": 403088,
+          "config": {
+            "left": "residual",
+            "right": "nystrom",
+            "weight": 0.25
+          },
+          "hits": 134
+        },
+        "range_reject": {
+          "bytes": 8,
+          "config": {
+            "bound": 6.782329983125268
+          },
+          "hits": 91
+        },
+        "mad_reject": {
+          "bytes": 8,
+          "config": {
+            "radius": 8.0
+          },
+          "hits": 96
+        },
+        "hist_score": {
+          "bytes": 98707,
+          "config": {
+            "max_iter": 40,
+            "learning_rate": 0.12,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "max_bins": 255,
+            "early_stopping": false,
+            "seed": 625241,
+            "features": 14,
+            "bytes_format": "pickle5"
+          },
+          "hits": 148
+        },
+        "hist_teacher": {
+          "bytes": 98863,
+          "config": {
+            "max_iter": 40,
+            "learning_rate": 0.12,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "max_bins": 255,
+            "early_stopping": false,
+            "seed": 625241,
+            "features": 14,
+            "bytes_format": "pickle5"
+          },
+          "hits": 157
+        },
+        "context_boost": {
+          "bytes": 308339,
+          "hits": 198,
+          "config": {
+            "seed": 625241,
+            "coupled": 0,
+            "blend": 0.25,
+            "margin": 0.0,
+            "pursuit": false
+          }
+        }
+      },
+      "selected": "context_boost",
+      "fit_seconds": {
+        "context_boost": 0.4873523999704048,
+        "adaptive": 0.8459121000487357,
+        "axes_model": 0.8299828000599518,
+        "no_context": 0.6973330000182614
+      },
+      "adaptive": {
+        "bytes": 374796,
+        "hits": 201,
+        "config": {
+          "seed": 625241,
+          "coupled": 0,
+          "blend": 0.5,
+          "margin": 0.0
+        }
+      },
+      "axes_model": {
+        "bytes": 374796,
+        "hits": 201,
+        "config": {
+          "seed": 625241,
+          "coupled": 0,
+          "blend": 0.5,
+          "margin": 0.0,
+          "profiles": false
+        }
+      },
+      "no_context": {
+        "bytes": 341804,
+        "hits": 164,
+        "config": {
+          "seed": 625241,
+          "coupled": 0,
+          "blend": 0.75,
+          "margin": 0.0,
+          "context": false
+        }
+      },
+      "received_sha256": "b501f68d909b5702729372f5afd1b8e93c0ec17f9dc09faadf1f251f596d96f5",
+      "test_source_sha256": "870982ebbbd6319a595e49c4b554da75bc8d5c44609a1edbb0a3bdfa5574688b",
+      "restored_sha256": "9586fe27457ce331d448da1c995bd91bd4fb25c87648d32076b48536c2ad168f",
+      "errors": {
+        "raw": {
+          "mae": 0.5390260635610417,
+          "mse": 2.0684620341290576,
+          "large": 11265,
+          "multiple": 1024
+        },
+        "profile": {
+          "mae": 0.6506200541821819,
+          "mse": 2.1686686123807735,
+          "large": 21272,
+          "multiple": 1024
+        },
+        "adaptive": {
+          "mae": 0.24223387435670884,
+          "mse": 0.18555156566728015,
+          "large": 14479,
+          "multiple": 1024
+        },
+        "regression": {
+          "mae": 0.24211227357280116,
+          "mse": 0.1859160909560659,
+          "large": 14463,
+          "multiple": 1024
+        },
+        "ungated": {
+          "mae": 0.24223387435670884,
+          "mse": 0.18555156566728015,
+          "large": 14479,
+          "multiple": 1024
+        }
+      },
+      "predict_seconds": 0.2765998999821022,
+      "abstentions": 0,
+      "calibration_sha256": "9fffcb7cee0f0d1dfdcf3615475c30690ba51f892f591c27d84eb7a8e8c537b6",
+      "teacher_sha256": "35d133551690849e8d69ac8d57d6f7fd1e5469e82668e869c4ca719131c7fb48"
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "kind": "archive",
+  "tag": "pluto_15_ordered",
+  "source": "letters",
+  "condition": "pluto_15_ordered",
+  "decisions_sha256": "fbb216626c8a89e5e8004c5d2bcbb50f0ef60e35811054147bd251b2d7070ac0",
+  "runs": [
+    {
+      "rep": 0,
+      "seed": 625241,
+      "methods": {
+        "identity": {
+          "bytes": 0,
+          "config": {},
+          "hits": 41
+        },
+        "offset": {
+          "bytes": 376,
+          "config": {},
+          "hits": 43
+        },
+        "direct": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 0.1
+          },
+          "hits": 107
+        },
+        "residual": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 0.01
+          },
+          "hits": 108
+        },
+        "distill": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 1.0
+          },
+          "hits": 82
+        },
+        "mlp": {
+          "bytes": 73336,
+          "config": {
+            "penalty": 0.01,
+            "iterations": 150,
+            "converged": false
+          },
+          "hits": 75
+        },
+        "krr": {
+          "bytes": 770056,
+          "config": {
+            "gamma": 0.05,
+            "decay": 1.0,
+            "residual": false
+          },
+          "hits": 109
+        },
+        "nystrom": {
+          "bytes": 385032,
+          "config": {
+            "count": 512,
+            "gamma": 0.05,
+            "decay": 1.0,
+            "residual": false
+          },
+          "hits": 109
+        },
+        "attention": {
+          "bytes": 770056,
+          "config": {
+            "gamma": 5.0
+          },
+          "hits": 52
+        },
+        "profile": {
+          "bytes": 18056,
+          "config": {
+            "profiles": 47,
+            "cutoff": 0.025
+          },
+          "hits": 21
+        },
+        "one_axis": {
+          "bytes": 18056,
+          "config": {},
+          "hits": 21
+        },
+        "mahalanobis": {
+          "bytes": 36104,
+          "config": {
+            "shrink": 0.1
+          },
+          "hits": 24
+        },
+        "clip": {
+          "bytes": 8,
+          "config": {
+            "radius": 3.0
+          },
+          "hits": 74
+        },
+        "student": {
+          "bytes": 17680,
+          "config": {
+            "scale": 2.0
+          },
+          "hits": 22
+        },
+        "mix": {
+          "bytes": 403088,
+          "config": {
+            "left": "residual",
+            "right": "nystrom",
+            "weight": 0.25
+          },
+          "hits": 107
+        },
+        "range_reject": {
+          "bytes": 8,
+          "config": {
+            "bound": 6.782329983125268
+          },
+          "hits": 46
+        },
+        "mad_reject": {
+          "bytes": 8,
+          "config": {
+            "radius": 4.0
+          },
+          "hits": 53
+        },
+        "hist_score": {
+          "bytes": 98715,
+          "config": {
+            "max_iter": 40,
+            "learning_rate": 0.12,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "max_bins": 255,
+            "early_stopping": false,
+            "seed": 625241,
+            "features": 14,
+            "bytes_format": "pickle5"
+          },
+          "hits": 99
+        },
+        "hist_teacher": {
+          "bytes": 98871,
+          "config": {
+            "max_iter": 40,
+            "learning_rate": 0.12,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "max_bins": 255,
+            "early_stopping": false,
+            "seed": 625241,
+            "features": 14,
+            "bytes_format": "pickle5"
+          },
+          "hits": 97
+        },
+        "context_boost": {
+          "bytes": 308355,
+          "hits": 174,
+          "config": {
+            "seed": 625241,
+            "coupled": 0,
+            "blend": 0.75,
+            "margin": 0.0,
+            "pursuit": false
+          }
+        }
+      },
+      "selected": "context_boost",
+      "fit_seconds": {
+        "context_boost": 0.506502499920316,
+        "adaptive": 0.850083600031212,
+        "axes_model": 0.8249546000733972,
+        "no_context": 0.7118171999463812
+      },
+      "adaptive": {
+        "bytes": 374812,
+        "hits": 177,
+        "config": {
+          "seed": 625241,
+          "coupled": 0,
+          "blend": 1.0,
+          "margin": 0.0
+        }
+      },
+      "axes_model": {
+        "bytes": 374812,
+        "hits": 177,
+        "config": {
+          "seed": 625241,
+          "coupled": 0,
+          "blend": 1.0,
+          "margin": 0.0,
+          "profiles": false
+        }
+      },
+      "no_context": {
+        "bytes": 341820,
+        "hits": 114,
+        "config": {
+          "seed": 625241,
+          "coupled": 0,
+          "blend": 0.75,
+          "margin": 0.0,
+          "context": false
+        }
+      },
+      "received_sha256": "e1f7055fa18b93931f48f4328afea3bf33968bcc69dcb2888a7692f9a04316b5",
+      "test_source_sha256": "870982ebbbd6319a595e49c4b554da75bc8d5c44609a1edbb0a3bdfa5574688b",
+      "restored_sha256": "71c15513ec5c98d4b079a412d7c2fa477ef430cc2ab50dbdd0050d218817f803",
+      "errors": {
+        "raw": {
+          "mae": 0.9022092925240305,
+          "mse": 3.4968413403531264,
+          "large": 18824,
+          "multiple": 1024
+        },
+        "profile": {
+          "mae": 1.0990656159222096,
+          "mse": 4.163253768667939,
+          "large": 30860,
+          "multiple": 1024
+        },
+        "adaptive": {
+          "mae": 0.3297880169250255,
+          "mse": 0.2795881844839507,
+          "large": 20674,
+          "multiple": 1024
+        },
+        "regression": {
+          "mae": 0.3295004410916701,
+          "mse": 0.27940300286994363,
+          "large": 20662,
+          "multiple": 1024
+        },
+        "ungated": {
+          "mae": 0.3297880169250255,
+          "mse": 0.2795881844839507,
+          "large": 20674,
+          "multiple": 1024
+        }
+      },
+      "predict_seconds": 0.2727346000028774,
+      "abstentions": 0,
+      "calibration_sha256": "717fb3eca0bd4822babaad0b7920b21fec87f0143638b9a0291f178fc448d1dd",
+      "teacher_sha256": "35d133551690849e8d69ac8d57d6f7fd1e5469e82668e869c4ca719131c7fb48"
+    }
+  ]
+}

@@ -1,0 +1,1259 @@
+{
+  "kind": "archive",
+  "tag": "arof_7_matched",
+  "source": "letters",
+  "condition": "arof_7_matched",
+  "decisions_sha256": "15e864ab4c4767e8e64d777bc6b240d60075f45976173e3f975f0271d97bbb2a",
+  "runs": [
+    {
+      "rep": 0,
+      "seed": 625241,
+      "methods": {
+        "identity": {
+          "bytes": 0,
+          "config": {},
+          "hits": 54
+        },
+        "offset": {
+          "bytes": 376,
+          "config": {},
+          "hits": 53
+        },
+        "direct": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 10.0
+          },
+          "hits": 117
+        },
+        "residual": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 0.01
+          },
+          "hits": 107
+        },
+        "distill": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 1.0
+          },
+          "hits": 96
+        },
+        "mlp": {
+          "bytes": 73336,
+          "config": {
+            "penalty": 0.01,
+            "iterations": 150,
+            "converged": false
+          },
+          "hits": 96
+        },
+        "krr": {
+          "bytes": 770056,
+          "config": {
+            "gamma": 1.0,
+            "decay": 1.0,
+            "residual": false
+          },
+          "hits": 128
+        },
+        "nystrom": {
+          "bytes": 385032,
+          "config": {
+            "count": 512,
+            "gamma": 1.0,
+            "decay": 0.001,
+            "residual": false
+          },
+          "hits": 117
+        },
+        "attention": {
+          "bytes": 770056,
+          "config": {
+            "gamma": 5.0
+          },
+          "hits": 68
+        },
+        "profile": {
+          "bytes": 18056,
+          "config": {
+            "profiles": 47,
+            "cutoff": 0.025
+          },
+          "hits": 44
+        },
+        "one_axis": {
+          "bytes": 18056,
+          "config": {},
+          "hits": 44
+        },
+        "mahalanobis": {
+          "bytes": 36104,
+          "config": {
+            "shrink": 0.1
+          },
+          "hits": 47
+        },
+        "clip": {
+          "bytes": 8,
+          "config": {
+            "radius": 3.0
+          },
+          "hits": 75
+        },
+        "student": {
+          "bytes": 17680,
+          "config": {
+            "scale": 0.6
+          },
+          "hits": 39
+        },
+        "mix": {
+          "bytes": 403088,
+          "config": {
+            "left": "residual",
+            "right": "nystrom",
+            "weight": 0.25
+          },
+          "hits": 110
+        },
+        "range_reject": {
+          "bytes": 8,
+          "config": {
+            "bound": 6.782329983125268
+          },
+          "hits": 61
+        },
+        "mad_reject": {
+          "bytes": 8,
+          "config": {
+            "radius": 8.0
+          },
+          "hits": 66
+        },
+        "hist_score": {
+          "bytes": 97995,
+          "config": {
+            "max_iter": 40,
+            "learning_rate": 0.12,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "max_bins": 255,
+            "early_stopping": false,
+            "seed": 625241,
+            "features": 14,
+            "bytes_format": "pickle5"
+          },
+          "hits": 120
+        },
+        "hist_teacher": {
+          "bytes": 98151,
+          "config": {
+            "max_iter": 40,
+            "learning_rate": 0.12,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "max_bins": 255,
+            "early_stopping": false,
+            "seed": 625241,
+            "features": 14,
+            "bytes_format": "pickle5"
+          },
+          "hits": 134
+        },
+        "context_boost": {
+          "bytes": 306163,
+          "hits": 186,
+          "config": {
+            "seed": 625241,
+            "coupled": 0,
+            "blend": 1.0,
+            "margin": 0.0,
+            "pursuit": false
+          }
+        }
+      },
+      "selected": "context_boost",
+      "fit_seconds": {
+        "context_boost": 0.4929471999639645,
+        "adaptive": 0.8573621000396088,
+        "axes_model": 0.8492985999910161,
+        "no_context": 0.7050510999979451
+      },
+      "adaptive": {
+        "bytes": 372620,
+        "hits": 192,
+        "config": {
+          "seed": 625241,
+          "coupled": 0,
+          "blend": 0.75,
+          "margin": 0.0
+        }
+      },
+      "axes_model": {
+        "bytes": 372620,
+        "hits": 192,
+        "config": {
+          "seed": 625241,
+          "coupled": 0,
+          "blend": 0.75,
+          "margin": 0.0,
+          "profiles": false
+        }
+      },
+      "no_context": {
+        "bytes": 339628,
+        "hits": 138,
+        "config": {
+          "seed": 625241,
+          "coupled": 0,
+          "blend": 0.5,
+          "margin": 0.0,
+          "context": false
+        }
+      },
+      "received_sha256": "e54f99290af9f78880d4ca1ee480ebed690c170ea173f8e10e5219b7124fe4c1",
+      "test_source_sha256": "495d2e65500ae47976b70561679593658bd9f19ebc13a5bb819c2b606427a548",
+      "restored_sha256": "bf4936c6638b03f64ddd3f10a2a559770a57fe48e11618ab688e2d468922f4ff",
+      "errors": {
+        "raw": {
+          "mae": 0.5971006662618638,
+          "mse": 2.375199067791872,
+          "large": 12756,
+          "multiple": 1120
+        },
+        "profile": {
+          "mae": 0.7339471680688161,
+          "mse": 2.5288630786098327,
+          "large": 24866,
+          "multiple": 1120
+        },
+        "adaptive": {
+          "mae": 0.2295406179385498,
+          "mse": 0.18008310696883273,
+          "large": 14584,
+          "multiple": 1120
+        },
+        "regression": {
+          "mae": 0.2292321623966617,
+          "mse": 0.1796637491612298,
+          "large": 14567,
+          "multiple": 1120
+        },
+        "ungated": {
+          "mae": 0.2295406179385498,
+          "mse": 0.18008310696883273,
+          "large": 14584,
+          "multiple": 1120
+        }
+      },
+      "predict_seconds": 0.3144583000103012,
+      "abstentions": 0,
+      "calibration_sha256": "34daeb51318fe17d48d10e79cef0642a1997fd374710aff7c3b1d96fe49c33b4",
+      "teacher_sha256": "35d133551690849e8d69ac8d57d6f7fd1e5469e82668e869c4ca719131c7fb48"
+    },
+    {
+      "rep": 1,
+      "seed": 625277,
+      "methods": {
+        "identity": {
+          "bytes": 0,
+          "config": {},
+          "hits": 123
+        },
+        "offset": {
+          "bytes": 376,
+          "config": {},
+          "hits": 122
+        },
+        "direct": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 1.0
+          },
+          "hits": 156
+        },
+        "residual": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 0.01
+          },
+          "hits": 153
+        },
+        "distill": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 0.1
+          },
+          "hits": 133
+        },
+        "mlp": {
+          "bytes": 73336,
+          "config": {
+            "penalty": 1.0,
+            "iterations": 150,
+            "converged": false
+          },
+          "hits": 143
+        },
+        "krr": {
+          "bytes": 770056,
+          "config": {
+            "gamma": 0.25,
+            "decay": 0.001,
+            "residual": false
+          },
+          "hits": 162
+        },
+        "nystrom": {
+          "bytes": 385032,
+          "config": {
+            "count": 512,
+            "gamma": 1.0,
+            "decay": 1.0,
+            "residual": false
+          },
+          "hits": 162
+        },
+        "attention": {
+          "bytes": 770056,
+          "config": {
+            "gamma": 5.0
+          },
+          "hits": 128
+        },
+        "profile": {
+          "bytes": 18056,
+          "config": {
+            "profiles": 47,
+            "cutoff": 0.025
+          },
+          "hits": 112
+        },
+        "one_axis": {
+          "bytes": 18056,
+          "config": {},
+          "hits": 110
+        },
+        "mahalanobis": {
+          "bytes": 36104,
+          "config": {
+            "shrink": 0.1
+          },
+          "hits": 128
+        },
+        "clip": {
+          "bytes": 8,
+          "config": {
+            "radius": 4.0
+          },
+          "hits": 139
+        },
+        "student": {
+          "bytes": 17680,
+          "config": {
+            "scale": 0.3
+          },
+          "hits": 102
+        },
+        "mix": {
+          "bytes": 54160,
+          "config": {
+            "left": "residual",
+            "right": "mahalanobis",
+            "weight": 0.75
+          },
+          "hits": 157
+        },
+        "range_reject": {
+          "bytes": 8,
+          "config": {
+            "bound": 6.782329983125268
+          },
+          "hits": 136
+        },
+        "mad_reject": {
+          "bytes": 8,
+          "config": {
+            "radius": 12.0
+          },
+          "hits": 133
+        },
+        "hist_score": {
+          "bytes": 97884,
+          "config": {
+            "max_iter": 40,
+            "learning_rate": 0.12,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "max_bins": 255,
+            "early_stopping": false,
+            "seed": 625277,
+            "features": 14,
+            "bytes_format": "pickle5"
+          },
+          "hits": 166
+        },
+        "hist_teacher": {
+          "bytes": 98040,
+          "config": {
+            "max_iter": 40,
+            "learning_rate": 0.12,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "max_bins": 255,
+            "early_stopping": false,
+            "seed": 625277,
+            "features": 14,
+            "bytes_format": "pickle5"
+          },
+          "hits": 164
+        },
+        "context_boost": {
+          "bytes": 305733,
+          "hits": 211,
+          "config": {
+            "seed": 625277,
+            "coupled": 0,
+            "blend": 0.5,
+            "margin": 0.0,
+            "pursuit": false
+          }
+        }
+      },
+      "selected": "context_boost",
+      "fit_seconds": {
+        "context_boost": 0.4936263000126928,
+        "adaptive": 0.8432025000220165,
+        "axes_model": 0.8528045000275597,
+        "no_context": 0.6946470000548288
+      },
+      "adaptive": {
+        "bytes": 372158,
+        "hits": 212,
+        "config": {
+          "seed": 625277,
+          "coupled": 0,
+          "blend": 0.75,
+          "margin": 0.0
+        }
+      },
+      "axes_model": {
+        "bytes": 372158,
+        "hits": 212,
+        "config": {
+          "seed": 625277,
+          "coupled": 0,
+          "blend": 0.75,
+          "margin": 0.0,
+          "profiles": false
+        }
+      },
+      "no_context": {
+        "bytes": 339166,
+        "hits": 173,
+        "config": {
+          "seed": 625277,
+          "coupled": 0,
+          "blend": 0.1,
+          "margin": 0.0,
+          "context": false
+        }
+      },
+      "received_sha256": "827de1da47c93e3bfc5b40304b2d3f54e31f316f0c868e9c3c656b518fb4f369",
+      "test_source_sha256": "6cde4b16e5a55246a76a68d5008c848b51d4e7fbf03ba65fce19d787060c6389",
+      "restored_sha256": "82e9b36320ae85f1779aa273573eb939a70ade32dccd224897dc693be662aa19",
+      "errors": {
+        "raw": {
+          "mae": 0.3632854631201986,
+          "mse": 1.272229727700803,
+          "large": 8809,
+          "multiple": 982
+        },
+        "profile": {
+          "mae": 0.44363485893353516,
+          "mse": 1.2894252049398458,
+          "large": 16247,
+          "multiple": 1039
+        },
+        "adaptive": {
+          "mae": 0.17884701430022645,
+          "mse": 0.1329411464959566,
+          "large": 10663,
+          "multiple": 1045
+        },
+        "regression": {
+          "mae": 0.17973958507929536,
+          "mse": 0.13428972389867594,
+          "large": 10651,
+          "multiple": 1051
+        },
+        "ungated": {
+          "mae": 0.17987300002864537,
+          "mse": 0.13319910161009307,
+          "large": 10688,
+          "multiple": 1051
+        }
+      },
+      "predict_seconds": 0.2999781999969855,
+      "abstentions": 20,
+      "calibration_sha256": "dab8b2bce4a5ba0ad941c85a4b9e24c11b04abbb70bd6ae9042ed2dfb693e6fd",
+      "teacher_sha256": "59532fd6df2ebfd9084d6de3dcb8301ec1f95958040fae673ac5a07a536f0f92"
+    },
+    {
+      "rep": 2,
+      "seed": 625301,
+      "methods": {
+        "identity": {
+          "bytes": 0,
+          "config": {},
+          "hits": 181
+        },
+        "offset": {
+          "bytes": 376,
+          "config": {},
+          "hits": 182
+        },
+        "direct": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 1.0
+          },
+          "hits": 194
+        },
+        "residual": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 0.1
+          },
+          "hits": 192
+        },
+        "distill": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 0.1
+          },
+          "hits": 162
+        },
+        "mlp": {
+          "bytes": 73336,
+          "config": {
+            "penalty": 0.01,
+            "iterations": 150,
+            "converged": false
+          },
+          "hits": 186
+        },
+        "krr": {
+          "bytes": 770056,
+          "config": {
+            "gamma": 1.0,
+            "decay": 1.0,
+            "residual": false
+          },
+          "hits": 194
+        },
+        "nystrom": {
+          "bytes": 96264,
+          "config": {
+            "count": 128,
+            "gamma": 0.05,
+            "decay": 1.0,
+            "residual": false
+          },
+          "hits": 195
+        },
+        "attention": {
+          "bytes": 770056,
+          "config": {
+            "gamma": 5.0
+          },
+          "hits": 184
+        },
+        "profile": {
+          "bytes": 17672,
+          "config": {
+            "profiles": 46,
+            "cutoff": 0.025
+          },
+          "hits": 172
+        },
+        "one_axis": {
+          "bytes": 18056,
+          "config": {},
+          "hits": 171
+        },
+        "mahalanobis": {
+          "bytes": 35336,
+          "config": {
+            "shrink": 0.01
+          },
+          "hits": 174
+        },
+        "clip": {
+          "bytes": 8,
+          "config": {
+            "radius": 4.0
+          },
+          "hits": 184
+        },
+        "student": {
+          "bytes": 17304,
+          "config": {
+            "scale": 2.0
+          },
+          "hits": 168
+        },
+        "mix": {
+          "bytes": 53392,
+          "config": {
+            "left": "residual",
+            "right": "mahalanobis",
+            "weight": 0.75
+          },
+          "hits": 196
+        },
+        "range_reject": {
+          "bytes": 8,
+          "config": {
+            "bound": 6.782329983125268
+          },
+          "hits": 186
+        },
+        "mad_reject": {
+          "bytes": 8,
+          "config": {
+            "radius": 12.0
+          },
+          "hits": 180
+        },
+        "hist_score": {
+          "bytes": 97859,
+          "config": {
+            "max_iter": 40,
+            "learning_rate": 0.12,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "max_bins": 255,
+            "early_stopping": false,
+            "seed": 625301,
+            "features": 14,
+            "bytes_format": "pickle5"
+          },
+          "hits": 205
+        },
+        "hist_teacher": {
+          "bytes": 98015,
+          "config": {
+            "max_iter": 40,
+            "learning_rate": 0.12,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "max_bins": 255,
+            "early_stopping": false,
+            "seed": 625301,
+            "features": 14,
+            "bytes_format": "pickle5"
+          },
+          "hits": 207
+        },
+        "context_boost": {
+          "bytes": 305587,
+          "hits": 224,
+          "config": {
+            "seed": 625301,
+            "coupled": 0,
+            "blend": 0.5,
+            "margin": 0.0,
+            "pursuit": false
+          }
+        }
+      },
+      "selected": "context_boost",
+      "fit_seconds": {
+        "context_boost": 0.47293839999474585,
+        "adaptive": 0.816317200078629,
+        "axes_model": 0.8030124999349937,
+        "no_context": 0.6940070000709966
+      },
+      "adaptive": {
+        "bytes": 371980,
+        "hits": 226,
+        "config": {
+          "seed": 625301,
+          "coupled": 0,
+          "blend": 1.0,
+          "margin": 0.0
+        }
+      },
+      "axes_model": {
+        "bytes": 371980,
+        "hits": 226,
+        "config": {
+          "seed": 625301,
+          "coupled": 0,
+          "blend": 1.0,
+          "margin": 0.0,
+          "profiles": false
+        }
+      },
+      "no_context": {
+        "bytes": 338988,
+        "hits": 212,
+        "config": {
+          "seed": 625301,
+          "coupled": 0,
+          "blend": 0.75,
+          "margin": 0.0,
+          "context": false
+        }
+      },
+      "received_sha256": "feee9703702ab30f554e8c21be6ec8d8c790da1b1e93b7d10d391d858667fb8a",
+      "test_source_sha256": "604d5534615ae92a2e483435f10a618d90ca9107df45d8aff9afb64f474f135b",
+      "restored_sha256": "0fe89c3081e733fbc36b0d13b1cc7ed32588009417c91db5f4a1d6d25efab296",
+      "errors": {
+        "raw": {
+          "mae": 0.22625800315332106,
+          "mse": 0.6773459880458361,
+          "large": 6738,
+          "multiple": 955
+        },
+        "profile": {
+          "mae": 0.27671557568052085,
+          "mse": 0.6343947507411146,
+          "large": 11198,
+          "multiple": 1020
+        },
+        "adaptive": {
+          "mae": 0.15569350086034892,
+          "mse": 0.1038985205441241,
+          "large": 9454,
+          "multiple": 1039
+        },
+        "regression": {
+          "mae": 0.15687556140632117,
+          "mse": 0.10341889609358612,
+          "large": 9463,
+          "multiple": 1045
+        },
+        "ungated": {
+          "mae": 0.15718783533156228,
+          "mse": 0.10410302659702408,
+          "large": 9478,
+          "multiple": 1044
+        }
+      },
+      "predict_seconds": 0.2830507999751717,
+      "abstentions": 35,
+      "calibration_sha256": "94f30952f07f479389e18b0c8ca505b8723795b052e577ea9c9467e3ecda63be",
+      "teacher_sha256": "18e8d9894b870142d66583c020aa5b67716b5cde8059f71069d9e87459609a81"
+    },
+    {
+      "rep": 3,
+      "seed": 625319,
+      "methods": {
+        "identity": {
+          "bytes": 0,
+          "config": {},
+          "hits": 138
+        },
+        "offset": {
+          "bytes": 376,
+          "config": {},
+          "hits": 137
+        },
+        "direct": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 10.0
+          },
+          "hits": 168
+        },
+        "residual": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 0.001
+          },
+          "hits": 154
+        },
+        "distill": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 1.0
+          },
+          "hits": 135
+        },
+        "mlp": {
+          "bytes": 73336,
+          "config": {
+            "penalty": 0.01,
+            "iterations": 150,
+            "converged": false
+          },
+          "hits": 152
+        },
+        "krr": {
+          "bytes": 770056,
+          "config": {
+            "gamma": 3.0,
+            "decay": 0.001,
+            "residual": false
+          },
+          "hits": 174
+        },
+        "nystrom": {
+          "bytes": 385032,
+          "config": {
+            "count": 512,
+            "gamma": 1.0,
+            "decay": 1.0,
+            "residual": false
+          },
+          "hits": 166
+        },
+        "attention": {
+          "bytes": 770056,
+          "config": {
+            "gamma": 5.0
+          },
+          "hits": 137
+        },
+        "profile": {
+          "bytes": 18056,
+          "config": {
+            "profiles": 47,
+            "cutoff": 0.025
+          },
+          "hits": 125
+        },
+        "one_axis": {
+          "bytes": 18056,
+          "config": {},
+          "hits": 130
+        },
+        "mahalanobis": {
+          "bytes": 36104,
+          "config": {
+            "shrink": 0.01
+          },
+          "hits": 138
+        },
+        "clip": {
+          "bytes": 8,
+          "config": {
+            "radius": 4.0
+          },
+          "hits": 140
+        },
+        "student": {
+          "bytes": 17680,
+          "config": {
+            "scale": 2.0
+          },
+          "hits": 120
+        },
+        "mix": {
+          "bytes": 421144,
+          "config": {
+            "left": "nystrom",
+            "right": "mahalanobis",
+            "weight": 0.75
+          },
+          "hits": 167
+        },
+        "range_reject": {
+          "bytes": 8,
+          "config": {
+            "bound": 6.782329983125268
+          },
+          "hits": 148
+        },
+        "mad_reject": {
+          "bytes": 8,
+          "config": {
+            "radius": 12.0
+          },
+          "hits": 148
+        },
+        "hist_score": {
+          "bytes": 97892,
+          "config": {
+            "max_iter": 40,
+            "learning_rate": 0.12,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "max_bins": 255,
+            "early_stopping": false,
+            "seed": 625319,
+            "features": 14,
+            "bytes_format": "pickle5"
+          },
+          "hits": 180
+        },
+        "hist_teacher": {
+          "bytes": 98048,
+          "config": {
+            "max_iter": 40,
+            "learning_rate": 0.12,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "max_bins": 255,
+            "early_stopping": false,
+            "seed": 625319,
+            "features": 14,
+            "bytes_format": "pickle5"
+          },
+          "hits": 178
+        },
+        "context_boost": {
+          "bytes": 305685,
+          "hits": 210,
+          "config": {
+            "seed": 625319,
+            "coupled": 0,
+            "blend": 0.1,
+            "margin": 0.0,
+            "pursuit": false
+          }
+        }
+      },
+      "selected": "context_boost",
+      "fit_seconds": {
+        "context_boost": 0.4785014999797568,
+        "adaptive": 0.8140865999739617,
+        "axes_model": 0.8166099999798462,
+        "no_context": 0.6927878999849781
+      },
+      "adaptive": {
+        "bytes": 372094,
+        "hits": 214,
+        "config": {
+          "seed": 625319,
+          "coupled": 0,
+          "blend": 1.0,
+          "margin": 0.1
+        }
+      },
+      "axes_model": {
+        "bytes": 372094,
+        "hits": 214,
+        "config": {
+          "seed": 625319,
+          "coupled": 0,
+          "blend": 1.0,
+          "margin": 0.1,
+          "profiles": false
+        }
+      },
+      "no_context": {
+        "bytes": 339102,
+        "hits": 185,
+        "config": {
+          "seed": 625319,
+          "coupled": 0,
+          "blend": 0.75,
+          "margin": 0.0,
+          "context": false
+        }
+      },
+      "received_sha256": "7e669d1093bf52fafac04175ed407075c97d8e772a1f44147fa85fe50a74931f",
+      "test_source_sha256": "045c254fb7a8cbffdf55a2c5742b69246051adcc4105e9d664aeb145b7255e3c",
+      "restored_sha256": "2bc082e9ffb85ba71587fb3099427d285d7cc400032db70a2fea1670e9637c69",
+      "errors": {
+        "raw": {
+          "mae": 0.3057764115395613,
+          "mse": 1.0266046324343014,
+          "large": 7695,
+          "multiple": 1111
+        },
+        "profile": {
+          "mae": 0.35905350132657726,
+          "mse": 0.9527477355529494,
+          "large": 13972,
+          "multiple": 1116
+        },
+        "adaptive": {
+          "mae": 0.17195014640644737,
+          "mse": 0.13494094064471418,
+          "large": 9973,
+          "multiple": 1116
+        },
+        "regression": {
+          "mae": 0.16946277933711482,
+          "mse": 0.12015938137304148,
+          "large": 9982,
+          "multiple": 1116
+        },
+        "ungated": {
+          "mae": 0.16995654016457282,
+          "mse": 0.12005591710336558,
+          "large": 10024,
+          "multiple": 1116
+        }
+      },
+      "predict_seconds": 0.27838310005608946,
+      "abstentions": 16,
+      "calibration_sha256": "9f7a521e9d764f6cf9b47d6d1dfcf39e42ad4cb81479c42d9c16093cd44bfae0",
+      "teacher_sha256": "2cd1d6ed6c54ee1e2640342ff51ed4ee7e47fcda66372e539b87f771b39afc86"
+    },
+    {
+      "rep": 4,
+      "seed": 625351,
+      "methods": {
+        "identity": {
+          "bytes": 0,
+          "config": {},
+          "hits": 121
+        },
+        "offset": {
+          "bytes": 376,
+          "config": {},
+          "hits": 121
+        },
+        "direct": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 10.0
+          },
+          "hits": 163
+        },
+        "residual": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 0.01
+          },
+          "hits": 154
+        },
+        "distill": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 0.1
+          },
+          "hits": 128
+        },
+        "mlp": {
+          "bytes": 73336,
+          "config": {
+            "penalty": 1.0,
+            "iterations": 150,
+            "converged": false
+          },
+          "hits": 149
+        },
+        "krr": {
+          "bytes": 770056,
+          "config": {
+            "gamma": 0.25,
+            "decay": 0.03,
+            "residual": false
+          },
+          "hits": 167
+        },
+        "nystrom": {
+          "bytes": 96264,
+          "config": {
+            "count": 128,
+            "gamma": 0.25,
+            "decay": 1.0,
+            "residual": false
+          },
+          "hits": 165
+        },
+        "attention": {
+          "bytes": 770056,
+          "config": {
+            "gamma": 5.0
+          },
+          "hits": 138
+        },
+        "profile": {
+          "bytes": 18056,
+          "config": {
+            "profiles": 47,
+            "cutoff": 0.025
+          },
+          "hits": 124
+        },
+        "one_axis": {
+          "bytes": 18056,
+          "config": {},
+          "hits": 133
+        },
+        "mahalanobis": {
+          "bytes": 36104,
+          "config": {
+            "shrink": 0.5
+          },
+          "hits": 125
+        },
+        "clip": {
+          "bytes": 8,
+          "config": {
+            "radius": 4.0
+          },
+          "hits": 136
+        },
+        "student": {
+          "bytes": 17680,
+          "config": {
+            "scale": 2.0
+          },
+          "hits": 115
+        },
+        "mix": {
+          "bytes": 114320,
+          "config": {
+            "left": "residual",
+            "right": "nystrom",
+            "weight": 0.25
+          },
+          "hits": 158
+        },
+        "range_reject": {
+          "bytes": 8,
+          "config": {
+            "bound": 6.782329983125268
+          },
+          "hits": 127
+        },
+        "mad_reject": {
+          "bytes": 8,
+          "config": {
+            "radius": 12.0
+          },
+          "hits": 122
+        },
+        "hist_score": {
+          "bytes": 97915,
+          "config": {
+            "max_iter": 40,
+            "learning_rate": 0.12,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "max_bins": 255,
+            "early_stopping": false,
+            "seed": 625351,
+            "features": 14,
+            "bytes_format": "pickle5"
+          },
+          "hits": 164
+        },
+        "hist_teacher": {
+          "bytes": 98071,
+          "config": {
+            "max_iter": 40,
+            "learning_rate": 0.12,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "max_bins": 255,
+            "early_stopping": false,
+            "seed": 625351,
+            "features": 14,
+            "bytes_format": "pickle5"
+          },
+          "hits": 163
+        },
+        "context_boost": {
+          "bytes": 306003,
+          "hits": 216,
+          "config": {
+            "seed": 625351,
+            "coupled": 0,
+            "blend": 0.25,
+            "margin": 0.0,
+            "pursuit": false
+          }
+        }
+      },
+      "selected": "context_boost",
+      "fit_seconds": {
+        "context_boost": 0.4745577001012862,
+        "adaptive": 0.8297818000428379,
+        "axes_model": 0.8185554000083357,
+        "no_context": 0.6771998000331223
+      },
+      "adaptive": {
+        "bytes": 372444,
+        "hits": 218,
+        "config": {
+          "seed": 625351,
+          "coupled": 0,
+          "blend": 0.5,
+          "margin": 0.0
+        }
+      },
+      "axes_model": {
+        "bytes": 372444,
+        "hits": 218,
+        "config": {
+          "seed": 625351,
+          "coupled": 0,
+          "blend": 0.5,
+          "margin": 0.0,
+          "profiles": false
+        }
+      },
+      "no_context": {
+        "bytes": 339452,
+        "hits": 178,
+        "config": {
+          "seed": 625351,
+          "coupled": 0,
+          "blend": 0.5,
+          "margin": 0.0,
+          "context": false
+        }
+      },
+      "received_sha256": "67c6cdedee71f86130045d8d00dbb4b98bea4fa0fb8329d3eb283dedb9b11521",
+      "test_source_sha256": "a98556a1374f7d74b3285ecf5f6029ebb5eb8d1af590acc4f40a5e642db6e206",
+      "restored_sha256": "fb0b9afdb6f135c77c988570dc81ceef89a6b0afd984e5b75db397de2c6a92f4",
+      "errors": {
+        "raw": {
+          "mae": 0.411402900534504,
+          "mse": 1.4089831293659378,
+          "large": 10358,
+          "multiple": 1106
+        },
+        "profile": {
+          "mae": 0.5012125838260496,
+          "mse": 1.4066633109542688,
+          "large": 18545,
+          "multiple": 1115
+        },
+        "adaptive": {
+          "mae": 0.20744242249659278,
+          "mse": 0.15368878423744423,
+          "large": 13168,
+          "multiple": 1119
+        },
+        "regression": {
+          "mae": 0.20716653763103873,
+          "mse": 0.15354789769869412,
+          "large": 13152,
+          "multiple": 1119
+        },
+        "ungated": {
+          "mae": 0.20744242249659278,
+          "mse": 0.15368878423744423,
+          "large": 13168,
+          "multiple": 1119
+        }
+      },
+      "predict_seconds": 0.2886663000099361,
+      "abstentions": 0,
+      "calibration_sha256": "eca8ab69bc86d5f99e0805426d6bd7b5c37d86f9dd82c869fcde4a44988d2f6f",
+      "teacher_sha256": "f31d59db2a44ed760fa537320f4a1fe9ba6dd157d51edac53de63eaa3e866816"
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "kind": "archive",
+  "tag": "pluto_25p5_ordered",
+  "source": "letters",
+  "condition": "pluto_25p5_ordered",
+  "decisions_sha256": "c5f344098ce2ef003f6146ec20ec8f2b0f1ce74fe101484869bb5cb537708eec",
+  "runs": [
+    {
+      "rep": 0,
+      "seed": 625241,
+      "methods": {
+        "identity": {
+          "bytes": 0,
+          "config": {},
+          "hits": 247
+        },
+        "offset": {
+          "bytes": 376,
+          "config": {},
+          "hits": 247
+        },
+        "direct": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 0.1
+          },
+          "hits": 236
+        },
+        "residual": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 10.0
+          },
+          "hits": 246
+        },
+        "distill": {
+          "bytes": 18048,
+          "config": {
+            "penalty": 0.1
+          },
+          "hits": 212
+        },
+        "mlp": {
+          "bytes": 73336,
+          "config": {
+            "penalty": 0.01,
+            "iterations": 110,
+            "converged": true
+          },
+          "hits": 244
+        },
+        "krr": {
+          "bytes": 770056,
+          "config": {
+            "gamma": 3.0,
+            "decay": 1.0,
+            "residual": true
+          },
+          "hits": 246
+        },
+        "nystrom": {
+          "bytes": 96264,
+          "config": {
+            "count": 128,
+            "gamma": 3.0,
+            "decay": 0.001,
+            "residual": true
+          },
+          "hits": 246
+        },
+        "attention": {
+          "bytes": 770056,
+          "config": {
+            "gamma": 1.0
+          },
+          "hits": 246
+        },
+        "profile": {
+          "bytes": 18056,
+          "config": {
+            "profiles": 47,
+            "cutoff": 0.025
+          },
+          "hits": 251
+        },
+        "one_axis": {
+          "bytes": 18056,
+          "config": {},
+          "hits": 253
+        },
+        "mahalanobis": {
+          "bytes": 36104,
+          "config": {
+            "shrink": 0.01
+          },
+          "hits": 248
+        },
+        "clip": {
+          "bytes": 8,
+          "config": {
+            "radius": 4.0
+          },
+          "hits": 250
+        },
+        "student": {
+          "bytes": 17680,
+          "config": {
+            "scale": 1.0
+          },
+          "hits": 250
+        },
+        "mix": {
+          "bytes": 18064,
+          "config": {
+            "left": "identity",
+            "right": "one_axis",
+            "weight": 0.25
+          },
+          "hits": 252
+        },
+        "range_reject": {
+          "bytes": 8,
+          "config": {
+            "bound": 6.782329983125268
+          },
+          "hits": 248
+        },
+        "mad_reject": {
+          "bytes": 8,
+          "config": {
+            "radius": 12.0
+          },
+          "hits": 235
+        },
+        "hist_score": {
+          "bytes": 98691,
+          "config": {
+            "max_iter": 40,
+            "learning_rate": 0.12,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "max_bins": 255,
+            "early_stopping": false,
+            "seed": 625241,
+            "features": 14,
+            "bytes_format": "pickle5"
+          },
+          "hits": 251
+        },
+        "hist_teacher": {
+          "bytes": 98847,
+          "config": {
+            "max_iter": 40,
+            "learning_rate": 0.12,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "max_bins": 255,
+            "early_stopping": false,
+            "seed": 625241,
+            "features": 14,
+            "bytes_format": "pickle5"
+          },
+          "hits": 252
+        },
+        "context_boost": {
+          "bytes": 308307,
+          "hits": 253,
+          "config": {
+            "seed": 625241,
+            "coupled": 0,
+            "blend": 0.1,
+            "margin": 0.1,
+            "pursuit": false
+          }
+        }
+      },
+      "selected": "one_axis",
+      "fit_seconds": {
+        "context_boost": 0.44878860004246235,
+        "adaptive": 0.7775426000589505,
+        "axes_model": 0.7623835999984294,
+        "no_context": 0.6414419999346137
+      },
+      "adaptive": {
+        "bytes": 374652,
+        "hits": 253,
+        "config": {
+          "seed": 625241,
+          "coupled": 0,
+          "blend": 0.1,
+          "margin": 0.0
+        }
+      },
+      "axes_model": {
+        "bytes": 374652,
+        "hits": 253,
+        "config": {
+          "seed": 625241,
+          "coupled": 0,
+          "blend": 0.1,
+          "margin": 0.0,
+          "profiles": false
+        }
+      },
+      "no_context": {
+        "bytes": 341660,
+        "hits": 253,
+        "config": {
+          "seed": 625241,
+          "coupled": 0,
+          "blend": 0.25,
+          "margin": 0.0,
+          "context": false
+        }
+      },
+      "received_sha256": "1f6b9b42b92577415e42f2aae3f2cea25496644a9d3cf2ee53ca336fbcc1bbb2",
+      "test_source_sha256": "870982ebbbd6319a595e49c4b554da75bc8d5c44609a1edbb0a3bdfa5574688b",
+      "restored_sha256": "6285d5694aefe88fa89fc1309f06e2f6e1bc88a568df3dae682bdb79dbe52593",
+      "errors": {
+        "raw": {
+          "mae": 0.021197287913888776,
+          "mse": 0.07391856163432158,
+          "large": 464,
+          "multiple": 85
+        },
+        "profile": {
+          "mae": 0.013783163294782227,
+          "mse": 0.023886600790549127,
+          "large": 523,
+          "multiple": 213
+        },
+        "adaptive": {
+          "mae": 0.017887100921530723,
+          "mse": 0.008545103997108958,
+          "large": 586,
+          "multiple": 165
+        },
+        "regression": {
+          "mae": 0.022076689093736137,
+          "mse": 0.008735561056097798,
+          "large": 594,
+          "multiple": 165
+        },
+        "ungated": {
+          "mae": 0.022070840130770594,
+          "mse": 0.008714285499319283,
+          "large": 595,
+          "multiple": 165
+        }
+      },
+      "predict_seconds": 0.23722409992478788,
+      "abstentions": 425,
+      "calibration_sha256": "45270dfe261ff569c445b7bbe3013adfd28cf1233d86dad7997bdf795c7177bc",
+      "teacher_sha256": "35d133551690849e8d69ac8d57d6f7fd1e5469e82668e869c4ca719131c7fb48"
+    }
+  ]
+}
