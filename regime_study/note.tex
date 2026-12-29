@@ -1,0 +1,345 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{HTML}{174862}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+  pdftitle={Choosing between the top two classes using score gaps in an unlabeled window}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\err}{\mathcal E}
+\newcommand{\head}[1]{\textbf{\textcolor{ink}{#1}}\enspace}
+\newcommand{\topic}[1]{\section*{\textcolor{ink}{#1}}}
+\raggedbottom
+\begin{document}
+{\small\textcolor{ink}{\textsc{Internal research note}\hfill Prepared with AI assistance}}
+\par\hrule
+\vspace{9pt}
+{\LARGE\bfseries Choosing between the top two classes\\[3pt]
+using score gaps in an unlabeled window\par}
+\vspace{5pt}
+
+A narrow gap between the top two scores can mean different things in different
+noise regimes. In one regime the runner-up may be correct almost every time
+the gap is small. In another, switching at the same gap may increase error.
+Can the other score vectors in a window resolve the ambiguity?
+
+This note gives a finite-sample bound for a classifier that learns both
+the switching thresholds and a way to distinguish two regimes. In a constructed
+binary example the expected accuracy gain exceeds \textbf{8.06 percentage points}
+over every classifier given one score vector and all window norms.
+The comparator may know both laws. The learned rule requires calibration
+in both regimes and a common hidden regime within each test window.
+The earlier pilot had only one calibration regime and failed its criteria.
+Section~5 explains the distinction.
+
+\topic{1\quad Observations and learning rule}
+For each known regime $s\in\{0,1\}$, observe $n$ independent calibration pairs
+$(X,T)$ with a common distribution within the regime. Here $X\in\mathbb R^d$,
+$d\ge2$, contains received scores. The reference class $T$ may come from a clean
+classifier and can differ from the true label $Y$. Independently of calibration,
+draw a regime $S$ and, conditionally on $S$, draw $w\ge2$ independent, identically
+distributed test rows. Only the score vectors are visible at prediction time.
+Write $R_Y(h)=\Pr(h_i\ne Y_i)$ for error on a uniformly chosen row, averaged
+over calibration, regime and window.
+
+Let $J_1,J_2$ index the two largest scores, breaking ties by index. Define
+\[
+ G=(X_{J_1}-X_{J_2})/2,\qquad
+ B=\ind\{J_2=T\}-\ind\{J_1=T\}.
+\]
+The rule $h_\tau$ selects $J_2$ if $G\le\tau$ and $J_1$ otherwise.
+
+\head{Learn the thresholds.} In each regime maximize
+$\sum_i B_i\ind\{G_i\le\tau\}$ over prefixes of sorted gaps. Include tied
+groups in full and allow the empty prefix ($\tau=-\infty$). Choose the shortest
+maximizing prefix and use its last gap if nonempty. This minimizes empirical
+classification error against $T$. Also fit one pooled threshold.
+
+\head{Learn a distinguishing interval.} For empirical gap CDFs $\widehat F_s$,
+take the minimum and maximum of $\widehat F_0-\widehat F_1$ on the pooled gaps
+and $-\infty$. Order their locations as $a,b$. The interval $\widehat I=(a,b]$
+maximizes $|\hat p_0-\hat p_1|$, where $\hat p_s$ is its empirical frequency
+in group $s$. Indeed an interval contrast is the difference of two values
+of $\widehat F_0-\widehat F_1$. Its largest absolute value is the range
+of this function, the Kuiper distance~\cite{geher}.
+
+\head{Predict.} For row $i$, use the threshold of the regime whose $\hat p_s$
+is closest to the fraction of the \emph{other} $w-1$ gaps in $\widehat I$.
+Break distance ties in favor of regime zero. Use the pooled threshold if
+$\hat p_0=\hat p_1$ or only one row is supplied. Counting interval hits once
+per window gives $O(wd)$ prediction after $O(nd+n\log n)$ fitting.
+
+\newpage
+\topic{2\quad A bound on prediction disagreement}
+Assume the conditional law of $(G,B)$ in each regime is the same at calibration
+and test time. Write $P_s$ for probability in regime $s$ and suppose
+\[
+ \Delta=\sup_{a<b}|P_0(a<G\le b)-P_1(a<G\le b)|>0.
+\]
+Suppose there exist thresholds $\tau_s^*$ and a margin $0<\gamma\le1$ such that
+almost surely in each regime,
+\[
+ \E_s[B\mid G]\ge\gamma\ \text{on }G\le\tau_s^*,\qquad
+ \E_s[B\mid G]\le-\gamma\ \text{on }G>\tau_s^*.
+\]
+Either side may be empty. The reference $h^*=h_{\tau_S^*}$ knows the regime.
+It maximizes agreement with $T$ among rules that choose a rank in $\{1,2\}$
+using just $S,G$. Optimality for $Y$ given all scores requires separate proof.
+
+\head{Proposition.} For any mixture of regimes and $0<\epsilon<\Delta/8$,
+the fitted window rule $\hat h$ satisfies
+\begin{equation}
+ \Pr(\hat h_i\ne h^*_i)
+ \le 4e^{-2n\epsilon^2}
+ +e^{-2(w-1)(\Delta/2-4\epsilon)^2}
+ +\frac{2}{(n+1)(1-e^{-\gamma^2/2})}
+ =:\err . \label{eq:bound}
+\end{equation}
+In particular $R_Y(\hat h)\le R_Y(h^*)+\err$ for any true class $Y$, since
+two predictions can incur different losses only when they differ.
+
+\head{Proof. Regime selection.} By the Dvoretzky--Kiefer--Wolfowitz inequality
+with Massart's constant \cite[eq.~(13)]{howard}, both CDFs have uniform error at
+most $\epsilon$ except with probability at most $4e^{-2n\epsilon^2}$. Each
+interval frequency then has error at most $2\epsilon$ simultaneously. Thus
+$|\hat p_0-\hat p_1|\ge\Delta-4\epsilon$, even if the population supremum is
+unattained. The true probability of $\widehat I$ lies on the correct side
+of the empirical midpoint by at least $\Delta/2-4\epsilon$. Conditional on
+calibration and regime, the one-sided Hoeffding bound on the other $w-1$
+indicators gives the second term.
+
+\head{Threshold estimation.} Analyze the fitted threshold for the true regime
+regardless of which regime was selected. By exchangeability, designate a
+uniformly random row among $n+1$ independent pairs as the test row. Condition
+on all gaps. On each side of $\tau_s^*$ order rows outward from the threshold,
+breaking ties independently of $B$. If the test row has rank $j$ on its side
+and the fitted decision differs, the calibration decisions differ on a prefix
+of length $k\ge j-1$ on that side only. A threshold cannot split a tied group.
+
+Fix the test index. Along the remaining ordered rows on this side let
+$D_\ell=B_\ell$ on the left and $D_\ell=-B_\ell$ on the right. These losses
+from reversing the reference decision are conditionally independent, bounded
+in $[-1,1]$ and have means at least $\gamma$. Under this conditioning,
+Hoeffding's lemma gives
+\[
+ \E e^{-\gamma D_\ell}
+ \le e^{-\gamma\E D_\ell+\gamma^2/2}\le e^{-\gamma^2/2}.
+ \qquad
+ M_k=\exp\left(-\gamma\sum_{\ell=1}^kD_\ell+k\gamma^2/2\right).
+\]
+Thus $M_k$ is a nonnegative supermartingale starting at one. Empirical optimality implies
+$\sum_{\ell=1}^kD_\ell\le0$ on the differing prefix. Hence $M_k\ge
+e^{(j-1)\gamma^2/2}$. Ville's inequality \cite[p.~1709]{howard} bounds
+the crossing probability by $e^{-(j-1)\gamma^2/2}$. There is at most one row
+of each rank on each side. Averaging over the test index gives at most
+$2\sum_{j\ge1}e^{-(j-1)\gamma^2/2}/(n+1)$. A union bound with regime error
+proves \eqref{eq:bound} without splitting the calibration data. \hfill$\square$
+
+The estimate concerns predictions. Several thresholds can agree on the
+entire support, so their numerical values need not be identifiable.
+
+\newpage
+\topic{3\quad Equal moments and uninformative norms}
+Draw $S$ uniformly once per window. For each row draw independent fair signs
+$Y=T$ and $R$, independent uniforms $U$ on $[-0.1,0.1]$ and $H$ on $[16,17]$,
+and independent noise $A_s$ given $S=s$. In regime zero $A_0$ equals $0$ with
+probability $2/3$ and $\pm1.5$ with probability $1/6$ each. In regime one
+$|A_1|$ equals $0.5,1.5,2.5$ with probabilities $50/64,13/64,1/64$,
+respectively, with an independent fair sign. Set
+\[
+ t=Y+A_s+U,\qquad C=R\sqrt{H-t^2},\qquad X=(C+t,C-t).
+\]
+The first coordinate represents class $+1$. Thus $G=|t|$ and the leading
+class is $\operatorname{sign}(t)$. Since $|t|\le3.6$, $H-t^2\ge3.04$.
+On each sign branch the map $(t,H)\mapsto X$ has absolute Jacobian $1/|C|$,
+so even conditional on class and regime the observation has a density.
+
+\head{What is hidden.} The two noise laws are symmetric with second and fourth
+moments $3/4$ and $27/16$. In a monomial in $C,t,Y$, odd powers of $C$
+average to zero over $R$. Substitution of $C^{2j}=(H-t^2)^j$ preserves the
+upper bound on degree in $t,Y$. Expanding $t$ therefore gives identical joint
+moments of $(X,Y)$ through total degree five. Moreover $\|X\|_2^2=2H$.
+Neighboring norms are independent of $(S,X_i,Y_i)$, and the current norm is
+already known from $X_i$. Centered norms and individual coordinates are outside
+this restriction.
+
+\head{What separates the regimes.} Each gap interval has radius $0.1$ about
+the center below. Entries in the first two rows are masses multiplied by 384.
+The last row gives the cumulative difference at the right endpoints.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Center & $0.5$ & $1$ & $1.5$ & $2.5$ & $3.5$\\
+\midrule
+Regime 0 & 64 & 256 & 0 & 64 & 0\\
+Regime 1 & 189 & 0 & 153 & 39 & 3\\
+$384(F_0-F_1)$ & $-125$ & 131 & $-22$ & 3 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Linear interpolation within intervals gives $\Delta=(131+125)/384=2/3$.
+For example, the interval $(0.7,1.3]$ has probability $2/3$ in regime
+zero and zero in regime one. A classifier that knew these probabilities
+could distinguish the regimes by counting gaps in that interval.
+
+On $E=\{G\le0.75\}$ the leading class is always wrong in regime zero.
+In regime one the correct and incorrect masses there are $50/128$ and
+$13/128$. Near $1.5$ they are $50/128$ and $1/128$. Everywhere else the
+leading class is correct. By sign symmetry these odds hold for either sign of
+$t$, and $C$ given $t$ adds no class information. Thus $\tau_0^*=0.75$,
+$\tau_1^*=0$ give the full informed Bayes rule with $\gamma=37/63$.
+
+\head{One-row limit.} Conditional on $E$, both regimes yield the same mixture
+of two equally weighted uniforms for $t$ centered at $\pm0.5$. The conditional
+law of $C$ given $t$ is also shared. Let $q$ be the common probability of
+switching on $E$ for any rule
+given $X_i$, all norms, both laws and independent training data or randomness.
+Its excess risks over informed Bayes are at least $(1-q)/6$ and $37q/128$.
+Their average is minimized at $q=0$, attained by keeping the leading class
+everywhere. The informed risk is $(0+14/128)/2=7/128$. The best one-row
+risk is $7/128+1/12=53/384$.
+
+For comparison, minimizing the \emph{maximum} excess risk over regimes
+requires $(1-q)/6=37q/128$. Switching with probability $64/175$ on $E$
+and keeping the leading class elsewhere attains $37/350$. The expected
+accuracy comparisons below use the equal mixture throughout.
+
+\newpage
+\topic{4\quad Finite samples and four artificial channels}
+By \eqref{eq:bound} the binary accuracy advantage over every one-row rule
+defined above is at least $1/12-\err$. For $w=64$, $n=8192$ per regime and
+$\epsilon=0.025$, the three terms are approximately $0.000143$, $0.001049$
+and $0.001541$. The advantage exceeds $0.08060$. With $n=2048$ and
+$\epsilon=0.038$ it exceeds $0.05049$. The rule uses neither $\epsilon$
+nor the population values $\gamma,\Delta$.
+
+\head{A multiclass construction.} Fix an even class count $d$ and a joint
+law $Q(u,y)$ of clean prediction $T=u$ and truth $Y=y$. Draw independent
+pairs from $Q$ with replacement. Group indices as $(0,1),(2,3),\ldots$.
+For $p=\lfloor u/2\rfloor$ generate the binary observation of Section~3 with
+the sign $(-1)^u$ in place of $Y$. Place the two scores at positions $2p,2p+1$.
+Fill every other position independently and uniformly on $[-9,-8]$.
+Both active scores exceed $-8$ since $|C|+|t|\le\sqrt{2H}\le\sqrt{34}$.
+The pair is visible, but the code deliberately obscures which member was sent.
+
+By symmetry the conditional law of $(G,B)$ within each regime is the same
+for every $u$. This permits calibration on uniformly drawn codewords even
+when $Q$ is imbalanced. Neighboring squared norms add independent filler
+energies to $2H$ and still carry no regime information.
+
+\head{Exact comparison for true labels.} The observed pair and signed interval
+center $z=t-U$ suffice for one-row prediction. Distinct centers give disjoint
+intervals, and all latent combinations giving the same pair and center induce
+the same within-interval density. For equal regime weights define
+\[
+ m_s(p,z,y)=\tfrac12\sum_{u\in\{2p,2p+1\}} Q(u,y)
+                   P_s(A_s=z-(-1)^u).
+\]
+The best one-row accuracy is $\sum_{p,z}\max_y\sum_s m_s(p,z,y)$,
+maximizing over \emph{all} classes. For $h^*$ sum $m_s(p,z,h^*(s,p,z))$
+over $s,p,z$. The latter rule follows the teacher thresholds even when
+the teacher errs. Subtract the first accuracy and $\err$ from the second
+to obtain the bound below.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Fixed source of $Q$ & Count & Best one-row & $h^*$ & Gain bound (pp)\\
+\midrule
+ISOLET, ridge & 1,280 & 78.78\% & 86.18\% & $>7.12$\\
+ISOLET, logistic & 1,280 & 82.74\% & 90.66\% & $>7.64$\\
+Fashion-MNIST, ridge & 5,120 & 68.51\% & 74.76\% & $>5.98$\\
+Fashion-MNIST, logistic & 5,120 & 71.06\% & 77.73\% & $>6.39$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These four calculations use $n=8192$, $w=64$ and exact rational masses
+before rounding. Each $Q$ is an empirical confusion table fixed \emph{after}
+the pilot labels became available. Counts describe those tables. The bounds
+apply to newly generated coded observations conditional on each table.
+They provide no accuracy guarantee for the original audio or images.
+
+\head{Example calculation.} For ISOLET with ridge, the one-row error is
+$8691/40960$ and the reference error is $4527/32768$. Thus the gain in
+percentage points is bounded below by
+\[
+ 100\left(\frac{8691}{40960}-\frac{4527}{32768}-\err\right)
+ \simeq 7.12968.
+\]
+For all four tables the reference happens to match the accuracy obtained by
+maximizing separately over $y$ for each $(s,p,z)$. The inequality in
+Section~2 still applies if a different confusion table breaks this equality.
+
+\newpage
+\topic{5\quad Numerical check and limits of the claim}
+\head{Does the grouping matter?} For each of 256 independent fits, generate
+16 windows of 64 rows per regime from Section~3. Compare the learned rule
+with the leading class on the same rows. Then randomly permute each fit's
+balanced collection and repartition it into windows. The permutation
+preserves every observed score and label but breaks the common-regime
+assumption. The figures below are Monte Carlo averages for the binary model.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ per regime & Leading class & Pooled threshold & Window rule & After permutation\\
+\midrule
+8,192 & 86.18\% & 86.16\% & 94.50\% & 83.06\%\\
+128 & 86.22\% & 85.59\% & 94.03\% & 83.19\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $n=8192$ the paired gain before permutation is 8.32 percentage points
+with Monte Carlo standard error 0.036 points across fits. Predictions within
+a window share data. Treating all rows as independent trials would give
+an inappropriate uncertainty estimate. At $n=128$ the bound in
+\eqref{eq:bound} is uninformative despite the simulated gain.
+
+\head{Interpretation.} The example quantifies the value of neighboring gaps
+over neighboring energies in exact arithmetic. It leaves comparisons against
+other full-window methods open. If the regime were sampled independently for
+each row, neighboring rows would be independent of that row and could provide
+only independent randomization. The balanced permutation is a separate control
+with a fixed total of each regime.
+
+\head{The earlier pilot failed its criteria.} That study calibrated on one
+corruption regime. Its method failed at least one stress test in every
+source and classifier combination. A simple rule using energy in the two
+largest components matched or exceeded its mean accuracy in all four cases.
+Those component energies differ from the total norms in Section~3.
+The present calculation assumes two known calibration groups and a designed
+channel. It cannot change the pilot outcome. For a real transmission task,
+sending a protected class index may be preferable to this code.
+
+\head{Reproduction.} The estimator is \texttt{IntervalGapClassifier} in
+\texttt{gdm\_estimators/gap.py}. The repository modules
+\texttt{regime\_study.learned} and \texttt{regime\_study.multiclass} generate
+the numerical check and the mass enumeration. The corresponding JSON records
+include seeds and confusion tables. Source data for those tables come from
+\href{https://doi.org/10.24432/C51G69}{Cole and Fanty, ISOLET} and
+\href{https://arxiv.org/abs/1708.07747}{Xiao, Rasul and Vollgraf, Fashion-MNIST}.
+
+{\small
+\head{Related results.} Group adaptation is studied by
+\href{https://jmlr.org/papers/v22/17-679.html}{Blanchard et al.\ (2021)}.
+\href{https://arxiv.org/abs/2609.11235}{Jhawar and Wang (2026, preprint)}
+analyze when unlabeled evidence identifies an adaptation choice.
+For a related prefix estimator of a change point see
+\href{https://doi.org/10.1051/ps/2018014}{Brunel (2018), Section 3.2}.
+
+\renewcommand{\refname}{Mathematical references}
+\begin{thebibliography}{2}
+\bibitem{geher} G.~P. Geh\'er.
+\href{https://arxiv.org/pdf/1606.06465}{Surjective Kuiper isometries}, eq.~(1.1).
+\bibitem{howard} S.~R. Howard and A.~Ramdas.
+\href{https://doi.org/10.3150/21-BEJ1388}{Sequential estimation of quantiles with
+applications to A/B testing and best-arm identification}.
+\emph{Bernoulli} 28 (2022), 1704--1728.
+\end{thebibliography}}
+\end{document}

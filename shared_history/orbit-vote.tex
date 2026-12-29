@@ -1,0 +1,186 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,tikz}
+\definecolor{navy}{HTML}{183752}
+\definecolor{sea}{HTML}{006957}
+\definecolor{red}{HTML}{983913}
+\definecolor{mist}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=navy,
+ pdftitle={Three votes from a single table under anonymous channel permutations}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.1em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\sectiontitle}[2]{{\small\color{sea}\textsf{\textbf{ORBITVOTE}\hfill RESEARCH NOTE\quad / \quad #1}}\par
+{\color{navy}\rule{\linewidth}{0.6pt}}\par\vskip3pt{\LARGE\bfseries\color{navy}#2\par}\vskip5pt}
+\newcommand{\lead}[1]{\textbf{\color{navy}#1}\enspace}
+\newcommand{\flag}[1]{\textbf{\color{red}#1}\enspace}
+\newcommand{\med}{\mathrm{med}}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\bx}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt}{#1}}\par\endgroup}
+\linespread{1.04}
+\raggedbottom
+\begin{document}
+\sectiontitle{01 \quad FINDINGS}{Three votes from a single table under\\[2pt] anonymous channel permutations}
+{\large Can a classifier learn to use the same lookup table several ways?}
+
+A wearable receiver gets three two-bit readings. The order of channels stays fixed during a session but is unknown. A short sequence of unlabeled readings precedes a query. An enrolled profile has labeled examples in physical channel order. We ask how the receiver should use the sequence to classify the query.
+
+\bx{\lead{Finite-sample result.} On an explicit family with five profiles, a learned rule using three votes from one label table attains Bayes accuracy with high probability. It beats every selector of one permutation and one of four arbitrary tables. The competitors may use exactly the same history and know the population law.}
+
+\lead{What is being compared.} Both rules must commit to their operations before seeing the query. A one-read rule can change both its chosen table and permutation from session to session. The three-read rule can instead combine three orientations of one table by plurality. Its selector also stores profiles and distances. The theorem concerns the form of the decision, with no bound on total memory or latency.
+
+\begin{center}
+\begin{tikzpicture}[x=1.44cm,y=.76cm]
+\foreach \x in {90,91,92,93,94,95} {
+ \draw[black!14] (\x-90,0.2) -- (\x-90,3.8);
+ \node[below,font=\small] at (\x-90,.2) {\x\%};}
+\foreach \y/\num/\label/\cc in {3.15/94.9601/OrbitMedoid/sea,2/93.2857/Four tables with revealed IDs/navy,.85/93.2525/Four tables with history/navy}{
+ \node[anchor=east,font=\small] at (-.12,\y) {\label};
+ \fill[\cc] (0,\y-.26) rectangle (\num-90,\y+.26);
+ \node[anchor=west,font=\small,text=\cc] at (\num-90+.06,\y) {\num\%};}
+\end{tikzpicture}
+
+{\small Synthetic accuracy on successful training. Axis starts at 90\%. Each profile has 384 labeled packets. A session supplies 128 unlabeled packets. Independent label flips occur with probability 0.05.}
+\end{center}
+
+\flag{The field test failed.} When transferring from ideal placement to self-placement records in REALDISP, the original OrbitVote achieved 44.35\%. Its fitted single-read control made identical decisions. The best possible single-table rule reached 51.26\% on this finite test distribution. The later medoid variant changed no predictions. There is no demonstrated gain from voting in this transfer task.
+
+\lead{Status.} Internal research note prepared with AI assistance. The synthetic result and the negative experiment are separate claims. Literature priority is open. The journal manuscript on Gaussian prototype flows is a separate work.
+\newpage
+
+\sectiontitle{02 \quad CAPACITY}{What a history selector can express}
+Write $T_p z=(z_{p(0)},z_{p(1)},z_{p(2)})$ and $G=S_3$. The query received is $x=T_gz$, with the same $g$ applied to every history row. For $K$ unconstrained label tables a one-read rule has the form
+\[
+  f(C,x)=h_{j(C)}(T_{p(C)}x),\qquad 1\le j(C)\le K .
+\]
+Let $B_K$ be the best accuracy in this class. Fix a distribution $Q_u(z,y)$ per profile, a uniform profile $u$ among $M$ profiles, and an independent uniform $g$. Conditional on $(u,g)$ the history and query are independent.
+
+\lead{A computable upper bound.} Reveal $(u,g)$ to the selector alone. For fixed tables a profile can choose its best table and relative orientation $r=g\circ p$, independently of $g$. For any block $S$ of profiles sharing one table define the contribution
+\[
+ w(S)=\max_{(r_u)_{u\in S}}\ \sum_z\max_y
+  \frac1M\sum_{u\in S} Q_u(T_{r_u^{-1}}z,y).
+\]
+This follows by choosing the best label in each table cell. A common reorientation leaves the objective unchanged, so one $r_u$ can be fixed. Partitioning the profiles by their choice of table gives
+\[
+ B_K\le B_K^\rev=\max_{\mathcal P:\,|\mathcal P|\le K}
+          \sum_{S\in\mathcal P}w(S).
+\]
+If history identifies $(u,g)$ almost surely, equality holds. Otherwise revealing the pair can help. For $M=5$, precomputing all nonempty subsets costs 2,801 relative assignments, including singletons. Subset dynamic programming then gives all $K$. Randomizing the selector cannot improve a maximum of expected accuracies.
+
+\lead{A five-table upper bound for voting.} A three-read route is a multiset $A$ of three permutations. Its classifier takes a plurality over $h(T_a x)$, $a\in A$, breaking ties by the least class. A repeated permutation decides the result alone. Among the 20 triples of distinct permutations, left translation partitions the routes into four types. The two cosets of the alternating subgroup form a type of size two. Every remaining triple has trivial stabilizer, since a nontrivial stabilizer must have order three and the triple would be its coset. The remaining 18 form three types of size six.
+
+\bx{Translating a route is equivalent to permuting the input before reading its precomputed decision table. Thus one repeated-vote type and four distinct-vote types suffice. Any such three-vote classifier can be compiled into at most five one-read tables. The next example proves that five can be necessary.}
+\newpage
+
+\sectiontitle{03 \quad CONSTRUCTION}{Five noisy profiles with a shared alphabet}
+The canonical law of a profile is uniform on 21 states. Nineteen are shared. They are $333$ and the six orientations of each of $012,013,023$. The remaining two are profile-specific anchors. All training and history rows and the query are independent conditional on profile and assignment. Labels are independently flipped with probability $\eta<1/2$.
+
+Let $e$ be the identity and $t_1,t_2,t_3$ the transpositions with index strings $021,102,210$. On orbit $i$ define $h$ to be one at precisely the two orientations $e,t_i$. Also set $h(333)=1$ and set all other cells to zero. A profile keeps these positives on selected orbits and sets the remaining orbits to zero. All profiles keep the positive at $333$.
+
+\begin{center}
+\begin{tabular}{cclcc}
+\toprule
+Profile & Mask & Route applied to $h$ & Anchors & Clean positives \\
+\midrule
+1 & 111 & $e,e,e$ & 001,\ 020 & 7\\
+2 & 000 & $e,(012),(021)$ in cycle notation & 003,\ 101 & 1\\
+3 & 110 & $e,t_1,t_2$ & 112,\ 131 & 5\\
+4 & 101 & $e,t_1,t_3$ & 220,\ 212 & 5\\
+5 & 011 & $e,t_2,t_3$ & 223,\ 303 & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The second route uses the identity and both three-cycles. A majority there is impossible on a free orbit since $e,t_i$ have opposite parity. For $A=\{e,t_j,t_k\}$, two positive votes at $T_g z_i$ require $\{g^{-1},g^{-1}\circ t_i\}\subseteq A$. Each opposite-parity pair in $A$ contains $e$. Hence $i\in\{j,k\}$ and $g\in\{e,t_i\}$ are necessary and sufficient. This verifies all masks.
+
+\lead{Sharpness with the hidden pair revealed.} Each active orbit has two positives and each inactive orbit has zero. A table with $q$ positives on orbit $i$ makes at least $|q-2m_i|$ errors there for mask $m$. In a block the sum is minimized by a median. These minima can all be realized in the same orientation. The anchors have label zero and occupy distinct orbits. Enumerating partitions of the five masks yields
+\[
+   \text{minimum clean errors out of 105 for }K=1,\ldots,5:
+   \qquad 12,\ 6,\ 4,\ 2,\ 0.
+\]
+For $K=4$, one pair of distinct masks must share a table, costing at least two errors. Merging 111 into 110 attains two. The four-table bound is therefore $1-\eta-(1-2\eta)2/105$. This comparator has the true population law and the true hidden pair at its selector.
+
+\bx{\lead{Why the anchors matter.} In each anchor, one symbol appears once and another twice. Each profile has its own two unordered symbol pairs with multiplicities. One anchor identifies a profile and the position of a singleton. The other reveals a different position. Both together identify the entire channel order.}
+\newpage
+\sectiontitle{04 \quad LEARNING}{Learning the table and selecting a route}
+\lead{Fitting.} From canonical labeled observations, form a candidate list of tables. It contains the optimal one-read table for the training counts, a pooled majority table with equal profile weights and each profile's majority table with unseen cells filled from the pool. Empty pooled cells default to class zero. For each table and each profile, evaluate all 56 multisets of three permutations. Choose the combination maximizing mean profile accuracy. Repeating the best single route is feasible. This ensures training accuracy at least as high as the best one-read fit.
+
+\lead{A sufficient training event.} Let $E$ denote a strict majority of correct labels in every one of the 105 supported profile-state cells. An empty cell fails. For one cell a labeled example contributes $Z=1,-1,0$ with probabilities $(1-\eta)/21,\eta/21,20/21$. Apply Markov's inequality to $\exp(-t\sum Z)$ at $t=\tfrac12\log((1-\eta)/\eta)$ and use a union bound, using the limit at $\eta=0$ to obtain
+\[
+  \Pr(E^c)\le\delta_n=\min\left\{1,\,
+    105\left(1-\frac{1-2\sqrt{\eta(1-\eta)}}{21}\right)^n\right\}.
+\]
+On $E$ the individual table of 111 is exactly $h$. Its routes realize the strict majority of every cell. Every empirical optimum must therefore agree in all supported cells. On anchor orbits all candidates are zero, even off support. Reorientation cannot move positive examples onto those orbits. Empty cells also default to zero throughout the unused orbits.
+
+\lead{Routing.} A hypothesis $i=(u,p)$ is compatible if the fitted profile has positive count at every canonical history state under $p$. Let $S$ contain all such hypotheses and let $f_i$ be their fitted decision functions. OrbitVote uses a Dirichlet-multinomial predictive score on $S$, with $1/4$ added to each count. OrbitMedoid precomputes integer distances and selects
+\[
+  D_{ij}=\sum_{x\in\{0,1,2,3\}^3} {\bf1}\{f_i(x)\ne f_j(x)\},
+  \qquad i^*\in\arg\min_{i\in S}\sum_{j\in S}D_{ij}.
+\]
+Ties use the first index. Identical rules keep their multiplicities. An empty $S$ sends both algorithms to predictive scoring over all hypotheses. This cannot happen under the stated law on $E$.
+
+\bx{\lead{Cost.} Both methods store a single label table and three route indices per profile, plus marginal counts. The medoid also stores a $30\times30$ array of distances, 900 bytes with 8-bit entries. Once the history selects a route, each query uses three label reads. The exact fitting code allows two to six profiles.}
+\newpage
+
+\sectiontitle{05 \quad THEOREM}{The exact price of a single read}
+\lead{Theorem.} Conditional on $E$, OrbitMedoid is Bayes optimal for the constructed law. Write $a=(20/21)^m$, $b=(19/21)^m$ and $(p_0,p_1,p_2)=(b,2(a-b),1-2a+b)$. These are the probabilities of observing zero, one or both anchor types in $m$ history rows. Then
+\[
+ A_\med=A^*=1-\eta-(1-2\eta)\frac{12p_1+18p_0}{105},
+ \qquad A^*-B_4=(1-2\eta)\frac{2p_2}{105}.
+\]
+For $0\le\eta<1/2$ the gap is positive for $m\ge2$. The revealed four-table bound is beaten for $m\ge51$ because $24(20/21)^m-6(19/21)^m$ first drops below two at 51.
+
+\lead{Proof.} Each compatible hypothesis gives a particular ordered history the same probability $21^{-m}$. The query leaves these uniform weights unchanged on shared states. On anchors all candidate rules give zero.
+
+\textbf{Both anchors.} The two distinct anchor orbits identify the profile. Their singleton symbols identify two different coordinates, hence the assignment. The medoid has no clean error. Four tables cost at least two errors out of 105 even with the true hidden pair.
+
+\textbf{One anchor type.} There are two equally likely assignments, differing by a transposition $s$ fixing the observed anchor. Either decision rule is optimal because any disagreement is a tie. On an active orbit $i$ the two positive sets $\{e,t_i\}$ and $\{e,t_i\}s$ coincide if $t_i=s$ and are disjoint otherwise. There are nine active profile-orbit pairs, three for each transposition. Thus $2(9-3)=12$ clean errors per 105 states are unavoidable.
+
+\textbf{No anchors.} Each of 30 hypotheses is possible. Every shared free-orbit cell has six positive votes. The unique componentwise majority is mask 000, present among the candidates. It minimizes total Hamming loss. Its 18 clean errors per 105 states are unavoidable.
+
+\textbf{Simultaneous attainment.} Use tables 000, 110, 101 and 011. With both anchors use the identified mask except that 111 uses 110. With one anchor use either compatible alignment and the profile mask, replacing 111 with a two-bit mask containing the fixed transposition's bit. Omitting another active orbit changes only tied decisions. Without anchors choose 000. This gives the stated $B_4$. \hfill$\square$
+
+\bx{At $n=384$, $m=128$, $\eta=0.05$, success has probability at least 0.996979. The conditional advantage is 1.7076 percentage points. Even counting failed training at accuracy $\eta$, the unconditional accuracy is at least 94.6883\%.}
+
+\lead{Independent check.} In 128 additional fits, all reached the analytic risks. For each of the four cases (neither, first only, second only, both), enumerating the $5\times6\times21$ profile, assignment and query combinations gave exactly 108, 72, 72 and 0 clean errors. Multiple fits check implementation, while the probability bound follows from the training event.
+\newpage
+
+\sectiontitle{06 \quad MEASUREMENTS}{Where the separation disappears}
+The primary evaluation transfers from ideal to self-placement recordings of the same ten participants in REALDISP. The self-placement recording came first, so this is offline transfer. In each direction, a common encoder trains on half the people. The others supply ideal-placement enrollment and 64 disjoint self-placement history rows each. The two directions yield 3,763 self-placement queries. Channel anonymity is simulated. Each score averages over all six assignments, then queries per person, people and folds.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& DSADS & MHEALTH & \multicolumn{2}{c}{REALDISP}\\
+\cmidrule(l){4-5}
+Accuracy (\%) & Within & Within & Ideal & Transfer\\
+\midrule
+OrbitVote & 54.14 & 83.63 & 50.88 & \textbf{44.35}\\
+Fitted one-read rule & 53.53 & 83.63 & 50.88 & 44.35\\
+Per-profile table & 60.25 & 87.33 & 52.89 & 44.87\\
+Profile mixture & 60.25 & 87.33 & 52.95 & 44.84\\
+Hellinger receiver & 59.69 & 85.75 & 53.08 & 44.26\\
+ExtraTrees with history & 59.49 & 82.79 & 51.70 & 42.59\\
+Hellinger without history & 42.66 & 66.35 & 37.30 & 33.31\\
+\midrule
+Exact one-table optimum $B_1$ & 56.06 & 86.99 & 54.66 & \textbf{51.26}\\
+Exact context optimum & 64.01 & 90.37 & 65.51 & 61.12\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\flag{Failure analysis.} In six of eight folds the fitted routes repeated the same permutation three times for every profile. On DSADS two of eight participants benefited. In 186 of 228 transformed histories no fitted profile-assignment hypothesis covered every row. The subsequent medoid variant changed none of 14,592 predicted labels. The empirical history histograms were all distinguishable within folds, making the revealed ceilings exact for these test laws. This distinguishability does not imply training coverage.
+
+\lead{Scope.} The other three columns use random splits within recordings and may contain dependent windows. DSADS and MHEALTH had been studied previously. The source notes, local protocol, exact fractions, diagnostic controls and independent replay accompany this note. The results describe fixed packet encodings and enrolled people. They do not establish population effects.
+
+{\small\lead{Related work and data.} Learned test-time aggregation appears in
+\href{https://arxiv.org/abs/2011.11156}{Shanmugam et al. (2021)}. Group averaging and canonicalization are studied by
+\href{https://arxiv.org/abs/2110.03336}{Puny et al. (2022)},
+\href{https://proceedings.mlr.press/v235/lin24i.html}{Lin et al. (2024)} and
+\href{https://arxiv.org/abs/2405.18378}{Ma et al. (2024)}.
+Data are derived from \href{https://doi.org/10.24432/C5C59F}{Barshan and Altun, DSADS},
+\href{https://doi.org/10.24432/C5TW22}{Banos et al., MHEALTH}, and
+\href{https://doi.org/10.24432/C5GP6D}{Banos et al., REALDISP}. See the archive for versions, licenses, and transformations.}
+\end{document}

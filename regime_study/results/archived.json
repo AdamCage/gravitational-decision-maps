@@ -1,0 +1,757 @@
+{
+  "retrospective": true,
+  "manifest_sha256": "2d4c96f10cb957b49cb9175e4f2a37a60c2221229db02af5f342d57a1b7d92ad",
+  "npz_sha256": "3ca3e3f59d687b2b25f36af5caa76d97bad73cc731da68ee11a4f503a3fc872f",
+  "fit": 512,
+  "validation": 128,
+  "offset": 640,
+  "query": 768,
+  "window": 64,
+  "random_state_by_rep": [
+    936101,
+    936163,
+    936227,
+    936283,
+    936347
+  ],
+  "estimator": {
+    "max_distance": 0.35,
+    "padding": 0.01,
+    "radius": 0.055
+  },
+  "actions": [
+    "raw",
+    "inverse",
+    "context",
+    "remixed",
+    "linear"
+  ],
+  "code_sha256": {
+    "gdm_estimators/regime.py": "60cd9f0ba031a164d49e0ff8b15aaed1203ea3b4f4966f19cc03d2b5ad00675d",
+    "gdm_estimators/adaptive.py": "77a64396a249ae1dbb3c98ee84d887f5003118a6a3e9af6eeb05b1840b9b1a70",
+    "adaptive_study/fresh.py": "b3291e6802ee0464f798b1d00b21e8b3e19da05d5db622edc3b2994229ebbe70",
+    "regime_study/archived.py": "ec37a2186892330923a8b394fb9f43f084afc8fad0aba1efc110655c5686b191"
+  },
+  "python": "3.13.1",
+  "numpy": "2.3.2",
+  "scipy": "1.15.2",
+  "sklearn": "1.8.0",
+  "results": {
+    "food": {
+      "n": 3840,
+      "comparisons": {
+        "raw": {
+          "hits": 2624,
+          "accuracy_pp": 68.33333333333333,
+          "fixed": 222,
+          "broken": 62,
+          "delta_hits": 160,
+          "delta_pp": 4.166666666666666,
+          "delta_when_raw": 0,
+          "delta_empty_set": 0,
+          "by_recording": [
+            3,
+            25,
+            56,
+            18,
+            58
+          ],
+          "hits_by_recording": [
+            538,
+            517,
+            511,
+            557,
+            501
+          ]
+        },
+        "inverse": {
+          "hits": 2879,
+          "accuracy_pp": 74.97395833333333,
+          "fixed": 79,
+          "broken": 174,
+          "delta_hits": -95,
+          "delta_pp": -2.473958333333333,
+          "delta_when_raw": -101,
+          "delta_empty_set": -41,
+          "by_recording": [
+            -29,
+            -40,
+            -4,
+            1,
+            -23
+          ],
+          "hits_by_recording": [
+            570,
+            582,
+            571,
+            574,
+            582
+          ]
+        },
+        "context": {
+          "hits": 2857,
+          "accuracy_pp": 74.40104166666667,
+          "fixed": 54,
+          "broken": 127,
+          "delta_hits": -73,
+          "delta_pp": -1.9010416666666665,
+          "delta_when_raw": -79,
+          "delta_empty_set": -36,
+          "by_recording": [
+            -20,
+            -35,
+            0,
+            -3,
+            -15
+          ],
+          "hits_by_recording": [
+            561,
+            577,
+            567,
+            578,
+            574
+          ]
+        },
+        "remixed": {
+          "hits": 2849,
+          "accuracy_pp": 74.19270833333333,
+          "fixed": 65,
+          "broken": 130,
+          "delta_hits": -65,
+          "delta_pp": -1.6927083333333333,
+          "delta_when_raw": -78,
+          "delta_empty_set": -32,
+          "by_recording": [
+            -12,
+            -29,
+            9,
+            0,
+            -33
+          ],
+          "hits_by_recording": [
+            553,
+            571,
+            558,
+            575,
+            592
+          ]
+        },
+        "linear": {
+          "hits": 2599,
+          "accuracy_pp": 67.68229166666667,
+          "fixed": 347,
+          "broken": 162,
+          "delta_hits": 185,
+          "delta_pp": 4.817708333333334,
+          "delta_when_raw": 22,
+          "delta_empty_set": 11,
+          "by_recording": [
+            7,
+            62,
+            43,
+            34,
+            39
+          ],
+          "hits_by_recording": [
+            534,
+            480,
+            524,
+            541,
+            520
+          ]
+        },
+        "router": {
+          "hits": 2784,
+          "accuracy_pp": 72.5,
+          "fixed": 0,
+          "broken": 0,
+          "delta_hits": 0,
+          "delta_pp": 0.0,
+          "delta_when_raw": 0,
+          "delta_empty_set": 0,
+          "by_recording": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hits_by_recording": [
+            541,
+            542,
+            567,
+            575,
+            559
+          ]
+        },
+        "nearest": {
+          "hits": 2806,
+          "accuracy_pp": 73.07291666666667,
+          "fixed": 6,
+          "broken": 28,
+          "delta_hits": -22,
+          "delta_pp": -0.5729166666666666,
+          "delta_when_raw": -23,
+          "delta_empty_set": 0,
+          "by_recording": [
+            -1,
+            1,
+            0,
+            0,
+            -22
+          ],
+          "hits_by_recording": [
+            542,
+            541,
+            567,
+            575,
+            581
+          ]
+        },
+        "source_choice": {
+          "hits": 2876,
+          "accuracy_pp": 74.89583333333333,
+          "fixed": 43,
+          "broken": 135,
+          "delta_hits": -92,
+          "delta_pp": -2.3958333333333335,
+          "delta_when_raw": -92,
+          "delta_empty_set": -41,
+          "by_recording": [
+            -20,
+            -40,
+            0,
+            1,
+            -33
+          ],
+          "hits_by_recording": [
+            561,
+            582,
+            567,
+            574,
+            592
+          ]
+        },
+        "inverse_full": {
+          "hits": 2901,
+          "accuracy_pp": 75.546875,
+          "fixed": 85,
+          "broken": 202,
+          "delta_hits": -117,
+          "delta_pp": -3.046875,
+          "delta_when_raw": -102,
+          "delta_empty_set": -27,
+          "by_recording": [
+            -44,
+            -27,
+            -9,
+            0,
+            -37
+          ],
+          "hits_by_recording": [
+            585,
+            569,
+            576,
+            575,
+            596
+          ]
+        },
+        "context_full": {
+          "hits": 2914,
+          "accuracy_pp": 75.88541666666667,
+          "fixed": 93,
+          "broken": 223,
+          "delta_hits": -130,
+          "delta_pp": -3.3854166666666665,
+          "delta_when_raw": -115,
+          "delta_empty_set": -40,
+          "by_recording": [
+            -47,
+            -42,
+            -7,
+            -4,
+            -30
+          ],
+          "hits_by_recording": [
+            588,
+            584,
+            574,
+            579,
+            589
+          ]
+        },
+        "adaptive_full": {
+          "hits": 2921,
+          "accuracy_pp": 76.06770833333333,
+          "fixed": 79,
+          "broken": 216,
+          "delta_hits": -137,
+          "delta_pp": -3.567708333333333,
+          "delta_when_raw": -109,
+          "delta_empty_set": -33,
+          "by_recording": [
+            -45,
+            -35,
+            -9,
+            -9,
+            -39
+          ],
+          "hits_by_recording": [
+            586,
+            577,
+            576,
+            584,
+            598
+          ]
+        },
+        "clean": {
+          "hits": 3121,
+          "accuracy_pp": 81.27604166666667,
+          "fixed": 53,
+          "broken": 390,
+          "delta_hits": -337,
+          "delta_pp": -8.776041666666666,
+          "delta_when_raw": -186,
+          "delta_empty_set": -62,
+          "by_recording": [
+            -95,
+            -74,
+            -68,
+            -51,
+            -49
+          ],
+          "hits_by_recording": [
+            636,
+            616,
+            635,
+            626,
+            608
+          ]
+        }
+      },
+      "coupled": [
+        0,
+        6,
+        64,
+        16,
+        2
+      ],
+      "model_bytes": [
+        1800480,
+        1814797,
+        1812611,
+        1801130,
+        1811283
+      ],
+      "action_counts": {
+        "raw": [
+          704,
+          448,
+          0,
+          0,
+          331
+        ],
+        "inverse": [
+          64,
+          320,
+          0,
+          0,
+          0
+        ],
+        "context": [
+          0,
+          0,
+          768,
+          0,
+          0
+        ],
+        "remixed": [
+          0,
+          0,
+          0,
+          768,
+          437
+        ],
+        "linear": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "empty_sets": [
+        0,
+        384,
+        0,
+        0,
+        0
+      ],
+      "source_choice": [
+        "context",
+        "inverse",
+        "context",
+        "inverse",
+        "remixed"
+      ]
+    },
+    "letters": {
+      "n": 3840,
+      "comparisons": {
+        "raw": {
+          "hits": 2240,
+          "accuracy_pp": 58.333333333333336,
+          "fixed": 403,
+          "broken": 47,
+          "delta_hits": 356,
+          "delta_pp": 9.270833333333334,
+          "delta_when_raw": 0,
+          "delta_empty_set": 0,
+          "by_recording": [
+            66,
+            133,
+            77,
+            41,
+            39
+          ],
+          "hits_by_recording": [
+            443,
+            405,
+            436,
+            459,
+            497
+          ]
+        },
+        "inverse": {
+          "hits": 2683,
+          "accuracy_pp": 69.86979166666667,
+          "fixed": 29,
+          "broken": 116,
+          "delta_hits": -87,
+          "delta_pp": -2.265625,
+          "delta_when_raw": -75,
+          "delta_empty_set": 0,
+          "by_recording": [
+            -5,
+            -11,
+            -13,
+            -44,
+            -14
+          ],
+          "hits_by_recording": [
+            514,
+            549,
+            526,
+            544,
+            550
+          ]
+        },
+        "context": {
+          "hits": 2689,
+          "accuracy_pp": 70.02604166666667,
+          "fixed": 54,
+          "broken": 147,
+          "delta_hits": -93,
+          "delta_pp": -2.421875,
+          "delta_when_raw": -74,
+          "delta_empty_set": 0,
+          "by_recording": [
+            -14,
+            -2,
+            -6,
+            -43,
+            -28
+          ],
+          "hits_by_recording": [
+            523,
+            540,
+            519,
+            543,
+            564
+          ]
+        },
+        "remixed": {
+          "hits": 2670,
+          "accuracy_pp": 69.53125,
+          "fixed": 77,
+          "broken": 151,
+          "delta_hits": -74,
+          "delta_pp": -1.9270833333333335,
+          "delta_when_raw": -73,
+          "delta_empty_set": 0,
+          "by_recording": [
+            -18,
+            11,
+            0,
+            -45,
+            -22
+          ],
+          "hits_by_recording": [
+            527,
+            527,
+            513,
+            545,
+            558
+          ]
+        },
+        "linear": {
+          "hits": 2439,
+          "accuracy_pp": 63.515625,
+          "fixed": 314,
+          "broken": 157,
+          "delta_hits": 157,
+          "delta_pp": 4.088541666666667,
+          "delta_when_raw": -35,
+          "delta_empty_set": 0,
+          "by_recording": [
+            18,
+            71,
+            33,
+            15,
+            20
+          ],
+          "hits_by_recording": [
+            491,
+            467,
+            480,
+            485,
+            516
+          ]
+        },
+        "router": {
+          "hits": 2596,
+          "accuracy_pp": 67.60416666666667,
+          "fixed": 0,
+          "broken": 0,
+          "delta_hits": 0,
+          "delta_pp": 0.0,
+          "delta_when_raw": 0,
+          "delta_empty_set": 0,
+          "by_recording": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hits_by_recording": [
+            509,
+            538,
+            513,
+            500,
+            536
+          ]
+        },
+        "nearest": {
+          "hits": 2673,
+          "accuracy_pp": 69.609375,
+          "fixed": 35,
+          "broken": 112,
+          "delta_hits": -77,
+          "delta_pp": -2.0052083333333335,
+          "delta_when_raw": -66,
+          "delta_empty_set": 0,
+          "by_recording": [
+            -8,
+            2,
+            0,
+            -43,
+            -28
+          ],
+          "hits_by_recording": [
+            517,
+            536,
+            513,
+            543,
+            564
+          ]
+        },
+        "source_choice": {
+          "hits": 2670,
+          "accuracy_pp": 69.53125,
+          "fixed": 51,
+          "broken": 125,
+          "delta_hits": -74,
+          "delta_pp": -1.9270833333333335,
+          "delta_when_raw": -76,
+          "delta_empty_set": 0,
+          "by_recording": [
+            -14,
+            11,
+            -13,
+            -44,
+            -14
+          ],
+          "hits_by_recording": [
+            523,
+            527,
+            526,
+            544,
+            550
+          ]
+        },
+        "inverse_full": {
+          "hits": 2684,
+          "accuracy_pp": 69.89583333333333,
+          "fixed": 77,
+          "broken": 165,
+          "delta_hits": -88,
+          "delta_pp": -2.2916666666666665,
+          "delta_when_raw": -78,
+          "delta_empty_set": 0,
+          "by_recording": [
+            -20,
+            7,
+            -8,
+            -47,
+            -20
+          ],
+          "hits_by_recording": [
+            529,
+            531,
+            521,
+            547,
+            556
+          ]
+        },
+        "context_full": {
+          "hits": 2695,
+          "accuracy_pp": 70.18229166666666,
+          "fixed": 81,
+          "broken": 180,
+          "delta_hits": -99,
+          "delta_pp": -2.578125,
+          "delta_when_raw": -81,
+          "delta_empty_set": 0,
+          "by_recording": [
+            -19,
+            2,
+            -11,
+            -45,
+            -26
+          ],
+          "hits_by_recording": [
+            528,
+            536,
+            524,
+            545,
+            562
+          ]
+        },
+        "adaptive_full": {
+          "hits": 2683,
+          "accuracy_pp": 69.86979166666667,
+          "fixed": 76,
+          "broken": 163,
+          "delta_hits": -87,
+          "delta_pp": -2.265625,
+          "delta_when_raw": -76,
+          "delta_empty_set": 0,
+          "by_recording": [
+            -20,
+            7,
+            -8,
+            -47,
+            -19
+          ],
+          "hits_by_recording": [
+            529,
+            531,
+            521,
+            547,
+            555
+          ]
+        },
+        "clean": {
+          "hits": 2826,
+          "accuracy_pp": 73.59375,
+          "fixed": 105,
+          "broken": 335,
+          "delta_hits": -230,
+          "delta_pp": -5.989583333333334,
+          "delta_when_raw": -101,
+          "delta_empty_set": 0,
+          "by_recording": [
+            -57,
+            -29,
+            -54,
+            -63,
+            -27
+          ],
+          "hits_by_recording": [
+            566,
+            567,
+            567,
+            563,
+            563
+          ]
+        }
+      },
+      "coupled": [
+        0,
+        0,
+        0,
+        1,
+        4
+      ],
+      "model_bytes": [
+        1085610,
+        1093262,
+        1088468,
+        1106708,
+        1106660
+      ],
+      "action_counts": {
+        "raw": [
+          68,
+          0,
+          256,
+          384,
+          208
+        ],
+        "inverse": [
+          700,
+          0,
+          512,
+          137,
+          560
+        ],
+        "context": [
+          0,
+          655,
+          0,
+          0,
+          0
+        ],
+        "remixed": [
+          0,
+          113,
+          0,
+          247,
+          0
+        ],
+        "linear": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "empty_sets": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "source_choice": [
+        "context",
+        "remixed",
+        "inverse",
+        "inverse",
+        "inverse"
+      ]
+    }
+  }
+}

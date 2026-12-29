@@ -1,0 +1,399 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,tikz}
+\definecolor{ink}{HTML}{174862}
+\definecolor{rust}{HTML}{9E431E}
+\definecolor{pine}{HTML}{006656}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+  pdftitle={The value of a shared sensor assignment in six-bit activity classification}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\head}[1]{\textbf{\textcolor{ink}{#1}}\enspace}
+\newcommand{\topic}[1]{\section*{\textcolor{ink}{#1}}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\reset}{\mathrm{reset}}
+\raggedbottom
+\begin{document}
+{\small\textcolor{ink}{\textsc{Internal research note}\hfill Prepared with AI assistance}}
+\par\hrule
+\vspace{9pt}
+{\LARGE\bfseries The value of a shared sensor assignment\\[3pt]
+in six-bit activity classification\par}
+\vspace{5pt}
+
+Three wearable sensors each send a two-bit symbol. The receiver can track the
+three slots across packets but lacks the mapping from slots to body sites.
+Can an unlabeled calibration history help a fitted receiver beat every rule
+that observes only the current packet, even one that knows its exact law?
+
+\head{The joint criterion failed.} With a common mapping across 64 history
+packets and a query, the fitted rule exceeded the best single-packet accuracy
+by 4.6065 percentage points on MHEALTH. On Daily and Sports Activities
+(DSADS) it fell short by 0.0465 points. The protocol required a gain above
+0.5 points on \emph{each} corpus. Alternative encoders and receivers also
+outperformed the proposed combination. These are exact comparisons on
+fixed finite distributions of coded recordings.
+
+\topic{1\quad Observation model and protocol}
+The accelerations are recorded signals. Hiding placement identifiers and
+randomly assigning slots are modeling choices. Activity labels retain their
+original meaning. Each example consists of three simultaneous triaxial
+accelerometer windows. We use only the selected acceleration channels.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Corpus & People & Activities & Window & All records & Queries\\
+\midrule
+DSADS & 8 & 19 & 5 s at 25 Hz & 9,120 & 8,608\\
+MHEALTH & 10 & 12 & 2 s at 50 Hz & 3,355 & 2,715\\
+\bottomrule
+\end{tabular}
+\end{center}
+DSADS uses torso, right arm and right leg recordings. MHEALTH uses chest,
+left ankle and right arm. Its nonoverlapping windows are cut within labeled
+constant-activity runs, discarding null intervals and incomplete tails.
+This assumes presegmented activities. The prediction task excludes onset
+detection.
+
+Fold 0 trains on the first half of participants by ID and tests on the
+second. Fold 1 reverses the roles. For each test person, uniformly sample
+64 records without replacement and fix them as the unlabeled history.
+Draw the fold uniformly, then a test person uniformly, then a query uniformly
+among that person's remaining records. This is offline calibration. History
+records may come later than the query in file order.
+
+For each query enumerate all six equally likely mappings. The same mapping
+acts on the history and query. The fitted receiver receives neither test
+labels nor person IDs, timestamps, record indices or placement identifiers.
+It cannot pool other queries. A fold determines the fitted model and is
+available to all comparison rules.
+
+The six bits cover the query payload alone. Calibration adds 384 payload
+bits per session. Framing, synchronization and device management are
+excluded. If placement identifiers are available, transmitting the mapping
+once may be preferable.
+
+\newpage
+\topic{2\quad The operator and the information limits}
+\head{Shared encoder.} Each device applies the same activity classification
+tree to its local time and frequency features. Splits use entropy. A common
+map assigns each of at most 24 leaves one of four symbols. Four starts and
+up to four sweeps of single-leaf changes optimize
+$0.4\,\mathrm{Accuracy}+0.6(1-\mathrm{Brier})$, where Brier is the mean squared
+Euclidean error of the predicted class probability vector. For each training
+person the objective uses their full packet histogram and the pooled law
+of the other training people, with $(\alpha,\theta)=(0,48)$ below. This gives
+neither an independent accuracy estimate nor a guarantee of global optimality.
+
+\head{Receiver.} In a fixed fold let $P_j$ be training person $j$'s empirical
+joint law of ordered triple and activity, and $\bar P$ their equal-weight mean.
+Set $T_p x=(x_{p(0)},x_{p(1)},x_{p(2)})$. A hypothesis $k=(j,p)$ reorders
+received slots into physical order. For an observed triple $x$ define
+\[
+ q_k(x,y)=0.995\big[(1-\alpha)\bar P+\alpha P_j\big](T_p x,y)
+              +0.005\,\bar P_Y(y)/64,\qquad q_k(x)=\sum_y q_k(x,y).
+\]
+With normalized history histogram $c$ over the 64 possible ordered packets,
+the receiver uses Hellinger affinity to weight hypotheses and sums joint masses,
+\[
+ w_k(c)\propto\exp\!\left(\theta\sum_x\sqrt{c(x)q_k(x)}\right),\qquad
+ \hat\eta(y\mid c,x)=\frac{\sum_k w_k(c)q_k(x,y)}{\sum_k w_k(c)q_k(x)}.
+\]
+The prediction $f(c,x)$ maximizes this probability after rounding to 13
+decimal places, with ties going to the first class. If the forward mapping is
+$g$, the matching hypothesis uses $p=g^{-1}$. A common permutation of both
+inputs simply reindexes hypotheses in exact arithmetic. The weights are
+similarity scores. The fitted no-history rule uses uniform weights.
+
+\head{Exact limits.} In one fold let $Q_u(z,y)$ be test person $u$'s empirical
+query law in physical order and $M$ the test person count. Let $c_{ug}$ be the
+histogram after applying $T_g$ to that person's history. Write $O$ for an
+orbit of triples with the same sorted symbols and
+$Q_u(O,y)=\sum_{z\in O}Q_u(z,y)$. Then the optimal accuracies given one
+packet, one packet with person ID, and one packet with its history histogram are
+\begin{align*}
+ B_1&=\sum_O\max_y\frac1M\sum_u Q_u(O,y),
+ &B_{\rm id}&=\frac1M\sum_u\sum_O\max_y Q_u(O,y),\\
+ B_H&=\sum_{c,x}\max_y L(c,x,y),
+ &L(c,x,y)&=\frac1{6M}\sum_{u,g}\ind\{c_{ug}=c\}\,Q_u(T_{g^{-1}}x,y).
+\end{align*}
+Indeed, for each observation the largest joint mass over labels is attainable,
+and randomization cannot improve it. Uniform $g$ gives every member of $O$
+probability $1/|O|$ conditional on the original triple, even with repeated
+symbols. This factor cancels on summing over the orbit. For $B_H$, combine
+identical $(c,x)$ before maximizing. For the fitted rule use
+$A_f=\sum_{c,x}L(c,x,f(c,x))$. Average these quantities equally over folds.
+History improves optimal accuracy precisely when, in at least one fold
+for some $x$ of positive mass, the sets of optimal labels across possible
+$c$ have empty intersection. Indeed, maximizing after summing over $c$
+matches the sum of maxima exactly when a common maximizer exists.
+
+\newpage
+\topic{3\quad What the fitted receiver achieved}
+The primary comparison uses the \emph{same learned encoder} for both rules.
+The oracle knows the finite law of the test queries, including its label
+probabilities. The trained receiver only sees anonymous symbols at test time.
+Accuracy columns are percentages. All differences are in percentage points
+(pp) and use unrounded inputs.
+
+\begin{center}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Corpus & Fold & Queries & Fitted, no history & $B_1$ & $A_f$ & $A_f-B_1$ (pp)\\
+\midrule
+DSADS & 0 & 4,304 & 41.54 & 45.10 & 50.51 & $+5.4136$\\
+      & 1 & 4,304 & 31.51 & 42.50 & 36.99 & $-5.5065$\\
+      & Both & 8,608 & 36.52 & 43.80 & 43.75 & $\mathbf{-0.0465}$\\
+\midrule
+MHEALTH & 0 & 1,320 & 59.19 & 69.74 & 73.70 & $+3.9567$\\
+        & 1 & 1,395 & 59.04 & 64.43 & 69.68 & $+5.2563$\\
+        & Both & 2,715 & 59.12 & 67.09 & 71.69 & $\mathbf{+4.6065}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Theorem for the fixed test laws.} On MHEALTH, $f$ beats every rule using only fold
+and current packet by at least $90470265360141143/1963966751299828200$
+in probability units. On DSADS the difference from the optimum is exactly
+$(233-237)/(2\cdot4304)=-1/2152$. The sign changes across the two
+DSADS folds. Both corpora exceed the fitted no-history model by more than
+the specified 0.5 pp, which alone is insufficient for the primary claim.
+
+\head{Proof by enumeration.} In each fold take $N$ to be the least common multiple of
+the query counts $n_u$. Give each query under each assignment integer
+weight $N/n_u$ and divide by $6MN$. Summing correct predictions gives
+$A_f$. Summing the largest class count for each received triple gives
+$B_1$. This enumeration of ordered triples in \texttt{independent.py}
+agrees exactly with the separate orbit calculation in \texttt{risk.py}.\hfill$\square$
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Optimal accuracy with specified information & DSADS & MHEALTH\\
+\midrule
+Packet and person ID, $B_{\rm id}$ & 52.59 & 75.91\\
+Packet and shared histogram, $B_H$ & 63.55 & 89.24\\
+Packet, person ID and true mapping & 63.55 & 89.24\\
+Best packet alone over the 12 tested codes per fold & 45.76 & 74.18\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The gain $A_f-B_1=(B_H-B_1)-(B_H-A_f)$ separates the information in
+the history from the cost of using a fitted rule. On DSADS the information
+is worth 19.75 pp under the test law, yet the fitted rule leaves 19.80 pp
+unrealized. On MHEALTH the corresponding numbers are 22.15 and 17.54 pp.
+
+The fitted rule misses both stronger single-packet comparisons. In all four
+folds the highest single-packet limit came from an encoder trained assuming
+no history. A history
+whose assignment is independent of the query cannot improve $B_{\rm id}$
+when ID is given, because it is conditionally independent of the query and
+label given the person and fold. In contrast, the shared histograms uniquely
+identify every person--mapping pair in each fixed fold (24 or 30 distinct
+histograms). This explains the equality of the two informed limits. A fitted
+receiver trained on other people lacks that lookup table.
+
+\newpage
+\topic{4\quad Mapping resets and distribution sensitivity}
+This analysis was added after the pilot. Keep the fitted encoder and receiver
+fixed. With probability $r$ redraw the query mapping independently and
+uniformly, allowing it to equal the history mapping. With probability $1-r$
+keep the mapping. Write $P_r$ for the resulting law of $(F,C,X,Y)$, where
+$F$ denotes fold and $C$ the history histogram. The reset accuracy $A_{\reset}$
+averages all 36 pairs of assignments. The actual probability of a different
+mapping is $5r/6$.
+
+\head{Theorem.} Let $\Delta(Q)$ be the accuracy of $f(F,C,X)$ under $Q$
+minus the best accuracy under that same law using only $(F,X)$. Put
+$\Delta_r=\Delta(P_r)$ and $\TV(Q,P)=\tfrac12\sum_\omega|Q(\omega)-P(\omega)|$.
+For $0\le r\le1$ and any $\delta\ge0$,
+\[
+ \Delta_r=\Delta_0-r(A_f-A_{\reset}),\qquad
+ \inf_{\TV(Q,P_r)\le\delta}\Delta(Q)\ \ge\ \Delta_r-2\delta.
+\]
+If the ball allows arbitrary joint laws on the full product of the four
+alphabets, equality holds for $0\le\delta\le P_r\{f=Y,\ b\ne Y\}$,
+where $b$ is any fixed optimal single-packet rule at $P_r$. This range
+includes $[0,\Delta_r]$ whenever $\Delta_r>0$.
+
+\head{Proof.} The marginal law of $(F,X,Y)$ is unchanged by a redraw.
+The fitted accuracy varies linearly by mixing. Any fixed rule's accuracy
+changes by at most $\delta$ in a total variation ball. Taking the supremum
+over single-packet rules preserves this bound, even if the maximizing rule
+changes. For sharpness fix a maximizing single-packet rule $b$ at $P_r$.
+The event that $f$ is right and $b$ wrong has mass at least $\Delta_r$.
+Move mass $\delta$ from this event to label $b(F,X)$ at the same $(F,C,X)$,
+splitting atoms if needed. The variation distance is $\delta$, and the
+advantage over $b$ falls by $2\delta$. Reoptimizing the competitor can only
+reduce it, proving equality by the lower bound. \hfill$\square$
+
+\begin{center}
+\begin{tikzpicture}[x=0.46cm,y=0.49cm,font=\small]
+\foreach \y in {-4,-2,0,2,4}{
+  \draw[black!15] (0,\y)--(25,\y);
+  \node[left] at (0,\y) {\y};
+}
+\draw[black!65] (0,-5)--(0,5) (0,0)--(25,0) (0,-5)--(25,-5);
+\foreach \x in {0,5,10,15,20,25}{
+  \draw[black!55] (\x,-5)--(\x,-5.15);
+  \node[below] at (\x,-5.13) {\x};
+}
+\node[rotate=90] at (-2.05,0) {Gain (pp)};
+\node[below] at (12.5,-6.15) {Probability of redrawing the mapping (\%)};
+\draw[ink,line width=1.35pt] (0,4.606507)--(25,-.644105);
+\draw[rust,line width=1.35pt] (0,-.046468)--(25,-4.197162);
+\draw[pine,dashed,line width=1.2pt] (0,2.606507)--(25,-2.644105);
+\draw[black!50,dotted,thick] (10,-5)--(10,.506262);
+\fill[pine] (10,.506262) circle (2.1pt);
+\node[above right,text=ink] at (11,2.55) {MHEALTH};
+\node[below left,text=rust] at (9.5,-2.05) {DSADS};
+\draw[pine,thin] (10,.506262)--(9.25,1.9)--(8.9,1.9);
+\node[left,text=pine,fill=white,inner sep=1pt] at (8.85,1.9) {$+0.5063$};
+\end{tikzpicture}
+
+{\small Solid lines show $\Delta_r$. Dashes give the MHEALTH lower bound for
+$\delta=0.01$.}
+\end{center}
+
+At $r=0.10$ the MHEALTH gain is $2.506262$ pp. The minimum at
+$\delta=0.01$ is \textbf{0.506262 pp}, just above the 0.5 pp criterion.
+The rational calculation in \texttt{stability.py} transfers 8.6761\% of the
+exclusive wins of $f$. Its accuracy falls from 69.5915\% to 68.5915\%,
+while the single-packet optimum rises from 67.0852\% to 68.0852\%.
+These illustrative perturbations allow changes to conditional label laws.
+No recorded activity label was changed. At $\delta=0$ the MHEALTH gain
+crosses zero at $r=\Delta_0/(A_f-A_{\reset})\approx0.219332$.
+
+\newpage
+\topic{5\quad Alternatives and failure modes}
+The protocol separately required more than 0.5 pp over every fitted
+history-aware receiver on the same code and every alternative encoder with
+the same receiver fitting procedure. Both requirements failed on both
+corpora. The following entries are accuracies in percent.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Rule or change from the main procedure & DSADS & MHEALTH\\
+\midrule
+Fitted receiver with 64 history records & 43.75 & 71.69\\
+Hard assignment by highest affinity & \textbf{43.77} & 71.50\\
+Pooled likelihood weighting & 43.62 & 71.64\\
+Site-wise assignment likelihood & 43.23 & 64.09\\
+Pooled affinity weighting & 42.90 & 71.41\\
+Class-conditional product model & 43.18 & \textbf{74.52}\\
+ExtraTrees on packet and histogram & 43.20 & 68.37\\
+True mapping supplied to a fitted pooled rule & 43.77 & 71.50\\
+\midrule
+Encoder trained assuming known placement & \textbf{45.41} & 68.53\\
+Encoder trained assuming no history & 41.83 & \textbf{74.50}\\
+Best of nine other encoder controls & 36.05 & 61.44\\
+\midrule
+First 4 of the sampled history records & 33.54 & 68.03\\
+First 16 of the sampled history records & 39.56 & 69.90\\
+Archive prefix for history, suffix for queries & 39.51 & 67.07\\
+Independent history and query assignments & 27.15 & 50.69\\
+\bottomrule
+\end{tabular}
+\end{center}
+On MHEALTH the product model gained 2.83 pp over the proposed receiver.
+It approximates the three symbols as independent conditional on activity.
+The alternative encoder trained without a history was still evaluated
+with the history-aware receiver. Its advantage of 2.81 pp rules out a
+claim that the training objective was necessary for the observed gain.
+The two substitutions were tested separately. The equal accuracies of
+hard matching and the informed rule do not establish perfect assignment.
+The best of nine other controls was a pair of dynamic cutoffs on DSADS and
+a tree trained on activity and site on MHEALTH.
+
+\head{Ordering matters.} The archive-prefix comparison changes the query
+set as well as the history. DSADS files are grouped by activity, so file
+order can reveal a label and need not represent real elapsed time. Across
+both corpora the independent redraw performs worse than the fitted
+no-history rule. The receiver was kept fixed in each stress test.
+
+\head{Fit and size.} Leaving one training person out at a time, the receiver
+excludes the current training query from the remaining history of that
+person. It selects from $\alpha\in\{0,0.45,0.85\}$ and
+$\theta\in\{12,48,192\}$. Both DSADS folds selected $(0,192)$.
+MHEALTH selected $(0,48)$ and $(0.45,192)$ in fold order. Combined
+serialized encoder and receiver sizes were 22,367 bytes in each DSADS
+fold and 16,039 and 40,615 bytes in MHEALTH. These are Python object
+sizes in the recorded environment.
+
+\newpage
+\topic{6\quad Participant variation and scope}
+The paired differences below compare the fitted history rule with its
+fitted no-history counterpart and with the single-packet optimum when the
+person is known. Each entry averages that person's queries and all six
+assignments. Differences are in pp. Positive numbers favor the history rule.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{\qquad}rrrr@{}}
+\toprule
+\multicolumn{4}{c}{DSADS} & \multicolumn{4}{c}{MHEALTH}\\
+\cmidrule(r){1-4}\cmidrule(l){5-8}
+ID & Queries & vs.\ fitted & vs.\ $B_{\rm id}$ & ID & Queries & vs.\ fitted & vs.\ $B_{\rm id}$\\
+\midrule
+1 & 1,076 & $+6.69$ & $-7.90$ & 1 & 279 & $+10.04$ & $+0.72$\\
+2 & 1,076 & $+5.39$ & $-11.71$ & 2 & 284 & $+8.10$ & $-2.11$\\
+3 & 1,076 & $+5.48$ & $-17.84$ & 3 & 282 & $+15.96$ & $-4.61$\\
+4 & 1,076 & $+4.37$ & $-12.17$ & 4 & 282 & $+12.41$ & $+1.06$\\
+5 & 1,076 & $+7.25$ & $-6.69$ & 5 & 268 & $+6.72$ & $+0.37$\\
+6 & 1,076 & $+0.93$ & $-14.41$ & 6 & 251 & $+17.93$ & $+1.20$\\
+7 & 1,076 & $+14.22$ & $+2.42$ & 7 & 271 & $+4.43$ & $-2.95$\\
+8 & 1,076 & $+13.48$ & $-2.42$ & 8 & 262 & $+9.54$ & $-25.57$\\
+ & & & & 9 & 271 & $+21.77$ & $+5.90$\\
+ & & & & 10 & 265 & $+18.87$ & $-16.23$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The fitted comparison is positive for all 18 participants. Against the
+ID-informed optimum the history rule wins for one of eight and five of ten.
+The folds exchange training and test roles. Repeated activities, nearby
+windows and enumerated assignments supply no additional independent
+participants. None of the bounds predicts performance for new people,
+fresh histories or a different encoder. The TV radius is a hypothetical
+perturbation, with no estimate of real deployment shift.
+
+\head{Audit trail.} Development used earlier PAMAP2 recordings.
+The local protocol and code were hashed before generating the two-corpus
+predictions. Predictions were fixed before the evaluation join. Local
+checksums provide no public timestamp, and the original labels are public.
+No refitting was used for the sensitivity analysis. The repository directory
+\texttt{placement\_study} contains the protocol, loaders, predictions and
+two enumerations. The \texttt{results} subdirectory includes \texttt{metrics.json}
+and \texttt{exact.json} for the unrounded comparisons and \texttt{sharpness.json}
+for the perturbation certificate.
+
+{\small
+\head{Data.} B.~Barshan and K.~Altun,
+\href{https://doi.org/10.24432/C5C59F}{Daily and Sports Activities} (2010).
+O.~Banos, R.~Garcia and A.~Saez,
+\href{https://doi.org/10.24432/C5TW22}{MHEALTH} (2014).
+Both are UCI datasets under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+See also Banos et al. on
+\href{https://doi.org/10.1007/978-3-319-13105-4_14}{mHealthDroid} and
+\href{https://doi.org/10.1186/1475-925X-14-S2-S6}{system validation}.
+The study used archived copies. Source notes document checksums, precision
+and partial comparisons with UCI files.
+
+\head{Related work.}
+\href{https://arxiv.org/abs/1911.00216}{Hanna et al.} study distributed
+quantization for classification.
+\href{https://www.ee.bilkent.edu.tr/~billur/publ_list/IoT21.pdf}{Yurtman,
+Barshan and Redif (2021)} study interchangeable body sensors.
+\href{https://doi.org/10.3390/s26196330}{Han, Wang and Zhang (2026)}
+study permutation-invariant fusion on DSADS. Here the comparison isolates
+information from a shared assignment under a fixed local code.}
+\end{document}

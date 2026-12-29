@@ -1,0 +1,74 @@
+{
+  "bounds": [
+    {
+      "n": 8192,
+      "w": 64,
+      "eps": 0.025,
+      "delta": 0.6666666666666666,
+      "gamma": 0.5873015873015873,
+      "dkw": 0.00014285139856654058,
+      "context": 0.0010489139326277902,
+      "decision_disagreement": 0.0015410124902689617,
+      "improvement_lower": 0.08060055551187004
+    },
+    {
+      "n": 2048,
+      "w": 64,
+      "eps": 0.038,
+      "delta": 0.6666666666666666,
+      "gamma": 0.5873015873015873,
+      "dkw": 0.01079869874289445,
+      "context": 0.015873503601009427,
+      "decision_disagreement": 0.0061617937202409,
+      "improvement_lower": 0.05049933726918855
+    }
+  ],
+  "experiment": {
+    "seed": 810001,
+    "n_per_domain": 8192,
+    "windows_per_domain": 16,
+    "width": 64,
+    "independent_fits": 256,
+    "sampling_unit": "fit and two sets of windows",
+    "homogeneous": {
+      "raw_accuracy": 0.8617591857910156,
+      "pooled_accuracy": 0.8616123199462891,
+      "learned_accuracy": 0.9449958801269531,
+      "routing_error": 0.0,
+      "paired_gain": 0.0832366943359375,
+      "monte_carlo_se_gain": 0.0003643399482724596
+    },
+    "permuted_balanced_sample": {
+      "raw_accuracy": 0.8617591857910156,
+      "pooled_accuracy": 0.8616123199462891,
+      "learned_accuracy": 0.8305606842041016,
+      "routing_error": 0.5005378723144531,
+      "paired_gain": -0.031198501586914062,
+      "monte_carlo_se_gain": 0.0007030303127337383
+    }
+  },
+  "small_calibration": {
+    "seed": 913183,
+    "n_per_domain": 128,
+    "windows_per_domain": 16,
+    "width": 64,
+    "independent_fits": 256,
+    "sampling_unit": "fit and two sets of windows",
+    "homogeneous": {
+      "raw_accuracy": 0.8621788024902344,
+      "pooled_accuracy": 0.8558540344238281,
+      "learned_accuracy": 0.9402866363525391,
+      "routing_error": 0.0,
+      "paired_gain": 0.07810783386230469,
+      "monte_carlo_se_gain": 0.000491340937612588
+    },
+    "permuted_balanced_sample": {
+      "raw_accuracy": 0.8621788024902344,
+      "pooled_accuracy": 0.8558540344238281,
+      "learned_accuracy": 0.8318557739257812,
+      "routing_error": 0.4992179870605469,
+      "paired_gain": -0.030323028564453125,
+      "monte_carlo_se_gain": 0.0008062091313502502
+    }
+  }
+}

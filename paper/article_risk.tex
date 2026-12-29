@@ -14,7 +14,7 @@ Thus the quadratic order is attained by this bracket. Other
 verification methods can resolve this particular one-dimensional
 problem more tightly.
 
-\articleheading{When a change improves classification}
+\subsection{Classification risk and a matched single step}
 With compactly supported Lipschitz joint densities
 $p_c(x)\,\dd x=\Pr\{X\in\dd x,Y=c\}$, let
 $R(t)=\Pr\{C(\Phi_t X)\ne Y\}$. A switch from $a$ to $b$ incurs
@@ -27,10 +27,60 @@ calculation to each joint density and combining both directions gives
  (p_a-p_b)v_{ab}\,\dd S +O(T^2).
  \label{eq:risk-sign}
 \end{equation}
-A negative coefficient guarantees improvement for sufficiently
-small $T$. The single update $x+(1-e^{-T})F(x)$ has the same
-first-order expansion uniformly on the support. Hence the same
-coefficient predicts its initial benefit. When the readout is
-Bayes optimal the coefficient vanishes, and no transport of the
-observation can lower its zero-one risk. Without the joint densities
-the switch probability still bounds $|R(T)-R(0)|$.
+A negative coefficient guarantees improvement for sufficiently small
+$T$. For a Bayes optimal readout, continuity forces $p_a=p_b$ on every
+common facet and no transformation can lower the zero-one risk.
+Without joint densities the switch probability still bounds
+$|R(T)-R(0)|$.
+
+An exponential Euler step \cite{hochbruck} treats the term $-x$
+exactly and freezes $\mu$ at the input. Its displacement has the
+same first-order term as the flow. To compare the two risks we
+apply the strip argument in coordinates reached by the step.
+
+\begin{proposition}[Risk difference at second order]\label{prop:risk-step}
+Under the preceding joint density assumptions, let
+$E_T(x)=x+(1-e^{-T})F(x)$, $R_E(T)=\Pr\{C(E_T(X))\ne Y\}$,
+and $G(x)=D\mu(x)F(x)$ for the spherical mixture. Then
+\begin{equation}
+ R(T)-R_E(T)=\frac{T^2}{2}\sum_{a<b}
+ \int_{\Gamma_{ab}}(p_a-p_b)n_{ab}^{\top}G\,\dd S+O(T^3).
+ \label{eq:risk-step}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Uniformly on compact sets,
+$\Phi_T(x)-E_T(x)=T^2(DF(x)+I)F(x)/2+O(T^3)$.
+For small $T$ the displacement $E_T-I$ has Lipschitz constant below
+one, so solving $E_T(x)=y$ by contraction gives a global inverse.
+It is smooth with derivative $I+O(T)$. All transported supports
+lie in a fixed ball, on which $E_T^{-1}(y)=y+O(T)$. Thus the joint
+densities at $y=E_T(x)$ are $p_c(y)+O(T)$, including the Jacobian,
+and $\Phi_T\circ E_T^{-1}(y)=y+T^2G(y)/2+O(T^3)$.
+Repeat the proof of Theorem~\ref{thm:switch-mass} for this map.
+The strips now have width $O(T^2)$ and their pairwise overlaps for
+distinct planes have volume $O(T^4)$. On a strip the density error
+costs $O(T^3)$ in mass, as does the error in the normal displacement.
+Combining the two directed transitions as in \eqref{eq:risk-sign}
+gives \eqref{eq:risk-step}.
+\end{proof}
+
+\articleheading{A strict separation for a fixed readout}
+Take sites $(-1,0),(1,2)$ with weights $1,e^2$ and unit variance.
+Then $\mu(x,y)=(u,1+u)$ with $u=\tanh(x+y)$. Predict $b$ for $x>0$
+and $a$ for $x<0$. Put $\rho=(1-|x|)_+(1-|y|)_+$, $h=(1-6x^2)/5$,
+$p_b=\rho(1+h)/2$ and $p_a=\rho(1-h)/2$. The priors are equal
+since $\int x^2\rho\,\dd x\,\dd y=1/6$.
+For fixed $0\le\alpha\le1$ the updated first coordinate
+$(1-\alpha)x+\alpha u$ is strictly increasing in $x$ and changes
+sign under $(x,y)\mapsto(-x,-y)$. Both densities are invariant
+under this reflection, so each step has risk $1/2$.
+On $x=0$ the first component
+of $G$ is $(1-y+2\tanh y)/\cosh^2 y$. Its odd part integrates to
+zero and $\int_0^1(1-y)/\cosh^2 y\,\dd y=\log\cosh 1$. Hence
+\[
+ R(T)=\tfrac12-\tfrac15(\log\cosh 1)T^2+O(T^3).
+\]
+Replacing $h$ by $-h$ reverses the gain with unchanged trajectories.
+For the original law the Bayes rule simply predicts $b$ when
+$|x|<1/\sqrt{6}$. The comparison concerns a fixed readout.

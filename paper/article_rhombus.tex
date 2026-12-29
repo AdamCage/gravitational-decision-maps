@@ -2,7 +2,7 @@ Figure~\ref{fig:rhombus} shows the geometry and the cancellation
 in the upper pair.
 \begin{figure}[tbp]
 \centering
-\begin{tikzpicture}[x=1.56cm,y=1.56cm,font=\small]
+\begin{tikzpicture}[x=1.56cm,y=1.56cm,font=\small,line width=1.05bp]
 \definecolor{plane}{RGB}{26,83,115}
 \definecolor{offset}{RGB}{163,64,26}
 % Vertices are perpendicular bisector intersections computed from p and q.
@@ -11,21 +11,21 @@ in the upper pair.
 \pgfmathsetmacro{\highy}{\heightq-\lowy}
 \coordinate (A) at (1,\lowy);
 \coordinate (B) at (1.5,\highy);
-\draw[black!35] (0,0)--(2,0)--(2.5,\heightq)--(.5,\heightq)--cycle;
-\draw[plane,thick] (1,-.28)--(A)--(B)--(1.5,2.3);
-\draw[plane,thick] (A)--(-.3,{\lowy+1.3/sqrt(15)});
-\draw[plane,thick] (B)--(2.8,{\highy-1.3/sqrt(15)});
+\draw[black!45] (0,0)--(2,0)--(2.5,\heightq)--(.5,\heightq)--cycle;
+\draw[plane,line width=1.35bp] (1,-.28)--(A)--(B)--(1.5,2.3);
+\draw[plane,line width=1.35bp] (A)--(-.3,{\lowy+1.3/sqrt(15)});
+\draw[plane,line width=1.35bp] (B)--(2.8,{\highy-1.3/sqrt(15)});
 \draw[plane,dashed] (A)--(1,2.3) node[above] {$x_1=1$};
 \draw[offset,very thick] (.5,\heightq)--(2.5,\heightq);
-\node[offset,below] at (.7,\heightq) {$-\frac12$};
-\node[offset,below] at (1.9,\heightq) {$+\frac32$};
+\node[offset,below] at (.68,\heightq) {$-0.5$};
+\node[offset,below] at (1.91,\heightq) {$+1.5$};
 \fill (0,0) circle (1.7pt) node[below] {$0$};
 \fill (2,0) circle (1.7pt) node[below] {$p$};
 \fill (.5,\heightq) circle (1.7pt) node[above] {$q$};
 \fill (2.5,\heightq) circle (1.7pt) node[above] {$p+q$};
 \begin{scope}[shift={(3.7,1)},x=1.86cm,y=4.05cm]
-\draw[->] (0,0)--(2.67,0) node[right] {$\beta$};
-\draw[->] (0,-.43)--(0,.55) node[above] {$B_u$};
+\draw[->,line width=1.35bp] (0,0)--(2.67,0) node[right] {$\beta$};
+\draw[->,line width=1.35bp] (0,-.43)--(0,.55) node[above] {$B_u$};
 \foreach \x in {0.5,1.5,2.5}
   \draw (\x,.015)--(\x,-.015) node[below] {\scriptsize $\x$};
 \foreach \y in {-0.3,0.3}

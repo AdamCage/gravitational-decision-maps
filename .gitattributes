@@ -8,3 +8,23 @@ results/**/reanalysis-metrics.json -text whitespace=cr-at-eol
 *.npz binary
 *.whl binary
 *.png binary
+*.pdf binary
+# Keep the three replay archives identical across platforms.
+regime_study/*.md text eol=lf
+placement_study/*.md text eol=lf
+shared_history/*.md text eol=lf
+regime_study/*.tex text eol=lf
+placement_study/*.tex text eol=lf
+shared_history/*.tex text eol=lf
+regime_study/*.csv text eol=lf
+placement_study/*.csv text eol=lf
+regime_study/results/learned.json -text whitespace=cr-at-eol
+regime_study/results/multiclass.json -text whitespace=cr-at-eol
+regime_study/results/witness.json -text whitespace=cr-at-eol
+paper/submission/*.md text eol=lf
+paper/article*.tex text eol=lf
+paper/flat_boundary.tex text eol=lf
+paper/heterogeneous_gaussians.tex text eol=lf
+paper/rhombus_counterexample.tex text eol=lf
+paper/switching_mass.tex text eol=lf
+paper/verified_full_table.tex text eol=lf

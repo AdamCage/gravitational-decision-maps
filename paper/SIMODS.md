@@ -4,6 +4,12 @@
 
 This is the focused mathematical article prepared for human review. The previous technical report retains the historical, narrower timing experiment, restoration studies and additional material. The two versions share proofs. The focused article treats the full 4,633-query workload as a descriptive expansion of previously examined data. The two documents should be identified as related versions in editorial correspondence.
 
+## Current review package
+
+The manuscript now gives a second-order comparison with an exponential Euler step, checks the two distinct balance equations and reports sensitivity to excluding the Letter workload. The first-page footnote and letter identify both the technical report and the earlier full article draft. The official review build has 19 pages of main text (709 numbered lines) and 20 pages overall. The abstract has 213 words.
+
+[Computational supplement and source build](submission/README.md) · [Source archive](https://github.com/AdamCage/gravitational-decision-maps/releases/download/v0.58.0/simods-latex.zip) · [Numerical inputs and replay](https://github.com/AdamCage/gravitational-decision-maps/releases/download/v0.58.0/simods-replication.zip) · [Index](https://github.com/AdamCage/gravitational-decision-maps/releases/download/v0.58.0/SMindex.html)
+
 ## Rebuild and check
 
 Run from the repository root with Python 3.13, uv and Tectonic. The first command checks the stored table against the raw measurements. The second refits the centers from checked data, reconstructs the witnesses with rational arithmetic and compares the center encodings with the local-certificate archive. The third builds a new PDF at the path shown above. Use `--output .research/article-check.pdf` for a scratch build.
@@ -19,6 +25,8 @@ python -B paper/build_article.py
 If the class is unavailable, the source has a portable 10-point version with a six-by-eight-inch text block. For that version, run `tectonic --outdir ../output/pdf article.tex` from `paper/` without the SIAM class in the search path. This replaces the output at the same path. Use the official class to assess the submission length.
 
 ## What the evidence establishes
+
+This version is a research manuscript. External scientific review remains outstanding.
 
 - [The exact witnesses](facet_witnesses.json) give the lexicographically first closest pair in each model, its squared distance, twice the sum of the signed offsets in unnormalized units, and the indices of off-plane singleton projection groups. The latter suffice to rule out global preservation for every positive variance. The test never estimates a deployment switch probability from these geometric witnesses.
 - [The short-time fixture](../crossing_results/switching_mass_validation.json) uses numerical quadrature. Its estimates are distinct from the rigorous row-level bounds on the public data. Recompute it with `uv run --frozen python -m tools.switching_mass_validation --output .research/switch-mass-check.json`.
@@ -41,14 +49,6 @@ for t in (0.08, 0.005):
 '@ | uv run --frozen python -B -
 ~~~
 
-## Editorial material
+## Scope of the results
 
-The [draft cover letter](COVER_LETTER.md) describes the related technical report and the contribution relative to earlier work. Its signature and attestations are reserved for the human authors. The separate [score-recovery preprint](../output/pdf/profile_recovery.pdf) studies a simulated measurement channel and uses different algorithms and experiments. It is not part of this mathematical article. Rebuild that preprint from `paper/` with `tectonic --outdir ../output/pdf profile_recovery.tex`.
-
-## Before journal submission
-
-1. Confirm authors, affiliations, contact details, acknowledgments, funding and conflicts with the human contributors. Supply the author list and running author header in the LaTeX source.
-2. Review every claim, source and computation. In particular, check the algebraic grouping argument and the conditional consequence of the two December 2026 preprints. The article gives its own proof for affine boundaries.
-3. Review the disclosure under the [SIAM AI policy](https://epubs.siam.org/artificial-intelligence). The human authors must explicitly accept responsibility and add the required confirmation themselves. The draft does not attest on their behalf.
-4. Check the [SIMODS instructions](https://epubs.siam.org/journal/simods/instructions-for-authors) again, including length after authors and funding are entered, overlapping reports, cover letter, supplementary files and permissions. The article links to [v0.10.0](https://github.com/AdamCage/gravitational-decision-maps/tree/v0.10.0) for the numerical evidence. Check the linked artifacts against any archival deposit before submission.
-5. The public comparison addresses verified decision changes. A different paper would be needed for a claim of improved classification under a new target law. Neither a favorable timing sample nor a low rate of decision changes establishes that claim.
+The study addresses verified changes in classifier decisions. A conditional risk comparison holds for a fixed readout under the laws specified in the article. The results on computation time do not imply improved classification on a new population. The [score-recovery preprint](../output/pdf/profile_recovery.pdf) studies a separate simulated channel.

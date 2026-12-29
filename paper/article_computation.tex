@@ -1,9 +1,5 @@
 \section{Verified decisions on public features}
 \label{sec:verified}
-We first check the small-time law by numerical quadrature on one
-known geometry. We then compare two rigorous decision procedures
-on inputs where exact global invariance fails.
-
 \subsection{Numerical check of the switch mass}
 Use three sites in the plane, at $(0.65,0.25)$, $(-0.35,0.55)$ and
 $(0.25,-0.65)$. Set their masses
@@ -24,7 +20,7 @@ The larger absolute change in either certificate mass under refinement
 is $2.12\times10^{-6}$ and $3.09\times10^{-8}$ at the two respective
 horizons. Increasing only the overlap order from 256 to 512 changes
 the upper mass at $T=0.08$ by a further $4.78\times10^{-6}$.
-These fixed-grid differences are not error bounds. Across the five
+These changes give no rigorous error bounds. Across the five
 horizons $0.08,0.04,0.02,0.01,0.005$ the estimated gap divided
 by $T^2$ is about $0.18$.
 
@@ -160,62 +156,49 @@ setup. Time and coverage must be read together.}
 \input{verified_full_table}
 \end{table}
 
-At $T=0.15$ the hybrid leaves 11 queries unresolved, all in Letter.
-Letter accounts for $92.6$--$92.7\%$ of query time for integration
-alone across the three repetitions at this horizon.
-An earlier timing study on 725 selected queries resolved every one
-at this horizon. The full comparison includes 3,908 additional rows.
-At $T=0.50$ and $1.25$ the hybrid leaves 73 and 252 rows unresolved,
-respectively. The hybrid retains every verdict of integration alone
-and resolves 15, 17 and 3 additional queries at the respective
-horizons. All additional verdicts certify stability. The comparison
-uses equal precision and integration budgets. Neither stage recorded an arithmetic
-failure in this comparison. DOP853 checkpoints contradicted no
-verdict. They cannot certify a continuous trajectory.
+At $T=0.15$ the earlier 725-query study resolved every input. Adding
+3,908 rows leaves 11 unresolved, all in Letter. This source accounts
+for $92.6$--$92.7\%$ of query time for integration alone at this
+horizon. At equal precision and integration budgets the hybrid retains
+all integration verdicts and certifies 15, 17 and 3 extra stable paths
+in order of increasing horizon. Neither stage recorded arithmetic
+failures. DOP853 checkpoints contradicted no verdict but cannot certify
+the whole path.
 
-The hybrid distinguishes 4,406 stable decisions from 216 strict
-terminal losses at the short horizon. Thus the number of changed
-labels lies in $[216,227]$ on these inputs. At $T=0.50$ the counts
-are 3,789 stable and 771 losses, giving $[771,844]$. At $T=1.25$
-they are 2,036 stable and 2,345 losses, giving $[2345,2597]$.
-These are deterministic inclusion bounds for the given encoded
-models and queries. They do not quantify uncertainty about new data.
+The hybrid proves 216, 771 and 2,345 terminal losses and leaves 11, 73
+and 252 queries unresolved. The respective numbers of changed labels
+therefore lie in $[216,227]$, $[771,844]$ and $[2345,2597]$. These
+deterministic bounds apply only to the given models and queries.
 
 \articleheading{Amortization}
-For a fixed mix of blocks let $S_h,S_i$ be setup costs and $c_h,c_i$
-costs per repeated pass with the same prepared models. The hybrid
-saves time on $n$ passes exactly when
-$n(c_i-c_h)>S_h-S_i$. If $c_i>c_h$, the first profitable integer
-is $\max(1,\lfloor(S_h-S_i)/(c_i-c_h)\rfloor+1)$. If $c_i\le c_h$
-and $S_h\ge S_i$, repetition cannot pay for the extra setup.
-Using separate medians for setup and query cost, the two shorter
-horizons repay setup in the first full pass. The measured ratios
-of total times $I^+/H^+$ are $2.19$ and $1.32$. At $T=1.25$, the
-hybrid takes $8.6\%$ longer including setup and cannot recover the
-difference by repeating this workload under the model. The number
-of interval steps summed over queries drops from 29,741 to 3,022
-at $T=0.15$ and from 218,349 to 194,475 at $T=1.25$. At the
-longer horizon the smaller reduction in work coincides with
-additional facet computations and partially occupied fallback
-batches. These are measurements on one Windows host with fixed
-processor affinity. Concurrent load varied between passes.
+With setup costs $S_h,S_i$ and repeated pass costs $c_h,c_i$, the
+hybrid saves time on $n$ passes exactly when $n(c_i-c_h)>S_h-S_i$.
+The total time ratios $I^+/H^+$ are $2.19$ and $1.32$ at the shorter
+horizons. At $T=1.25$ the hybrid takes $8.6\%$ longer. Both median
+setup and per-pass costs are higher there, so repetition cannot
+recover the difference in this model. Interval steps fall from 29,741
+to 3,022 at $T=0.15$ but only from 218,349 to 194,475 at $T=1.25$,
+with additional facet work and partially occupied fallback batches.
+Measurements used one Windows host with fixed processor affinity and
+varying concurrent load.
+
+\articleheading{Sensitivity to the workload}
+Removing Letter leaves 1,013 queries in six blocks. Recomputing the
+ratio of median total times on these blocks gives $2.78$, $2.09$
+and $1.01$ in order of increasing horizon. Integration alone leaves
+$1$, $7$ and $41$ unresolved, and the hybrid leaves $0$, $5$ and $40$.
+Thus the short-horizon saving persists without the largest source.
+The long-horizon cost penalty is concentrated in Letter.
 
 \section{Discussion}
-A single common horizon that preserves all strict affine decisions
-forces exact facet balances. An approximate cancellation cannot
-establish this global statement, yet many individual inputs can
-still be certified. The short-time bracket explains why a direct
-test can resolve most inputs even when every fitted model admits
-a crossing. Its asymptotic guarantee concerns a fixed geometry
-and exact arithmetic. It gives no uniform rate across nearly
-parallel facets, growing prototype sets or finite-precision encodings.
-The large-horizon results and quartic preparation cost limit any
-general claim about computational savings.
-
-A verified terminal loss may correct an initial error. To establish
-a predictive benefit of iterative transport requires a target label
-law, comparison with a matched single update and independent evaluation.
-By \eqref{eq:risk-sign}, both algorithms have the same initial risk derivative.
+Exact global balances can fail even when most individual inputs are
+certifiable. The short-time bound assumes fixed geometry and exact
+arithmetic. It gives no uniform rate for nearly parallel facets,
+growing prototype sets or finite precision. Quartic preparation cost
+and the long-horizon results limit the scope for computational savings.
+A terminal loss may correct an error. The sign in \eqref{eq:risk-step}
+requires class densities on the facets. Our timing experiment provides
+no evidence of improved accuracy.
 
 \articleheading{Data and code availability}
 The \href{https://github.com/AdamCage/gravitational-decision-maps/tree/v0.10.0}{project
@@ -225,8 +208,6 @@ fixtures, query-level verdicts and raw timing samples. The
 checks every closest pair used here. Separate drivers reproduce
 the \href{https://github.com/AdamCage/gravitational-decision-maps/blob/v0.10.0/tools/switching_mass_validation.py}{flux computation}
 and \href{https://github.com/AdamCage/gravitational-decision-maps/blob/v0.10.0/tools/verified_full_run.py}{full comparison}.
-The accompanying technical report covers earlier restoration and
-classification experiments.
 
 \section*{Disclosure on AI Use}
 OpenAI Codex assisted with literature discovery, preparation of

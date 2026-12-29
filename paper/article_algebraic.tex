@@ -1,16 +1,15 @@
 \subsection{An exact test for algebraic inputs}
 \label{sec:algebraic}
-A finite sum of exponentials may be difficult to distinguish from
-zero. A structural simplification applies when the inputs are
-specified by algebraic numbers. This includes finite binary
-floating-point encodings interpreted as exact real parameters.
+For algebraic data, including binary floating-point inputs interpreted
+as exact real numbers, one can test the balances without exponentials.
 
 \begin{theorem}[Algebraic facet test]
 \label{thm:algebraic}
-Let the fixed readout have distinct affine score functions as in
-Theorem~\ref{thm:flat}. Assume their coefficients, the sites and the
-positive definite precision matrices are real algebraic, and the masses
-are algebraic up to a common positive factor. In the notation of
+Let the fixed readout have distinct affine scores as in
+Theorem~\ref{thm:flat}. Assume the coefficients of their pairwise
+differences, the sites and the positive definite precision matrices
+are real algebraic, and the masses are algebraic up to a common
+positive factor. In the notation of
 Theorem~\ref{thm:heterogeneous}, choose algebraic $o,n$ and group
 components on each facet by identical triples $(Q_i,u_i,c_i)$.
 Preservation of every strict decision at one common positive time
@@ -26,7 +25,9 @@ the weighted site measure under reflection in each facet hyperplane.
 \end{theorem}
 
 \begin{proof}
-A facet with equation $d^\top x=h$ admits $o=hd/\|d\|^2$ and
+Subtract one reference score from all scores. This preserves the
+partition and makes all coefficients algebraic. A facet with
+equation $d^\top x=h$ admits $o=hd/\|d\|^2$ and
 $n=d/\|d\|$. All coefficients in the restricted exponents and
 derivatives are algebraic. Cancel the common factor in the masses.
 Within a fixed $(Q_i,u_i)$ group, collect the terms with the same
@@ -50,60 +51,84 @@ Every exceptional variance for such a configuration is transcendental.
 In particular, rounding $1/\log 3$ to a positive binary number while
 retaining the exact rhombus breaks global preservation. This conclusion
 has no quantitative lower bound on the resulting switch probability.
-For unequal masses, readout biases containing $\log w_i$ need separate
-attention. The theorem requires algebraic affine score differences.
 
-The spherical hypothesis in the reflection conclusion matters.
-On $H=\{x_1=0\}$ take two components centered at zero with equal
-coefficients and precisions
-\[
- P_1=\begin{pmatrix}2&1\\1&2\end{pmatrix},\qquad
- P_2=\begin{pmatrix}4&-1\\-1&2\end{pmatrix}.
-\]
-Both restricted exponents are $-x_2^2$. The normal derivatives of
-the exponents are $-x_2$ and $x_2$, so both balances hold. The
-mixture density is not reflection invariant. Its odd part in $x_1$
-is proportional to
-$e^{-x_2^2}(e^{-2x_1^2}-e^{-x_1^2})\sinh(x_1x_2)$.
+\articleheading{An obstruction for unequal masses}
+For the mixture's own spherical readout $s_i=\beta q_i+\|x\|^2/2$,
+the biases involve $\log w_i$, so algebraicity of the masses alone
+does not suffice. Suppose all sites are distinct, all cells are active
+and no three sites are collinear. Then preservation at one positive
+time forces equal masses, even for real inputs. Indeed, the two sites
+of an adjacent pair form a projection group by themselves since the
+facet normal is parallel to their difference. On the facet their
+Gaussian contributions agree. Thus \eqref{eq:fiber} requires their
+signed offsets to sum to zero. The plane bisects the pair, so the
+masses agree. Connectivity of the adjacency graph gives the claim.
+The collinear example in Section~\ref{sec:flat} shows why the
+projection group matters.
 
 \articleheading{A decision procedure for rational data}
-First discard functions with empty strict cell using linear feasibility.
-For each remaining pair, impose equality of its two scores and require
-their common value to exceed all others by at least $\delta$. Maximize
-$\delta$ subject to $0\le\delta\le1$. A feasible positive value identifies
-a facet. On it use the projection $\Pi=I-dd^\top/(d^\top d)$ and the
+For each score require that it exceed every other score by at least
+$\delta$, maximizing $\delta$ subject to $0\le\delta\le1$. Discard
+scores for which no positive $\delta$ is feasible. For each remaining
+pair, impose equality of its two scores and repeat the margin test
+against all other retained scores. A positive margin identifies a
+facet. Conversely, on an open facet no third retained score can tie
+throughout, since the intermediate normal slope would preclude a
+strict cell. Thus every facet is found. Use the projection
+$\Pi=I-dd^\top/(d^\top d)$ and the
 unnormalized normal $d$ for both derivative terms. This only multiplies
 both balances by a common scalar. Store $Q_i$ as $\Pi P_i\Pi$ in ambient
 coordinates. Equality of these matrices is equivalent to equality of
 the restrictions. Group by exact equality and sum the rational
-coefficients in \eqref{eq:algebraic}. This gives a polynomial-time
-decision procedure in the rational input length by polynomial-time
-linear programming \cite{khachiyan}. This is a theoretical procedure.
+coefficients in \eqref{eq:algebraic}. There are quadratically many
+linear programs in the number of scores. The projections, products
+and sums have polynomial bit length for rational inputs, giving a
+polynomial-time procedure by \cite{khachiyan}.
 The script in Section~\ref{sec:verified} checks only a sufficient
 obstruction on one facet of each fitted model. Certifying a particular
 query can still require bounds on exponentials.
 
+\articleheading{Testing both balances}
+For scores $x,-x,0$ on $\R^2$ with coordinates $(x,y)$, the first
+test discards the zero score and leaves the plane $x=0$. Take
+\[
+ P(r)=\begin{pmatrix}1+r^2/2&r\\ r&2\end{pmatrix},\quad
+ a(\xi,r)=(\xi,-r\xi/2),\quad
+ (\xi,r,w)\in\{(1,-2,1),(1,0,1),(-1,1,2)\}.
+\]
+Each precision is positive definite with determinant two. The exponent
+$-\tfrac12(x-\xi)^2-(y+rx/2)^2$ restricts to $-1/2-y^2$ and has
+normal derivative $\xi-ry$ there. Thus one group has scalar balance
+$1+1-2=0$ and tangential coefficient $2+0-2=0$. Changing only the
+second weight to two breaks the scalar balance alone. Replacing
+$r=-2$ by $-1$ in the original first component breaks the vector
+balance alone. The original density lacks reflection symmetry.
+On $y=0$ the term with $r=0$ dominates at both ends, so the ratio
+of densities at $(x,0)$ and $(-x,0)$ grows as $e^{2x}$ for $x\to+\infty$.
+
 \subsection{The role of non-oscillation}\label{sec:nonosc}
-The local proof in Lemma~\ref{lem:sampled-tangency} uses the real
-spectrum at one equilibrium. A contraction combined with a rotation
-shows the limitation. In two dimensions the field $(-I+J)x$ with
-$J$ the quarter-turn matrix preserves each open half-plane through
-zero at time $2\pi$ but crosses its boundary in between.
+The real spectrum in Lemma~\ref{lem:sampled-tangency} matters.
+For a planar quarter-turn $J$, the field $(-I+J)x$ preserves each open
+half-plane through zero at $2\pi$ but crosses its boundary in between.
 
-Ding \cite{ding} reports eventual constancy of analytic signs along
-analytic gradient trajectories with a singleton limit set.
+The following arguments are conditional on two preprints, independent
+of our proofs above. Ding \cite[Theorem~1.1]{ding} reports eventual
+constancy of analytic signs along analytic gradient trajectories with
+a singleton limit set. In Lemma~\ref{lem:sampled-tangency} the forward
+orbit is bounded and hence converges by the analytic gradient theorem
+of \L ojasiewicz (see \cite{absil}). The signed distance to $H$ vanishes
+at every $kT$. Eventual constancy of its sign would force it to vanish
+on a tail. Analyticity in time extends this identity to the entire orbit.
+
 Do, Jentzen and Kuckuck \cite[Theorem~1.1]{do} report that a gradient
-trajectory of a definable potential visits any definable set in a
-finite union of intervals, allowing unbounded trajectories. Both are
-recent preprints. To make the overlap precise, we give a conditional
-consequence of the latter statement. None of the preceding proofs
-requires these results.
+trajectory of a definable $C^1$ potential visits any definable set in
+a finite union of intervals, possibly singletons, even for unbounded
+trajectories. This gives a consequence for curved decision boundaries.
 
-Suppose the potential and a finite collection of distinct analytic
-scores on $\R^d$ are definable in one o-minimal structure and the
-analytic gradient flow is complete in both directions. Gaussian
-mixture log densities satisfy the definability condition in the real
-field with exponentiation \cite{wilkie}. Suppose
+Let the analytic potential and distinct analytic scores on $\R^d$
+be definable in one o-minimal structure, with a complete flow.
+Gaussian log mixtures are definable in the real field with
+exponentiation \cite{wilkie}. Suppose
 $\Phi_T(C_i)\subseteq C_i$ for every strict cell $C_i$, with the
 same $T>0$. If $x\in C_i$, then $\Phi_{-kT}x\in\overline{C_i}$ for
 every positive integer $k$. Otherwise a neighborhood disjoint from

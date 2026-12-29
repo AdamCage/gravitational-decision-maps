@@ -8,7 +8,7 @@
     \makeatother
   \fi
   \documentclass[review,nohypdvips,onefignum,onetabnum]{siamonline250211}
-  \headers{Finite Facet Tests for Gaussian Flows}{Research manuscript}
+  \headers{Finite Facet Tests for Gaussian Flows}{Kishchak Bogdan}
   \let\articleheading\paragraph
 }{
   \documentclass[10pt]{article}
@@ -27,40 +27,47 @@
 \providecommand{\articleheading}[1]{\paragraph{#1.}}
 \def\FocusedPaper{}
 \hypersetup{pdftitle={Finite Facet Tests and Verified Decision Changes in Gaussian Prototype Flows},
+ pdfauthor={Kishchak Bogdan},
  pdfsubject={Gaussian mean shift, invariant decision regions and validated integration}}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Cov}{\operatorname{Cov}}
 \newcommand{\dd}{\mathrm d}
 \newcommand{\norm}[1]{\lVert #1\rVert}
-\title{Finite Facet Tests and Verified Decision Changes in Gaussian Prototype Flows}
-% The human authors must supply their names, affiliations and declarations.
-\author{\mbox{}}
+\title{Finite Facet Tests and Verified Decision Changes in Gaussian Prototype Flows%
+\thanks{The \href{https://github.com/AdamCage/gravitational-decision-maps/blob/v0.13.0/output/pdf/manuscript.pdf}{technical
+report \emph{Decision invariance and boundary crossings in Gaussian
+prototype flows}} shares proofs, examples and a smaller verification
+study. A \href{https://github.com/AdamCage/gravitational-decision-maps/blob/v0.13.0/output/pdf/article.pdf}{previous
+draft of this article} includes the full benchmark. This revision
+adds a second-order comparison of classification risks and further
+tests of the balance conditions.}}
+\author{Kishchak Bogdan\thanks{Correspondence: \href{mailto:yytrby@gmail.com}{\texttt{yytrby@gmail.com}}.}}
 \date{}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-A Gaussian mean-shift flow can cross a decision boundary even when the
-readout and the field use the same prototypes. We characterize when a
-fixed affine classifier preserves every strict decision at a common
-positive time. A local argument at an equilibrium gives preservation
-at every finite time. Restricting the Gaussian components to each facet
-then gives finitely many balance equations, even for different precision
-matrices. For algebraic inputs the equations admit exact tests without
-evaluating exponentials. With spherical kernels these tests reduce to
-reflection symmetry. A four-site example shows how an exceptional
-transcendental bandwidth evades this constraint. When global invariance
-fails, we bound individual decisions from both sides. The bounds recover
-the leading probability flux across facets and leave at most quadratic
-unresolved mass at short times in exact arithmetic. An example attains
-this order. Across three public data sources, exact geometric witnesses
-rule out global preservation for every positive bandwidth. At time
-0.15 an outward-rounded facet test resolves 4,543 of 4,633 queries.
-Adding validated integration resolves 4,622. On this workload the
-combined procedure takes 5.59 seconds including setup, versus
-12.25 seconds for validated integration alone. At time 1.25 the
-combined procedure takes longer. These guarantees concern changes in
-a fixed decision and imply no gain in accuracy.
+When does a Gaussian mixture gradient flow preserve every strict
+decision of a fixed affine classifier? Preservation at one common
+positive time forces tangency to every facet and hence preservation
+at all finite times. We turn this tangency condition into finitely
+many balance equations, allowing a different precision matrix for
+each component. For algebraic inputs we eliminate the exponentials.
+With a common spherical variance the resulting test requires reflection
+symmetry. A four-site example escapes this constraint at a single
+transcendental variance. For spherical kernels we also give two local
+tests. One certifies stability along a trajectory, the other a change
+at its endpoint. Both recover the classical leading probability flux
+across facets. In exact arithmetic their unresolved mass is at most
+quadratic in time as time tends to zero, and this order is attained.
+We derive a second-order formula for the difference in classification
+risk between the flow and a single exponential Euler step. Its sign
+depends on the class densities. On three public data sources, exact
+geometric witnesses exclude global preservation at every positive
+variance. At time 0.15 an outward-rounded facet test resolves 4,543 of
+4,633 queries. Adding validated integration resolves 4,622 in 5.59
+seconds including setup, compared with 12.25 seconds for integration
+alone. At time 1.25 the combined procedure takes longer.
 \end{abstract}
 \begin{keywords}
 Gaussian mean shift, affine classification, reflection symmetry,
@@ -72,13 +79,10 @@ invariant sets, validated integration
 
 \section{Introduction}
 Suppose a feature vector moves towards a mode of a fitted density
-before a fixed classifier reads it. Can one choose a common positive
-stopping time that leaves every strict classification unchanged?
-If some inputs must change class, can one certify which ones without
-integrating all the trajectories? These questions arise when auditing
-a feature transformation or deciding which queries require additional
-computation. A fixed class prediction is a useful reference even when
-its correctness is unknown.
+before a fixed classifier reads it. Can a common positive stopping
+time leave every strict classification unchanged? When some inputs
+must change class, which ones can we identify without integrating
+their trajectories?
 
 Consider the one-dimensional readout given by the sign of $x$.
 With equal Gaussian masses at $-1$ and $1$ and common variance
@@ -86,56 +90,53 @@ $\beta>1$, the field is $\dot x=\tanh(x/\beta)-x$. Both signs persist
 at every finite time, although both half-lines converge to the same
 equilibrium at zero. Now keep the readout and use sites $0,2$ with
 unit variance. The field at zero is $2/(1+e^2)>0$. Some initially
-negative inputs become positive at short times. On this strip the
-change corrects every error if the true class is positive, and
-introduces an error on every input if the true class is negative.
-The two label laws agree on the feature distribution and induce the
-same trajectories.
+negative inputs become positive at short times. The change corrects
+every error on this strip if its true class is positive and creates
+an error on every input there if its true class is negative.
 
 \articleheading{Contributions}
-We reduce the global question to balances among Gaussian components
-sharing the same restricted log density up to an additive constant.
-The balances distinguish algebraic inputs, including finite binary
-encodings, from exceptional real configurations. They also characterize
-how different component precisions can compensate on a facet.
-For spherical kernels we construct two local tests. One certifies
-the original class along the whole trajectory. The other proves
-that the initial winner loses at the endpoint without identifying
-the destination. We relate the gap between these tests to short-time
-switch probability and evaluate their combination with an interval
-integrator on a common workload.
+On each facet, group components whose log densities differ by a
+constant. Preservation requires cancellation of the normal contributions
+within every group (Theorems~\ref{thm:flat} and~\ref{thm:heterogeneous}).
+For rational inputs this gives a
+polynomial-time test (Theorem~\ref{thm:algebraic}). When global
+preservation fails, Proposition~\ref{prop:unresolved} bounds the mass
+left undecided by two local tests. Proposition~\ref{prop:risk-step}
+compares the risk of the flow with that of a matched single update.
 
 \articleheading{Relation to previous work}
-Gaussian mean shift is a density ascent method with a discrete
-expectation--maximization interpretation \cite{comaniciu,carreira}.
-Modal clustering studies basins of attraction \cite{chacon}, and
-prototypical networks classify by distances in a learned space
-\cite{snell}. With equal masses and equal norms the Gaussian posterior
-mean is exactly the softmax retrieval map of a modern Hopfield network
-\cite{ramsauer}. Unequal norms or masses contribute fixed logit biases.
-Hashimoto et al.\ \cite{hashimoto} construct an energy using Voronoi
-regions for stable retrieval. Here the energy is prescribed and the
-readout may be fitted independently. The question concerns the
-entire input space at finite times.
+Gaussian mean shift admits a discrete expectation--maximization
+interpretation \cite{carreira,comaniciu}. Modal clustering studies
+basins of attraction \cite{chacon} and prototypical networks use
+distances in a learned space \cite{snell}. For equal masses and norms
+the Gaussian posterior mean is the softmax retrieval map of a modern
+Hopfield network \cite{ramsauer}. Unequal norms or masses add fixed
+logit biases. Hashimoto et al.\ \cite{hashimoto} construct an energy
+from Voronoi regions for stable retrieval. Here the energy is given
+and the readout may be fitted independently.
 
-Classical invariance criteria start with tangency
-\cite{nagumo,brezis}. Our sampled-time argument uses ideas from
-the embedding of maps in flows \cite{zhang,ribon}. Recent preprints
-on non-oscillation \cite{ding,do} yield another route to this step.
-We detail the implication in Section~\ref{sec:nonosc}. The subsequent
-finite tests concern the individual mixture parameters.
+Classical invariance criteria relate the velocity on a boundary to
+preservation at all times \cite{nagumo,brezis}. Here the premise
+allows a trajectory to cross and return before the observation time.
+We exclude such a return as a mechanism for global preservation by
+a local argument related to embedding maps in flows \cite{zhang,ribon}.
+Two recent preprints on non-oscillation \cite{ding,do} give alternative
+routes to this step under their hypotheses (Section~\ref{sec:nonosc}).
+The reduction to mixture parameters uses a Gaussian independence
+property also implied by first-order identifiability \cite{ho}.
 
 Directional variation under translations is classical \cite{galerne}.
 For flows, Froyland, Junge and Koltai
 \cite[Lemmas~4.1 and~4.4, Proposition~4.3]{froyland}
 already obtain the directed flux $\int[F\cdot n]_+\,\dd S$ and a
 quadratic remainder for partition transitions under Lebesgue measure.
-We give a strip proof for affine decision polyhedra and compactly
-supported Lipschitz densities. Our main use of the formula is to show
-that two computable certificates recover the same leading coefficient
-as the switch probability. The gap between their masses is quadratic
-in the worst case even for two sites. We also evaluate the certificates
-as a first stage before validated integration \cite{neher}.
+For affine cells and compactly supported Lipschitz densities, our
+strip argument recovers this flux from both certificate masses.
+We test these certificates before validated integration \cite{neher}.
+Garc\'ia Trillos and Murray \cite{garcia} study how optimal decision
+boundaries evolve as an adversarial perturbation budget varies.
+Our risk comparison fixes the classifier and varies the map applied
+to its inputs.
 
 \section{Gaussian transport and fixed decisions}
 Let $a_i\in\R^d$, $1\le i\le K$, be sites with positive masses $w_i$.
@@ -156,7 +157,9 @@ $D^2/4$, so the field is globally Lipschitz and generates a complete
 analytic flow \cite{carrillo}. We take a fixed readout
 $C(x)=\operatorname*{arg\,max}_c s_c(x)$ with affine scores $s_c$.
 The strict cell $C_i$ consists of points where $s_i$ exceeds every
-other score. Ties in a reported label use a fixed rule. When each class has one site,
+other score. Ties in a reported label use a fixed rule.
+All preservation statements for strict cells require a strict winner
+at the output as well. When each class has one site,
 the choice $s_i=\beta q_i+\|x\|^2/2$ gives affine scores. With several
 sites per class, $\beta\log\sum_{i:c_i=c} e^{q_i}$ generally yields
 curved interfaces, outside the finite facet test. A shift common to
